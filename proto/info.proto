@@ -65,4 +65,31 @@ service Info {
     rpc DeleteAnalysisConstant(AnalysisConstant) returns(StatusReply) {}
 
     rpc GetEventRules(Empty) returns(AnalysisEventRules) {}
+
+    rpc GetStatPresets(StatPresetsRequest) returns(StatPresetsReply) {}
+}
+
+// StatPresetsRequest — запрос справочников периодов и шагов статистики.
+message StatPresetsRequest {
+    int32 timezone = 1;
+}
+
+// StatPeriodPreset — пресет периода с уже рассчитанными границами.
+message StatPeriodPreset {
+    string code = 1;
+    string label = 2;
+    string from = 3; // YYYY-MM-DD
+    string to = 4;   // YYYY-MM-DD
+}
+
+// StatStepPreset — допустимый шаг агрегации.
+message StatStepPreset {
+    string code = 1;
+    string label = 2;
+    int32 maxPeriodDays = 3; // 0 — без ограничения; hour = 4
+}
+
+message StatPresetsReply {
+    repeated StatPeriodPreset periods = 1;
+    repeated StatStepPreset steps = 2;
 }

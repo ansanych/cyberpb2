@@ -265,6 +265,498 @@ func (x *MachineDigitalData) GetData() []*DigitalEventBlock {
 	return nil
 }
 
+// AnalysisEventsSummaryRequest — сводка по событиям анализа за период.
+type AnalysisEventsSummaryRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Sn            string                 `protobuf:"bytes,1,opt,name=sn,proto3" json:"sn,omitempty"`
+	Timezone      int32                  `protobuf:"varint,2,opt,name=timezone,proto3" json:"timezone,omitempty"`
+	From          string                 `protobuf:"bytes,3,opt,name=from,proto3" json:"from,omitempty"` // YYYY-MM-DD
+	To            string                 `protobuf:"bytes,4,opt,name=to,proto3" json:"to,omitempty"`     // YYYY-MM-DD включительно
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnalysisEventsSummaryRequest) Reset() {
+	*x = AnalysisEventsSummaryRequest{}
+	mi := &file_analysis_proto_msgTypes[3]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalysisEventsSummaryRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalysisEventsSummaryRequest) ProtoMessage() {}
+
+func (x *AnalysisEventsSummaryRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_analysis_proto_msgTypes[3]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalysisEventsSummaryRequest.ProtoReflect.Descriptor instead.
+func (*AnalysisEventsSummaryRequest) Descriptor() ([]byte, []int) {
+	return file_analysis_proto_rawDescGZIP(), []int{3}
+}
+
+func (x *AnalysisEventsSummaryRequest) GetSn() string {
+	if x != nil {
+		return x.Sn
+	}
+	return ""
+}
+
+func (x *AnalysisEventsSummaryRequest) GetTimezone() int32 {
+	if x != nil {
+		return x.Timezone
+	}
+	return 0
+}
+
+func (x *AnalysisEventsSummaryRequest) GetFrom() string {
+	if x != nil {
+		return x.From
+	}
+	return ""
+}
+
+func (x *AnalysisEventsSummaryRequest) GetTo() string {
+	if x != nil {
+		return x.To
+	}
+	return ""
+}
+
+// AnalysisEventSummary — общий процент события за период и его уровень.
+type AnalysisEventSummary struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	EventCode      string                 `protobuf:"bytes,1,opt,name=eventCode,proto3" json:"eventCode,omitempty"`
+	EventLabel     string                 `protobuf:"bytes,2,opt,name=eventLabel,proto3" json:"eventLabel,omitempty"`
+	MessageText    string                 `protobuf:"bytes,3,opt,name=messageText,proto3" json:"messageText,omitempty"`
+	Duration       int32                  `protobuf:"varint,4,opt,name=duration,proto3" json:"duration,omitempty"`             // сумма duration по фиксациям периода, сек
+	DurationInBase int32                  `protobuf:"varint,5,opt,name=durationInBase,proto3" json:"durationInBase,omitempty"` // сумма duration_in_base, сек
+	Percent        float64                `protobuf:"fixed64,6,opt,name=percent,proto3" json:"percent,omitempty"`              // durationInBase / baseDuration * 100
+	Level          string                 `protobuf:"bytes,7,opt,name=level,proto3" json:"level,omitempty"`                    // уровень по проценту периода
+	PercentBase    string                 `protobuf:"bytes,8,opt,name=percentBase,proto3" json:"percentBase,omitempty"`        // connection | engine | hour
+	PeriodsCount   int32                  `protobuf:"varint,9,opt,name=periodsCount,proto3" json:"periodsCount,omitempty"`     // число часов с фиксацией
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *AnalysisEventSummary) Reset() {
+	*x = AnalysisEventSummary{}
+	mi := &file_analysis_proto_msgTypes[4]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalysisEventSummary) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalysisEventSummary) ProtoMessage() {}
+
+func (x *AnalysisEventSummary) ProtoReflect() protoreflect.Message {
+	mi := &file_analysis_proto_msgTypes[4]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalysisEventSummary.ProtoReflect.Descriptor instead.
+func (*AnalysisEventSummary) Descriptor() ([]byte, []int) {
+	return file_analysis_proto_rawDescGZIP(), []int{4}
+}
+
+func (x *AnalysisEventSummary) GetEventCode() string {
+	if x != nil {
+		return x.EventCode
+	}
+	return ""
+}
+
+func (x *AnalysisEventSummary) GetEventLabel() string {
+	if x != nil {
+		return x.EventLabel
+	}
+	return ""
+}
+
+func (x *AnalysisEventSummary) GetMessageText() string {
+	if x != nil {
+		return x.MessageText
+	}
+	return ""
+}
+
+func (x *AnalysisEventSummary) GetDuration() int32 {
+	if x != nil {
+		return x.Duration
+	}
+	return 0
+}
+
+func (x *AnalysisEventSummary) GetDurationInBase() int32 {
+	if x != nil {
+		return x.DurationInBase
+	}
+	return 0
+}
+
+func (x *AnalysisEventSummary) GetPercent() float64 {
+	if x != nil {
+		return x.Percent
+	}
+	return 0
+}
+
+func (x *AnalysisEventSummary) GetLevel() string {
+	if x != nil {
+		return x.Level
+	}
+	return ""
+}
+
+func (x *AnalysisEventSummary) GetPercentBase() string {
+	if x != nil {
+		return x.PercentBase
+	}
+	return ""
+}
+
+func (x *AnalysisEventSummary) GetPeriodsCount() int32 {
+	if x != nil {
+		return x.PeriodsCount
+	}
+	return 0
+}
+
+type AnalysisEventsSummaryReply struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Sn            string                  `protobuf:"bytes,1,opt,name=sn,proto3" json:"sn,omitempty"`
+	From          string                  `protobuf:"bytes,2,opt,name=from,proto3" json:"from,omitempty"`
+	To            string                  `protobuf:"bytes,3,opt,name=to,proto3" json:"to,omitempty"`
+	Events        []*AnalysisEventSummary `protobuf:"bytes,4,rep,name=events,proto3" json:"events,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnalysisEventsSummaryReply) Reset() {
+	*x = AnalysisEventsSummaryReply{}
+	mi := &file_analysis_proto_msgTypes[5]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalysisEventsSummaryReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalysisEventsSummaryReply) ProtoMessage() {}
+
+func (x *AnalysisEventsSummaryReply) ProtoReflect() protoreflect.Message {
+	mi := &file_analysis_proto_msgTypes[5]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalysisEventsSummaryReply.ProtoReflect.Descriptor instead.
+func (*AnalysisEventsSummaryReply) Descriptor() ([]byte, []int) {
+	return file_analysis_proto_rawDescGZIP(), []int{5}
+}
+
+func (x *AnalysisEventsSummaryReply) GetSn() string {
+	if x != nil {
+		return x.Sn
+	}
+	return ""
+}
+
+func (x *AnalysisEventsSummaryReply) GetFrom() string {
+	if x != nil {
+		return x.From
+	}
+	return ""
+}
+
+func (x *AnalysisEventsSummaryReply) GetTo() string {
+	if x != nil {
+		return x.To
+	}
+	return ""
+}
+
+func (x *AnalysisEventsSummaryReply) GetEvents() []*AnalysisEventSummary {
+	if x != nil {
+		return x.Events
+	}
+	return nil
+}
+
+// AnalysisEventDetailRequest — детализация одного события по шагам.
+type AnalysisEventDetailRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Sn            string                 `protobuf:"bytes,1,opt,name=sn,proto3" json:"sn,omitempty"`
+	Timezone      int32                  `protobuf:"varint,2,opt,name=timezone,proto3" json:"timezone,omitempty"`
+	From          string                 `protobuf:"bytes,3,opt,name=from,proto3" json:"from,omitempty"`           // YYYY-MM-DD
+	To            string                 `protobuf:"bytes,4,opt,name=to,proto3" json:"to,omitempty"`               // YYYY-MM-DD включительно
+	Step          string                 `protobuf:"bytes,5,opt,name=step,proto3" json:"step,omitempty"`           // hour | day | week | month
+	EventCode     string                 `protobuf:"bytes,6,opt,name=eventCode,proto3" json:"eventCode,omitempty"` // обязательный
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnalysisEventDetailRequest) Reset() {
+	*x = AnalysisEventDetailRequest{}
+	mi := &file_analysis_proto_msgTypes[6]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalysisEventDetailRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalysisEventDetailRequest) ProtoMessage() {}
+
+func (x *AnalysisEventDetailRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_analysis_proto_msgTypes[6]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalysisEventDetailRequest.ProtoReflect.Descriptor instead.
+func (*AnalysisEventDetailRequest) Descriptor() ([]byte, []int) {
+	return file_analysis_proto_rawDescGZIP(), []int{6}
+}
+
+func (x *AnalysisEventDetailRequest) GetSn() string {
+	if x != nil {
+		return x.Sn
+	}
+	return ""
+}
+
+func (x *AnalysisEventDetailRequest) GetTimezone() int32 {
+	if x != nil {
+		return x.Timezone
+	}
+	return 0
+}
+
+func (x *AnalysisEventDetailRequest) GetFrom() string {
+	if x != nil {
+		return x.From
+	}
+	return ""
+}
+
+func (x *AnalysisEventDetailRequest) GetTo() string {
+	if x != nil {
+		return x.To
+	}
+	return ""
+}
+
+func (x *AnalysisEventDetailRequest) GetStep() string {
+	if x != nil {
+		return x.Step
+	}
+	return ""
+}
+
+func (x *AnalysisEventDetailRequest) GetEventCode() string {
+	if x != nil {
+		return x.EventCode
+	}
+	return ""
+}
+
+// AnalysisEventDetailPoint — процент и уровень события в одном бакете шага.
+type AnalysisEventDetailPoint struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	Label          string                 `protobuf:"bytes,1,opt,name=label,proto3" json:"label,omitempty"`                    // метка шага
+	Duration       int32                  `protobuf:"varint,2,opt,name=duration,proto3" json:"duration,omitempty"`             // сумма duration в бакете, сек
+	DurationInBase int32                  `protobuf:"varint,3,opt,name=durationInBase,proto3" json:"durationInBase,omitempty"` // сумма duration_in_base в бакете, сек
+	Percent        float64                `protobuf:"fixed64,4,opt,name=percent,proto3" json:"percent,omitempty"`              // процент в бакете
+	Level          string                 `protobuf:"bytes,5,opt,name=level,proto3" json:"level,omitempty"`                    // уровень в бакете
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *AnalysisEventDetailPoint) Reset() {
+	*x = AnalysisEventDetailPoint{}
+	mi := &file_analysis_proto_msgTypes[7]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalysisEventDetailPoint) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalysisEventDetailPoint) ProtoMessage() {}
+
+func (x *AnalysisEventDetailPoint) ProtoReflect() protoreflect.Message {
+	mi := &file_analysis_proto_msgTypes[7]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalysisEventDetailPoint.ProtoReflect.Descriptor instead.
+func (*AnalysisEventDetailPoint) Descriptor() ([]byte, []int) {
+	return file_analysis_proto_rawDescGZIP(), []int{7}
+}
+
+func (x *AnalysisEventDetailPoint) GetLabel() string {
+	if x != nil {
+		return x.Label
+	}
+	return ""
+}
+
+func (x *AnalysisEventDetailPoint) GetDuration() int32 {
+	if x != nil {
+		return x.Duration
+	}
+	return 0
+}
+
+func (x *AnalysisEventDetailPoint) GetDurationInBase() int32 {
+	if x != nil {
+		return x.DurationInBase
+	}
+	return 0
+}
+
+func (x *AnalysisEventDetailPoint) GetPercent() float64 {
+	if x != nil {
+		return x.Percent
+	}
+	return 0
+}
+
+func (x *AnalysisEventDetailPoint) GetLevel() string {
+	if x != nil {
+		return x.Level
+	}
+	return ""
+}
+
+type AnalysisEventDetailReply struct {
+	state         protoimpl.MessageState      `protogen:"open.v1"`
+	Sn            string                      `protobuf:"bytes,1,opt,name=sn,proto3" json:"sn,omitempty"`
+	From          string                      `protobuf:"bytes,2,opt,name=from,proto3" json:"from,omitempty"`
+	To            string                      `protobuf:"bytes,3,opt,name=to,proto3" json:"to,omitempty"`
+	Step          string                      `protobuf:"bytes,4,opt,name=step,proto3" json:"step,omitempty"`
+	EventCode     string                      `protobuf:"bytes,5,opt,name=eventCode,proto3" json:"eventCode,omitempty"`
+	Points        []*AnalysisEventDetailPoint `protobuf:"bytes,6,rep,name=points,proto3" json:"points,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnalysisEventDetailReply) Reset() {
+	*x = AnalysisEventDetailReply{}
+	mi := &file_analysis_proto_msgTypes[8]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalysisEventDetailReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalysisEventDetailReply) ProtoMessage() {}
+
+func (x *AnalysisEventDetailReply) ProtoReflect() protoreflect.Message {
+	mi := &file_analysis_proto_msgTypes[8]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalysisEventDetailReply.ProtoReflect.Descriptor instead.
+func (*AnalysisEventDetailReply) Descriptor() ([]byte, []int) {
+	return file_analysis_proto_rawDescGZIP(), []int{8}
+}
+
+func (x *AnalysisEventDetailReply) GetSn() string {
+	if x != nil {
+		return x.Sn
+	}
+	return ""
+}
+
+func (x *AnalysisEventDetailReply) GetFrom() string {
+	if x != nil {
+		return x.From
+	}
+	return ""
+}
+
+func (x *AnalysisEventDetailReply) GetTo() string {
+	if x != nil {
+		return x.To
+	}
+	return ""
+}
+
+func (x *AnalysisEventDetailReply) GetStep() string {
+	if x != nil {
+		return x.Step
+	}
+	return ""
+}
+
+func (x *AnalysisEventDetailReply) GetEventCode() string {
+	if x != nil {
+		return x.EventCode
+	}
+	return ""
+}
+
+func (x *AnalysisEventDetailReply) GetPoints() []*AnalysisEventDetailPoint {
+	if x != nil {
+		return x.Points
+	}
+	return nil
+}
+
 var File_analysis_proto protoreflect.FileDescriptor
 
 const file_analysis_proto_rawDesc = "" +
@@ -289,10 +781,54 @@ const file_analysis_proto_rawDesc = "" +
 	"\aengines\x18\x06 \x03(\v2\x15.cybertele.EventBlockR\aengines\x12)\n" +
 	"\x04jobs\x18\a \x03(\v2\x15.cybertele.EventBlockR\x04jobs\x12%\n" +
 	"\x02wh\x18\b \x03(\v2\x15.cybertele.EventBlockR\x02wh\x120\n" +
-	"\x04data\x18\t \x03(\v2\x1c.cybertele.DigitalEventBlockR\x04data2\x99\x01\n" +
+	"\x04data\x18\t \x03(\v2\x1c.cybertele.DigitalEventBlockR\x04data\"n\n" +
+	"\x1cAnalysisEventsSummaryRequest\x12\x0e\n" +
+	"\x02sn\x18\x01 \x01(\tR\x02sn\x12\x1a\n" +
+	"\btimezone\x18\x02 \x01(\x05R\btimezone\x12\x12\n" +
+	"\x04from\x18\x03 \x01(\tR\x04from\x12\x0e\n" +
+	"\x02to\x18\x04 \x01(\tR\x02to\"\xb0\x02\n" +
+	"\x14AnalysisEventSummary\x12\x1c\n" +
+	"\teventCode\x18\x01 \x01(\tR\teventCode\x12\x1e\n" +
+	"\n" +
+	"eventLabel\x18\x02 \x01(\tR\n" +
+	"eventLabel\x12 \n" +
+	"\vmessageText\x18\x03 \x01(\tR\vmessageText\x12\x1a\n" +
+	"\bduration\x18\x04 \x01(\x05R\bduration\x12&\n" +
+	"\x0edurationInBase\x18\x05 \x01(\x05R\x0edurationInBase\x12\x18\n" +
+	"\apercent\x18\x06 \x01(\x01R\apercent\x12\x14\n" +
+	"\x05level\x18\a \x01(\tR\x05level\x12 \n" +
+	"\vpercentBase\x18\b \x01(\tR\vpercentBase\x12\"\n" +
+	"\fperiodsCount\x18\t \x01(\x05R\fperiodsCount\"\x89\x01\n" +
+	"\x1aAnalysisEventsSummaryReply\x12\x0e\n" +
+	"\x02sn\x18\x01 \x01(\tR\x02sn\x12\x12\n" +
+	"\x04from\x18\x02 \x01(\tR\x04from\x12\x0e\n" +
+	"\x02to\x18\x03 \x01(\tR\x02to\x127\n" +
+	"\x06events\x18\x04 \x03(\v2\x1f.cybertele.AnalysisEventSummaryR\x06events\"\x9e\x01\n" +
+	"\x1aAnalysisEventDetailRequest\x12\x0e\n" +
+	"\x02sn\x18\x01 \x01(\tR\x02sn\x12\x1a\n" +
+	"\btimezone\x18\x02 \x01(\x05R\btimezone\x12\x12\n" +
+	"\x04from\x18\x03 \x01(\tR\x04from\x12\x0e\n" +
+	"\x02to\x18\x04 \x01(\tR\x02to\x12\x12\n" +
+	"\x04step\x18\x05 \x01(\tR\x04step\x12\x1c\n" +
+	"\teventCode\x18\x06 \x01(\tR\teventCode\"\xa4\x01\n" +
+	"\x18AnalysisEventDetailPoint\x12\x14\n" +
+	"\x05label\x18\x01 \x01(\tR\x05label\x12\x1a\n" +
+	"\bduration\x18\x02 \x01(\x05R\bduration\x12&\n" +
+	"\x0edurationInBase\x18\x03 \x01(\x05R\x0edurationInBase\x12\x18\n" +
+	"\apercent\x18\x04 \x01(\x01R\apercent\x12\x14\n" +
+	"\x05level\x18\x05 \x01(\tR\x05level\"\xbd\x01\n" +
+	"\x18AnalysisEventDetailReply\x12\x0e\n" +
+	"\x02sn\x18\x01 \x01(\tR\x02sn\x12\x12\n" +
+	"\x04from\x18\x02 \x01(\tR\x04from\x12\x0e\n" +
+	"\x02to\x18\x03 \x01(\tR\x02to\x12\x12\n" +
+	"\x04step\x18\x04 \x01(\tR\x04step\x12\x1c\n" +
+	"\teventCode\x18\x05 \x01(\tR\teventCode\x12;\n" +
+	"\x06points\x18\x06 \x03(\v2#.cybertele.AnalysisEventDetailPointR\x06points2\xef\x02\n" +
 	"\bAnalysis\x124\n" +
 	"\x06Health\x12\x10.cybertele.Empty\x1a\x16.cybertele.HealthReply\"\x00\x12W\n" +
-	"\x0eGetDigitalData\x12$.cybertele.MachineDigitalDataRequest\x1a\x1d.cybertele.MachineDigitalData\"\x00B\tZ\a./protob\x06proto3"
+	"\x0eGetDigitalData\x12$.cybertele.MachineDigitalDataRequest\x1a\x1d.cybertele.MachineDigitalData\"\x00\x12l\n" +
+	"\x18GetAnalysisEventsSummary\x12'.cybertele.AnalysisEventsSummaryRequest\x1a%.cybertele.AnalysisEventsSummaryReply\"\x00\x12f\n" +
+	"\x16GetAnalysisEventDetail\x12%.cybertele.AnalysisEventDetailRequest\x1a#.cybertele.AnalysisEventDetailReply\"\x00B\tZ\a./protob\x06proto3"
 
 var (
 	file_analysis_proto_rawDescOnce sync.Once
@@ -306,33 +842,45 @@ func file_analysis_proto_rawDescGZIP() []byte {
 	return file_analysis_proto_rawDescData
 }
 
-var file_analysis_proto_msgTypes = make([]protoimpl.MessageInfo, 3)
+var file_analysis_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
 var file_analysis_proto_goTypes = []any{
-	(*MachineDigitalDataRequest)(nil), // 0: cybertele.MachineDigitalDataRequest
-	(*DigitalEventBlock)(nil),         // 1: cybertele.DigitalEventBlock
-	(*MachineDigitalData)(nil),        // 2: cybertele.MachineDigitalData
-	(*DigitalParam)(nil),              // 3: cybertele.DigitalParam
-	(*EventBlock)(nil),                // 4: cybertele.EventBlock
-	(*Empty)(nil),                     // 5: cybertele.Empty
-	(*HealthReply)(nil),               // 6: cybertele.HealthReply
+	(*MachineDigitalDataRequest)(nil),    // 0: cybertele.MachineDigitalDataRequest
+	(*DigitalEventBlock)(nil),            // 1: cybertele.DigitalEventBlock
+	(*MachineDigitalData)(nil),           // 2: cybertele.MachineDigitalData
+	(*AnalysisEventsSummaryRequest)(nil), // 3: cybertele.AnalysisEventsSummaryRequest
+	(*AnalysisEventSummary)(nil),         // 4: cybertele.AnalysisEventSummary
+	(*AnalysisEventsSummaryReply)(nil),   // 5: cybertele.AnalysisEventsSummaryReply
+	(*AnalysisEventDetailRequest)(nil),   // 6: cybertele.AnalysisEventDetailRequest
+	(*AnalysisEventDetailPoint)(nil),     // 7: cybertele.AnalysisEventDetailPoint
+	(*AnalysisEventDetailReply)(nil),     // 8: cybertele.AnalysisEventDetailReply
+	(*DigitalParam)(nil),                 // 9: cybertele.DigitalParam
+	(*EventBlock)(nil),                   // 10: cybertele.EventBlock
+	(*Empty)(nil),                        // 11: cybertele.Empty
+	(*HealthReply)(nil),                  // 12: cybertele.HealthReply
 }
 var file_analysis_proto_depIdxs = []int32{
-	3, // 0: cybertele.DigitalEventBlock.param:type_name -> cybertele.DigitalParam
-	4, // 1: cybertele.DigitalEventBlock.blocks:type_name -> cybertele.EventBlock
-	4, // 2: cybertele.MachineDigitalData.connections:type_name -> cybertele.EventBlock
-	4, // 3: cybertele.MachineDigitalData.engines:type_name -> cybertele.EventBlock
-	4, // 4: cybertele.MachineDigitalData.jobs:type_name -> cybertele.EventBlock
-	4, // 5: cybertele.MachineDigitalData.wh:type_name -> cybertele.EventBlock
-	1, // 6: cybertele.MachineDigitalData.data:type_name -> cybertele.DigitalEventBlock
-	5, // 7: cybertele.Analysis.Health:input_type -> cybertele.Empty
-	0, // 8: cybertele.Analysis.GetDigitalData:input_type -> cybertele.MachineDigitalDataRequest
-	6, // 9: cybertele.Analysis.Health:output_type -> cybertele.HealthReply
-	2, // 10: cybertele.Analysis.GetDigitalData:output_type -> cybertele.MachineDigitalData
-	9, // [9:11] is the sub-list for method output_type
-	7, // [7:9] is the sub-list for method input_type
-	7, // [7:7] is the sub-list for extension type_name
-	7, // [7:7] is the sub-list for extension extendee
-	0, // [0:7] is the sub-list for field type_name
+	9,  // 0: cybertele.DigitalEventBlock.param:type_name -> cybertele.DigitalParam
+	10, // 1: cybertele.DigitalEventBlock.blocks:type_name -> cybertele.EventBlock
+	10, // 2: cybertele.MachineDigitalData.connections:type_name -> cybertele.EventBlock
+	10, // 3: cybertele.MachineDigitalData.engines:type_name -> cybertele.EventBlock
+	10, // 4: cybertele.MachineDigitalData.jobs:type_name -> cybertele.EventBlock
+	10, // 5: cybertele.MachineDigitalData.wh:type_name -> cybertele.EventBlock
+	1,  // 6: cybertele.MachineDigitalData.data:type_name -> cybertele.DigitalEventBlock
+	4,  // 7: cybertele.AnalysisEventsSummaryReply.events:type_name -> cybertele.AnalysisEventSummary
+	7,  // 8: cybertele.AnalysisEventDetailReply.points:type_name -> cybertele.AnalysisEventDetailPoint
+	11, // 9: cybertele.Analysis.Health:input_type -> cybertele.Empty
+	0,  // 10: cybertele.Analysis.GetDigitalData:input_type -> cybertele.MachineDigitalDataRequest
+	3,  // 11: cybertele.Analysis.GetAnalysisEventsSummary:input_type -> cybertele.AnalysisEventsSummaryRequest
+	6,  // 12: cybertele.Analysis.GetAnalysisEventDetail:input_type -> cybertele.AnalysisEventDetailRequest
+	12, // 13: cybertele.Analysis.Health:output_type -> cybertele.HealthReply
+	2,  // 14: cybertele.Analysis.GetDigitalData:output_type -> cybertele.MachineDigitalData
+	5,  // 15: cybertele.Analysis.GetAnalysisEventsSummary:output_type -> cybertele.AnalysisEventsSummaryReply
+	8,  // 16: cybertele.Analysis.GetAnalysisEventDetail:output_type -> cybertele.AnalysisEventDetailReply
+	13, // [13:17] is the sub-list for method output_type
+	9,  // [9:13] is the sub-list for method input_type
+	9,  // [9:9] is the sub-list for extension type_name
+	9,  // [9:9] is the sub-list for extension extendee
+	0,  // [0:9] is the sub-list for field type_name
 }
 
 func init() { file_analysis_proto_init() }
@@ -347,7 +895,7 @@ func file_analysis_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_analysis_proto_rawDesc), len(file_analysis_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   3,
+			NumMessages:   9,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

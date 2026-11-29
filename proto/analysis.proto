@@ -8,6 +8,8 @@ option go_package = "./proto";
 service Analysis {
     rpc Health (Empty) returns (HealthReply) {}
     rpc GetDigitalData (MachineDigitalDataRequest) returns(MachineDigitalData) {}
+    rpc GetAnalysisEventsSummary (AnalysisEventsSummaryRequest) returns (AnalysisEventsSummaryReply) {}
+    rpc GetAnalysisEventDetail (AnalysisEventDetailRequest) returns (AnalysisEventDetailReply) {}
 }
 
 message MachineDigitalDataRequest {
@@ -34,4 +36,60 @@ message MachineDigitalData {
     repeated EventBlock jobs = 7;
     repeated EventBlock wh = 8;
     repeated DigitalEventBlock data = 9;
+}
+
+// AnalysisEventsSummaryRequest — сводка по событиям анализа за период.
+message AnalysisEventsSummaryRequest {
+    string sn = 1;
+    int32 timezone = 2;
+    string from = 3; // YYYY-MM-DD
+    string to = 4;   // YYYY-MM-DD включительно
+}
+
+// AnalysisEventSummary — общий процент события за период и его уровень.
+message AnalysisEventSummary {
+    string eventCode = 1;
+    string eventLabel = 2;
+    string messageText = 3;
+    int32 duration = 4;        // сумма duration по фиксациям периода, сек
+    int32 durationInBase = 5;  // сумма duration_in_base, сек
+    double percent = 6;        // durationInBase / baseDuration * 100
+    string level = 7;          // уровень по проценту периода
+    string percentBase = 8;    // connection | engine | hour
+    int32 periodsCount = 9;    // число часов с фиксацией
+}
+
+message AnalysisEventsSummaryReply {
+    string sn = 1;
+    string from = 2;
+    string to = 3;
+    repeated AnalysisEventSummary events = 4;
+}
+
+// AnalysisEventDetailRequest — детализация одного события по шагам.
+message AnalysisEventDetailRequest {
+    string sn = 1;
+    int32 timezone = 2;
+    string from = 3;      // YYYY-MM-DD
+    string to = 4;        // YYYY-MM-DD включительно
+    string step = 5;      // hour | day | week | month
+    string eventCode = 6; // обязательный
+}
+
+// AnalysisEventDetailPoint — процент и уровень события в одном бакете шага.
+message AnalysisEventDetailPoint {
+    string label = 1;         // метка шага
+    int32 duration = 2;       // сумма duration в бакете, сек
+    int32 durationInBase = 3; // сумма duration_in_base в бакете, сек
+    double percent = 4;       // процент в бакете
+    string level = 5;         // уровень в бакете
+}
+
+message AnalysisEventDetailReply {
+    string sn = 1;
+    string from = 2;
+    string to = 3;
+    string step = 4;
+    string eventCode = 5;
+    repeated AnalysisEventDetailPoint points = 6;
 }

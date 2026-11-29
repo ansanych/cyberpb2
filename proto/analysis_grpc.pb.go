@@ -19,8 +19,10 @@ import (
 const _ = grpc.SupportPackageIsVersion9
 
 const (
-	Analysis_Health_FullMethodName         = "/cybertele.Analysis/Health"
-	Analysis_GetDigitalData_FullMethodName = "/cybertele.Analysis/GetDigitalData"
+	Analysis_Health_FullMethodName                   = "/cybertele.Analysis/Health"
+	Analysis_GetDigitalData_FullMethodName           = "/cybertele.Analysis/GetDigitalData"
+	Analysis_GetAnalysisEventsSummary_FullMethodName = "/cybertele.Analysis/GetAnalysisEventsSummary"
+	Analysis_GetAnalysisEventDetail_FullMethodName   = "/cybertele.Analysis/GetAnalysisEventDetail"
 )
 
 // AnalysisClient is the client API for Analysis service.
@@ -29,6 +31,8 @@ const (
 type AnalysisClient interface {
 	Health(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*HealthReply, error)
 	GetDigitalData(ctx context.Context, in *MachineDigitalDataRequest, opts ...grpc.CallOption) (*MachineDigitalData, error)
+	GetAnalysisEventsSummary(ctx context.Context, in *AnalysisEventsSummaryRequest, opts ...grpc.CallOption) (*AnalysisEventsSummaryReply, error)
+	GetAnalysisEventDetail(ctx context.Context, in *AnalysisEventDetailRequest, opts ...grpc.CallOption) (*AnalysisEventDetailReply, error)
 }
 
 type analysisClient struct {
@@ -59,12 +63,34 @@ func (c *analysisClient) GetDigitalData(ctx context.Context, in *MachineDigitalD
 	return out, nil
 }
 
+func (c *analysisClient) GetAnalysisEventsSummary(ctx context.Context, in *AnalysisEventsSummaryRequest, opts ...grpc.CallOption) (*AnalysisEventsSummaryReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnalysisEventsSummaryReply)
+	err := c.cc.Invoke(ctx, Analysis_GetAnalysisEventsSummary_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *analysisClient) GetAnalysisEventDetail(ctx context.Context, in *AnalysisEventDetailRequest, opts ...grpc.CallOption) (*AnalysisEventDetailReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnalysisEventDetailReply)
+	err := c.cc.Invoke(ctx, Analysis_GetAnalysisEventDetail_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AnalysisServer is the server API for Analysis service.
 // All implementations must embed UnimplementedAnalysisServer
 // for forward compatibility.
 type AnalysisServer interface {
 	Health(context.Context, *Empty) (*HealthReply, error)
 	GetDigitalData(context.Context, *MachineDigitalDataRequest) (*MachineDigitalData, error)
+	GetAnalysisEventsSummary(context.Context, *AnalysisEventsSummaryRequest) (*AnalysisEventsSummaryReply, error)
+	GetAnalysisEventDetail(context.Context, *AnalysisEventDetailRequest) (*AnalysisEventDetailReply, error)
 	mustEmbedUnimplementedAnalysisServer()
 }
 
@@ -80,6 +106,12 @@ func (UnimplementedAnalysisServer) Health(context.Context, *Empty) (*HealthReply
 }
 func (UnimplementedAnalysisServer) GetDigitalData(context.Context, *MachineDigitalDataRequest) (*MachineDigitalData, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetDigitalData not implemented")
+}
+func (UnimplementedAnalysisServer) GetAnalysisEventsSummary(context.Context, *AnalysisEventsSummaryRequest) (*AnalysisEventsSummaryReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetAnalysisEventsSummary not implemented")
+}
+func (UnimplementedAnalysisServer) GetAnalysisEventDetail(context.Context, *AnalysisEventDetailRequest) (*AnalysisEventDetailReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetAnalysisEventDetail not implemented")
 }
 func (UnimplementedAnalysisServer) mustEmbedUnimplementedAnalysisServer() {}
 func (UnimplementedAnalysisServer) testEmbeddedByValue()                  {}
@@ -138,6 +170,42 @@ func _Analysis_GetDigitalData_Handler(srv interface{}, ctx context.Context, dec 
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Analysis_GetAnalysisEventsSummary_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AnalysisEventsSummaryRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AnalysisServer).GetAnalysisEventsSummary(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Analysis_GetAnalysisEventsSummary_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AnalysisServer).GetAnalysisEventsSummary(ctx, req.(*AnalysisEventsSummaryRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Analysis_GetAnalysisEventDetail_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AnalysisEventDetailRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AnalysisServer).GetAnalysisEventDetail(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Analysis_GetAnalysisEventDetail_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AnalysisServer).GetAnalysisEventDetail(ctx, req.(*AnalysisEventDetailRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Analysis_ServiceDesc is the grpc.ServiceDesc for Analysis service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -152,6 +220,14 @@ var Analysis_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetDigitalData",
 			Handler:    _Analysis_GetDigitalData_Handler,
+		},
+		{
+			MethodName: "GetAnalysisEventsSummary",
+			Handler:    _Analysis_GetAnalysisEventsSummary_Handler,
+		},
+		{
+			MethodName: "GetAnalysisEventDetail",
+			Handler:    _Analysis_GetAnalysisEventDetail_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

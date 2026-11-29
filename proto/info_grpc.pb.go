@@ -69,6 +69,7 @@ const (
 	Info_UpdateAnalysisConstant_FullMethodName             = "/cybertele.Info/UpdateAnalysisConstant"
 	Info_DeleteAnalysisConstant_FullMethodName             = "/cybertele.Info/DeleteAnalysisConstant"
 	Info_GetEventRules_FullMethodName                      = "/cybertele.Info/GetEventRules"
+	Info_GetStatPresets_FullMethodName                     = "/cybertele.Info/GetStatPresets"
 )
 
 // InfoClient is the client API for Info service.
@@ -125,6 +126,7 @@ type InfoClient interface {
 	UpdateAnalysisConstant(ctx context.Context, in *AnalysisConstant, opts ...grpc.CallOption) (*StatusReply, error)
 	DeleteAnalysisConstant(ctx context.Context, in *AnalysisConstant, opts ...grpc.CallOption) (*StatusReply, error)
 	GetEventRules(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*AnalysisEventRules, error)
+	GetStatPresets(ctx context.Context, in *StatPresetsRequest, opts ...grpc.CallOption) (*StatPresetsReply, error)
 }
 
 type infoClient struct {
@@ -635,6 +637,16 @@ func (c *infoClient) GetEventRules(ctx context.Context, in *Empty, opts ...grpc.
 	return out, nil
 }
 
+func (c *infoClient) GetStatPresets(ctx context.Context, in *StatPresetsRequest, opts ...grpc.CallOption) (*StatPresetsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StatPresetsReply)
+	err := c.cc.Invoke(ctx, Info_GetStatPresets_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // InfoServer is the server API for Info service.
 // All implementations must embed UnimplementedInfoServer
 // for forward compatibility.
@@ -689,6 +701,7 @@ type InfoServer interface {
 	UpdateAnalysisConstant(context.Context, *AnalysisConstant) (*StatusReply, error)
 	DeleteAnalysisConstant(context.Context, *AnalysisConstant) (*StatusReply, error)
 	GetEventRules(context.Context, *Empty) (*AnalysisEventRules, error)
+	GetStatPresets(context.Context, *StatPresetsRequest) (*StatPresetsReply, error)
 	mustEmbedUnimplementedInfoServer()
 }
 
@@ -848,6 +861,9 @@ func (UnimplementedInfoServer) DeleteAnalysisConstant(context.Context, *Analysis
 }
 func (UnimplementedInfoServer) GetEventRules(context.Context, *Empty) (*AnalysisEventRules, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetEventRules not implemented")
+}
+func (UnimplementedInfoServer) GetStatPresets(context.Context, *StatPresetsRequest) (*StatPresetsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetStatPresets not implemented")
 }
 func (UnimplementedInfoServer) mustEmbedUnimplementedInfoServer() {}
 func (UnimplementedInfoServer) testEmbeddedByValue()              {}
@@ -1770,6 +1786,24 @@ func _Info_GetEventRules_Handler(srv interface{}, ctx context.Context, dec func(
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Info_GetStatPresets_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(StatPresetsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(InfoServer).GetStatPresets(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Info_GetStatPresets_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(InfoServer).GetStatPresets(ctx, req.(*StatPresetsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Info_ServiceDesc is the grpc.ServiceDesc for Info service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -1976,6 +2010,10 @@ var Info_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetEventRules",
 			Handler:    _Info_GetEventRules_Handler,
+		},
+		{
+			MethodName: "GetStatPresets",
+			Handler:    _Info_GetStatPresets_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},
