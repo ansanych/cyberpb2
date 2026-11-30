@@ -598,12 +598,15 @@ func (x *AnalysisEventDetailRequest) GetEventCode() string {
 
 // AnalysisEventDetailPoint — процент и уровень события в одном бакете шага.
 type AnalysisEventDetailPoint struct {
-	state          protoimpl.MessageState `protogen:"open.v1"`
-	Label          string                 `protobuf:"bytes,1,opt,name=label,proto3" json:"label,omitempty"`                    // метка шага
-	Duration       int32                  `protobuf:"varint,2,opt,name=duration,proto3" json:"duration,omitempty"`             // сумма duration в бакете, сек
-	DurationInBase int32                  `protobuf:"varint,3,opt,name=durationInBase,proto3" json:"durationInBase,omitempty"` // сумма duration_in_base в бакете, сек
-	Percent        float64                `protobuf:"fixed64,4,opt,name=percent,proto3" json:"percent,omitempty"`              // процент в бакете
-	Level          string                 `protobuf:"bytes,5,opt,name=level,proto3" json:"level,omitempty"`                    // уровень в бакете
+	state          protoimpl.MessageState        `protogen:"open.v1"`
+	Label          string                        `protobuf:"bytes,1,opt,name=label,proto3" json:"label,omitempty"`                    // метка шага
+	Duration       int32                         `protobuf:"varint,2,opt,name=duration,proto3" json:"duration,omitempty"`             // сумма duration в бакете, сек
+	DurationInBase int32                         `protobuf:"varint,3,opt,name=durationInBase,proto3" json:"durationInBase,omitempty"` // сумма duration_in_base в бакете, сек
+	Percent        float64                       `protobuf:"fixed64,4,opt,name=percent,proto3" json:"percent,omitempty"`              // процент в бакете
+	Level          string                        `protobuf:"bytes,5,opt,name=level,proto3" json:"level,omitempty"`                    // уровень в бакете
+	FaultDuration  int32                         `protobuf:"varint,6,opt,name=faultDuration,proto3" json:"faultDuration,omitempty"`   // суммарная длительность ошибочных значений в бакете, сек
+	FaultPoints    int32                         `protobuf:"varint,7,opt,name=faultPoints,proto3" json:"faultPoints,omitempty"`       // число ошибочных точек в бакете
+	Faults         []*AnalysisTelemetryFaultInfo `protobuf:"bytes,8,rep,name=faults,proto3" json:"faults,omitempty"`                  // детализация по параметрам и сторонам
 	unknownFields  protoimpl.UnknownFields
 	sizeCache      protoimpl.SizeCache
 }
@@ -671,6 +674,27 @@ func (x *AnalysisEventDetailPoint) GetLevel() string {
 		return x.Level
 	}
 	return ""
+}
+
+func (x *AnalysisEventDetailPoint) GetFaultDuration() int32 {
+	if x != nil {
+		return x.FaultDuration
+	}
+	return 0
+}
+
+func (x *AnalysisEventDetailPoint) GetFaultPoints() int32 {
+	if x != nil {
+		return x.FaultPoints
+	}
+	return 0
+}
+
+func (x *AnalysisEventDetailPoint) GetFaults() []*AnalysisTelemetryFaultInfo {
+	if x != nil {
+		return x.Faults
+	}
+	return nil
 }
 
 type AnalysisEventDetailReply struct {
@@ -757,6 +781,520 @@ func (x *AnalysisEventDetailReply) GetPoints() []*AnalysisEventDetailPoint {
 	return nil
 }
 
+// AnalysisTelemetryFaultInfo — ошибочные значения одного параметра и стороны
+// порога, исключённые из расчёта события.
+type AnalysisTelemetryFaultInfo struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ParamCode     string                 `protobuf:"bytes,1,opt,name=paramCode,proto3" json:"paramCode,omitempty"`
+	ValueTypeCode string                 `protobuf:"bytes,2,opt,name=valueTypeCode,proto3" json:"valueTypeCode,omitempty"` // fault_min | fault_max
+	Threshold     float64                `protobuf:"fixed64,3,opt,name=threshold,proto3" json:"threshold,omitempty"`
+	PointsCount   int32                  `protobuf:"varint,4,opt,name=pointsCount,proto3" json:"pointsCount,omitempty"`
+	Duration      int32                  `protobuf:"varint,5,opt,name=duration,proto3" json:"duration,omitempty"`
+	MinValue      float64                `protobuf:"fixed64,6,opt,name=minValue,proto3" json:"minValue,omitempty"`
+	MaxValue      float64                `protobuf:"fixed64,7,opt,name=maxValue,proto3" json:"maxValue,omitempty"`
+	FirstTime     string                 `protobuf:"bytes,8,opt,name=firstTime,proto3" json:"firstTime,omitempty"`
+	LastTime      string                 `protobuf:"bytes,9,opt,name=lastTime,proto3" json:"lastTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnalysisTelemetryFaultInfo) Reset() {
+	*x = AnalysisTelemetryFaultInfo{}
+	mi := &file_analysis_proto_msgTypes[9]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalysisTelemetryFaultInfo) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalysisTelemetryFaultInfo) ProtoMessage() {}
+
+func (x *AnalysisTelemetryFaultInfo) ProtoReflect() protoreflect.Message {
+	mi := &file_analysis_proto_msgTypes[9]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalysisTelemetryFaultInfo.ProtoReflect.Descriptor instead.
+func (*AnalysisTelemetryFaultInfo) Descriptor() ([]byte, []int) {
+	return file_analysis_proto_rawDescGZIP(), []int{9}
+}
+
+func (x *AnalysisTelemetryFaultInfo) GetParamCode() string {
+	if x != nil {
+		return x.ParamCode
+	}
+	return ""
+}
+
+func (x *AnalysisTelemetryFaultInfo) GetValueTypeCode() string {
+	if x != nil {
+		return x.ValueTypeCode
+	}
+	return ""
+}
+
+func (x *AnalysisTelemetryFaultInfo) GetThreshold() float64 {
+	if x != nil {
+		return x.Threshold
+	}
+	return 0
+}
+
+func (x *AnalysisTelemetryFaultInfo) GetPointsCount() int32 {
+	if x != nil {
+		return x.PointsCount
+	}
+	return 0
+}
+
+func (x *AnalysisTelemetryFaultInfo) GetDuration() int32 {
+	if x != nil {
+		return x.Duration
+	}
+	return 0
+}
+
+func (x *AnalysisTelemetryFaultInfo) GetMinValue() float64 {
+	if x != nil {
+		return x.MinValue
+	}
+	return 0
+}
+
+func (x *AnalysisTelemetryFaultInfo) GetMaxValue() float64 {
+	if x != nil {
+		return x.MaxValue
+	}
+	return 0
+}
+
+func (x *AnalysisTelemetryFaultInfo) GetFirstTime() string {
+	if x != nil {
+		return x.FirstTime
+	}
+	return ""
+}
+
+func (x *AnalysisTelemetryFaultInfo) GetLastTime() string {
+	if x != nil {
+		return x.LastTime
+	}
+	return ""
+}
+
+// AnalysisTelemetryFaultsRequest — ошибки телеметрии машины за период.
+// Пустой step означает, что нужна только сводка.
+type AnalysisTelemetryFaultsRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Sn            string                 `protobuf:"bytes,1,opt,name=sn,proto3" json:"sn,omitempty"`
+	Timezone      int32                  `protobuf:"varint,2,opt,name=timezone,proto3" json:"timezone,omitempty"`
+	From          string                 `protobuf:"bytes,3,opt,name=from,proto3" json:"from,omitempty"` // YYYY-MM-DD
+	To            string                 `protobuf:"bytes,4,opt,name=to,proto3" json:"to,omitempty"`     // YYYY-MM-DD включительно
+	Step          string                 `protobuf:"bytes,5,opt,name=step,proto3" json:"step,omitempty"` // hour | day | week | month; пусто — только сводка
+	ParamCode     []string               `protobuf:"bytes,6,rep,name=paramCode,proto3" json:"paramCode,omitempty"`
+	ValueTypeCode []string               `protobuf:"bytes,7,rep,name=valueTypeCode,proto3" json:"valueTypeCode,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnalysisTelemetryFaultsRequest) Reset() {
+	*x = AnalysisTelemetryFaultsRequest{}
+	mi := &file_analysis_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalysisTelemetryFaultsRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalysisTelemetryFaultsRequest) ProtoMessage() {}
+
+func (x *AnalysisTelemetryFaultsRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_analysis_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalysisTelemetryFaultsRequest.ProtoReflect.Descriptor instead.
+func (*AnalysisTelemetryFaultsRequest) Descriptor() ([]byte, []int) {
+	return file_analysis_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *AnalysisTelemetryFaultsRequest) GetSn() string {
+	if x != nil {
+		return x.Sn
+	}
+	return ""
+}
+
+func (x *AnalysisTelemetryFaultsRequest) GetTimezone() int32 {
+	if x != nil {
+		return x.Timezone
+	}
+	return 0
+}
+
+func (x *AnalysisTelemetryFaultsRequest) GetFrom() string {
+	if x != nil {
+		return x.From
+	}
+	return ""
+}
+
+func (x *AnalysisTelemetryFaultsRequest) GetTo() string {
+	if x != nil {
+		return x.To
+	}
+	return ""
+}
+
+func (x *AnalysisTelemetryFaultsRequest) GetStep() string {
+	if x != nil {
+		return x.Step
+	}
+	return ""
+}
+
+func (x *AnalysisTelemetryFaultsRequest) GetParamCode() []string {
+	if x != nil {
+		return x.ParamCode
+	}
+	return nil
+}
+
+func (x *AnalysisTelemetryFaultsRequest) GetValueTypeCode() []string {
+	if x != nil {
+		return x.ValueTypeCode
+	}
+	return nil
+}
+
+// AnalysisTelemetryFaultSummary — сводка по параметру, стороне и порогу.
+type AnalysisTelemetryFaultSummary struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ParamCode     string                 `protobuf:"bytes,1,opt,name=paramCode,proto3" json:"paramCode,omitempty"`
+	ValueTypeCode string                 `protobuf:"bytes,2,opt,name=valueTypeCode,proto3" json:"valueTypeCode,omitempty"`
+	Threshold     float64                `protobuf:"fixed64,3,opt,name=threshold,proto3" json:"threshold,omitempty"`
+	HoursCount    int32                  `protobuf:"varint,4,opt,name=hoursCount,proto3" json:"hoursCount,omitempty"`
+	PointsCount   int32                  `protobuf:"varint,5,opt,name=pointsCount,proto3" json:"pointsCount,omitempty"`
+	Duration      int32                  `protobuf:"varint,6,opt,name=duration,proto3" json:"duration,omitempty"`
+	MinValue      float64                `protobuf:"fixed64,7,opt,name=minValue,proto3" json:"minValue,omitempty"`
+	MaxValue      float64                `protobuf:"fixed64,8,opt,name=maxValue,proto3" json:"maxValue,omitempty"`
+	FirstTime     string                 `protobuf:"bytes,9,opt,name=firstTime,proto3" json:"firstTime,omitempty"`
+	LastTime      string                 `protobuf:"bytes,10,opt,name=lastTime,proto3" json:"lastTime,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnalysisTelemetryFaultSummary) Reset() {
+	*x = AnalysisTelemetryFaultSummary{}
+	mi := &file_analysis_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalysisTelemetryFaultSummary) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalysisTelemetryFaultSummary) ProtoMessage() {}
+
+func (x *AnalysisTelemetryFaultSummary) ProtoReflect() protoreflect.Message {
+	mi := &file_analysis_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalysisTelemetryFaultSummary.ProtoReflect.Descriptor instead.
+func (*AnalysisTelemetryFaultSummary) Descriptor() ([]byte, []int) {
+	return file_analysis_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *AnalysisTelemetryFaultSummary) GetParamCode() string {
+	if x != nil {
+		return x.ParamCode
+	}
+	return ""
+}
+
+func (x *AnalysisTelemetryFaultSummary) GetValueTypeCode() string {
+	if x != nil {
+		return x.ValueTypeCode
+	}
+	return ""
+}
+
+func (x *AnalysisTelemetryFaultSummary) GetThreshold() float64 {
+	if x != nil {
+		return x.Threshold
+	}
+	return 0
+}
+
+func (x *AnalysisTelemetryFaultSummary) GetHoursCount() int32 {
+	if x != nil {
+		return x.HoursCount
+	}
+	return 0
+}
+
+func (x *AnalysisTelemetryFaultSummary) GetPointsCount() int32 {
+	if x != nil {
+		return x.PointsCount
+	}
+	return 0
+}
+
+func (x *AnalysisTelemetryFaultSummary) GetDuration() int32 {
+	if x != nil {
+		return x.Duration
+	}
+	return 0
+}
+
+func (x *AnalysisTelemetryFaultSummary) GetMinValue() float64 {
+	if x != nil {
+		return x.MinValue
+	}
+	return 0
+}
+
+func (x *AnalysisTelemetryFaultSummary) GetMaxValue() float64 {
+	if x != nil {
+		return x.MaxValue
+	}
+	return 0
+}
+
+func (x *AnalysisTelemetryFaultSummary) GetFirstTime() string {
+	if x != nil {
+		return x.FirstTime
+	}
+	return ""
+}
+
+func (x *AnalysisTelemetryFaultSummary) GetLastTime() string {
+	if x != nil {
+		return x.LastTime
+	}
+	return ""
+}
+
+// AnalysisTelemetryFaultPoint — ошибки параметра и стороны в бакете шага.
+type AnalysisTelemetryFaultPoint struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Label         string                 `protobuf:"bytes,1,opt,name=label,proto3" json:"label,omitempty"`
+	ParamCode     string                 `protobuf:"bytes,2,opt,name=paramCode,proto3" json:"paramCode,omitempty"`
+	ValueTypeCode string                 `protobuf:"bytes,3,opt,name=valueTypeCode,proto3" json:"valueTypeCode,omitempty"`
+	Threshold     float64                `protobuf:"fixed64,4,opt,name=threshold,proto3" json:"threshold,omitempty"`
+	HoursCount    int32                  `protobuf:"varint,5,opt,name=hoursCount,proto3" json:"hoursCount,omitempty"`
+	PointsCount   int32                  `protobuf:"varint,6,opt,name=pointsCount,proto3" json:"pointsCount,omitempty"`
+	Duration      int32                  `protobuf:"varint,7,opt,name=duration,proto3" json:"duration,omitempty"`
+	MinValue      float64                `protobuf:"fixed64,8,opt,name=minValue,proto3" json:"minValue,omitempty"`
+	MaxValue      float64                `protobuf:"fixed64,9,opt,name=maxValue,proto3" json:"maxValue,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnalysisTelemetryFaultPoint) Reset() {
+	*x = AnalysisTelemetryFaultPoint{}
+	mi := &file_analysis_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalysisTelemetryFaultPoint) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalysisTelemetryFaultPoint) ProtoMessage() {}
+
+func (x *AnalysisTelemetryFaultPoint) ProtoReflect() protoreflect.Message {
+	mi := &file_analysis_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalysisTelemetryFaultPoint.ProtoReflect.Descriptor instead.
+func (*AnalysisTelemetryFaultPoint) Descriptor() ([]byte, []int) {
+	return file_analysis_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *AnalysisTelemetryFaultPoint) GetLabel() string {
+	if x != nil {
+		return x.Label
+	}
+	return ""
+}
+
+func (x *AnalysisTelemetryFaultPoint) GetParamCode() string {
+	if x != nil {
+		return x.ParamCode
+	}
+	return ""
+}
+
+func (x *AnalysisTelemetryFaultPoint) GetValueTypeCode() string {
+	if x != nil {
+		return x.ValueTypeCode
+	}
+	return ""
+}
+
+func (x *AnalysisTelemetryFaultPoint) GetThreshold() float64 {
+	if x != nil {
+		return x.Threshold
+	}
+	return 0
+}
+
+func (x *AnalysisTelemetryFaultPoint) GetHoursCount() int32 {
+	if x != nil {
+		return x.HoursCount
+	}
+	return 0
+}
+
+func (x *AnalysisTelemetryFaultPoint) GetPointsCount() int32 {
+	if x != nil {
+		return x.PointsCount
+	}
+	return 0
+}
+
+func (x *AnalysisTelemetryFaultPoint) GetDuration() int32 {
+	if x != nil {
+		return x.Duration
+	}
+	return 0
+}
+
+func (x *AnalysisTelemetryFaultPoint) GetMinValue() float64 {
+	if x != nil {
+		return x.MinValue
+	}
+	return 0
+}
+
+func (x *AnalysisTelemetryFaultPoint) GetMaxValue() float64 {
+	if x != nil {
+		return x.MaxValue
+	}
+	return 0
+}
+
+type AnalysisTelemetryFaultsReply struct {
+	state         protoimpl.MessageState           `protogen:"open.v1"`
+	Sn            string                           `protobuf:"bytes,1,opt,name=sn,proto3" json:"sn,omitempty"`
+	From          string                           `protobuf:"bytes,2,opt,name=from,proto3" json:"from,omitempty"`
+	To            string                           `protobuf:"bytes,3,opt,name=to,proto3" json:"to,omitempty"`
+	Step          string                           `protobuf:"bytes,4,opt,name=step,proto3" json:"step,omitempty"`
+	Summary       []*AnalysisTelemetryFaultSummary `protobuf:"bytes,5,rep,name=summary,proto3" json:"summary,omitempty"`
+	Points        []*AnalysisTelemetryFaultPoint   `protobuf:"bytes,6,rep,name=points,proto3" json:"points,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnalysisTelemetryFaultsReply) Reset() {
+	*x = AnalysisTelemetryFaultsReply{}
+	mi := &file_analysis_proto_msgTypes[13]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalysisTelemetryFaultsReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalysisTelemetryFaultsReply) ProtoMessage() {}
+
+func (x *AnalysisTelemetryFaultsReply) ProtoReflect() protoreflect.Message {
+	mi := &file_analysis_proto_msgTypes[13]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalysisTelemetryFaultsReply.ProtoReflect.Descriptor instead.
+func (*AnalysisTelemetryFaultsReply) Descriptor() ([]byte, []int) {
+	return file_analysis_proto_rawDescGZIP(), []int{13}
+}
+
+func (x *AnalysisTelemetryFaultsReply) GetSn() string {
+	if x != nil {
+		return x.Sn
+	}
+	return ""
+}
+
+func (x *AnalysisTelemetryFaultsReply) GetFrom() string {
+	if x != nil {
+		return x.From
+	}
+	return ""
+}
+
+func (x *AnalysisTelemetryFaultsReply) GetTo() string {
+	if x != nil {
+		return x.To
+	}
+	return ""
+}
+
+func (x *AnalysisTelemetryFaultsReply) GetStep() string {
+	if x != nil {
+		return x.Step
+	}
+	return ""
+}
+
+func (x *AnalysisTelemetryFaultsReply) GetSummary() []*AnalysisTelemetryFaultSummary {
+	if x != nil {
+		return x.Summary
+	}
+	return nil
+}
+
+func (x *AnalysisTelemetryFaultsReply) GetPoints() []*AnalysisTelemetryFaultPoint {
+	if x != nil {
+		return x.Points
+	}
+	return nil
+}
+
 var File_analysis_proto protoreflect.FileDescriptor
 
 const file_analysis_proto_rawDesc = "" +
@@ -810,25 +1348,80 @@ const file_analysis_proto_rawDesc = "" +
 	"\x04from\x18\x03 \x01(\tR\x04from\x12\x0e\n" +
 	"\x02to\x18\x04 \x01(\tR\x02to\x12\x12\n" +
 	"\x04step\x18\x05 \x01(\tR\x04step\x12\x1c\n" +
-	"\teventCode\x18\x06 \x01(\tR\teventCode\"\xa4\x01\n" +
+	"\teventCode\x18\x06 \x01(\tR\teventCode\"\xab\x02\n" +
 	"\x18AnalysisEventDetailPoint\x12\x14\n" +
 	"\x05label\x18\x01 \x01(\tR\x05label\x12\x1a\n" +
 	"\bduration\x18\x02 \x01(\x05R\bduration\x12&\n" +
 	"\x0edurationInBase\x18\x03 \x01(\x05R\x0edurationInBase\x12\x18\n" +
 	"\apercent\x18\x04 \x01(\x01R\apercent\x12\x14\n" +
-	"\x05level\x18\x05 \x01(\tR\x05level\"\xbd\x01\n" +
+	"\x05level\x18\x05 \x01(\tR\x05level\x12$\n" +
+	"\rfaultDuration\x18\x06 \x01(\x05R\rfaultDuration\x12 \n" +
+	"\vfaultPoints\x18\a \x01(\x05R\vfaultPoints\x12=\n" +
+	"\x06faults\x18\b \x03(\v2%.cybertele.AnalysisTelemetryFaultInfoR\x06faults\"\xbd\x01\n" +
 	"\x18AnalysisEventDetailReply\x12\x0e\n" +
 	"\x02sn\x18\x01 \x01(\tR\x02sn\x12\x12\n" +
 	"\x04from\x18\x02 \x01(\tR\x04from\x12\x0e\n" +
 	"\x02to\x18\x03 \x01(\tR\x02to\x12\x12\n" +
 	"\x04step\x18\x04 \x01(\tR\x04step\x12\x1c\n" +
 	"\teventCode\x18\x05 \x01(\tR\teventCode\x12;\n" +
-	"\x06points\x18\x06 \x03(\v2#.cybertele.AnalysisEventDetailPointR\x06points2\xef\x02\n" +
+	"\x06points\x18\x06 \x03(\v2#.cybertele.AnalysisEventDetailPointR\x06points\"\xae\x02\n" +
+	"\x1aAnalysisTelemetryFaultInfo\x12\x1c\n" +
+	"\tparamCode\x18\x01 \x01(\tR\tparamCode\x12$\n" +
+	"\rvalueTypeCode\x18\x02 \x01(\tR\rvalueTypeCode\x12\x1c\n" +
+	"\tthreshold\x18\x03 \x01(\x01R\tthreshold\x12 \n" +
+	"\vpointsCount\x18\x04 \x01(\x05R\vpointsCount\x12\x1a\n" +
+	"\bduration\x18\x05 \x01(\x05R\bduration\x12\x1a\n" +
+	"\bminValue\x18\x06 \x01(\x01R\bminValue\x12\x1a\n" +
+	"\bmaxValue\x18\a \x01(\x01R\bmaxValue\x12\x1c\n" +
+	"\tfirstTime\x18\b \x01(\tR\tfirstTime\x12\x1a\n" +
+	"\blastTime\x18\t \x01(\tR\blastTime\"\xc8\x01\n" +
+	"\x1eAnalysisTelemetryFaultsRequest\x12\x0e\n" +
+	"\x02sn\x18\x01 \x01(\tR\x02sn\x12\x1a\n" +
+	"\btimezone\x18\x02 \x01(\x05R\btimezone\x12\x12\n" +
+	"\x04from\x18\x03 \x01(\tR\x04from\x12\x0e\n" +
+	"\x02to\x18\x04 \x01(\tR\x02to\x12\x12\n" +
+	"\x04step\x18\x05 \x01(\tR\x04step\x12\x1c\n" +
+	"\tparamCode\x18\x06 \x03(\tR\tparamCode\x12$\n" +
+	"\rvalueTypeCode\x18\a \x03(\tR\rvalueTypeCode\"\xd1\x02\n" +
+	"\x1dAnalysisTelemetryFaultSummary\x12\x1c\n" +
+	"\tparamCode\x18\x01 \x01(\tR\tparamCode\x12$\n" +
+	"\rvalueTypeCode\x18\x02 \x01(\tR\rvalueTypeCode\x12\x1c\n" +
+	"\tthreshold\x18\x03 \x01(\x01R\tthreshold\x12\x1e\n" +
+	"\n" +
+	"hoursCount\x18\x04 \x01(\x05R\n" +
+	"hoursCount\x12 \n" +
+	"\vpointsCount\x18\x05 \x01(\x05R\vpointsCount\x12\x1a\n" +
+	"\bduration\x18\x06 \x01(\x05R\bduration\x12\x1a\n" +
+	"\bminValue\x18\a \x01(\x01R\bminValue\x12\x1a\n" +
+	"\bmaxValue\x18\b \x01(\x01R\bmaxValue\x12\x1c\n" +
+	"\tfirstTime\x18\t \x01(\tR\tfirstTime\x12\x1a\n" +
+	"\blastTime\x18\n" +
+	" \x01(\tR\blastTime\"\xab\x02\n" +
+	"\x1bAnalysisTelemetryFaultPoint\x12\x14\n" +
+	"\x05label\x18\x01 \x01(\tR\x05label\x12\x1c\n" +
+	"\tparamCode\x18\x02 \x01(\tR\tparamCode\x12$\n" +
+	"\rvalueTypeCode\x18\x03 \x01(\tR\rvalueTypeCode\x12\x1c\n" +
+	"\tthreshold\x18\x04 \x01(\x01R\tthreshold\x12\x1e\n" +
+	"\n" +
+	"hoursCount\x18\x05 \x01(\x05R\n" +
+	"hoursCount\x12 \n" +
+	"\vpointsCount\x18\x06 \x01(\x05R\vpointsCount\x12\x1a\n" +
+	"\bduration\x18\a \x01(\x05R\bduration\x12\x1a\n" +
+	"\bminValue\x18\b \x01(\x01R\bminValue\x12\x1a\n" +
+	"\bmaxValue\x18\t \x01(\x01R\bmaxValue\"\xea\x01\n" +
+	"\x1cAnalysisTelemetryFaultsReply\x12\x0e\n" +
+	"\x02sn\x18\x01 \x01(\tR\x02sn\x12\x12\n" +
+	"\x04from\x18\x02 \x01(\tR\x04from\x12\x0e\n" +
+	"\x02to\x18\x03 \x01(\tR\x02to\x12\x12\n" +
+	"\x04step\x18\x04 \x01(\tR\x04step\x12B\n" +
+	"\asummary\x18\x05 \x03(\v2(.cybertele.AnalysisTelemetryFaultSummaryR\asummary\x12>\n" +
+	"\x06points\x18\x06 \x03(\v2&.cybertele.AnalysisTelemetryFaultPointR\x06points2\xe3\x03\n" +
 	"\bAnalysis\x124\n" +
 	"\x06Health\x12\x10.cybertele.Empty\x1a\x16.cybertele.HealthReply\"\x00\x12W\n" +
 	"\x0eGetDigitalData\x12$.cybertele.MachineDigitalDataRequest\x1a\x1d.cybertele.MachineDigitalData\"\x00\x12l\n" +
 	"\x18GetAnalysisEventsSummary\x12'.cybertele.AnalysisEventsSummaryRequest\x1a%.cybertele.AnalysisEventsSummaryReply\"\x00\x12f\n" +
-	"\x16GetAnalysisEventDetail\x12%.cybertele.AnalysisEventDetailRequest\x1a#.cybertele.AnalysisEventDetailReply\"\x00B\tZ\a./protob\x06proto3"
+	"\x16GetAnalysisEventDetail\x12%.cybertele.AnalysisEventDetailRequest\x1a#.cybertele.AnalysisEventDetailReply\"\x00\x12r\n" +
+	"\x1aGetAnalysisTelemetryFaults\x12).cybertele.AnalysisTelemetryFaultsRequest\x1a'.cybertele.AnalysisTelemetryFaultsReply\"\x00B\tZ\a./protob\x06proto3"
 
 var (
 	file_analysis_proto_rawDescOnce sync.Once
@@ -842,45 +1435,55 @@ func file_analysis_proto_rawDescGZIP() []byte {
 	return file_analysis_proto_rawDescData
 }
 
-var file_analysis_proto_msgTypes = make([]protoimpl.MessageInfo, 9)
+var file_analysis_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
 var file_analysis_proto_goTypes = []any{
-	(*MachineDigitalDataRequest)(nil),    // 0: cybertele.MachineDigitalDataRequest
-	(*DigitalEventBlock)(nil),            // 1: cybertele.DigitalEventBlock
-	(*MachineDigitalData)(nil),           // 2: cybertele.MachineDigitalData
-	(*AnalysisEventsSummaryRequest)(nil), // 3: cybertele.AnalysisEventsSummaryRequest
-	(*AnalysisEventSummary)(nil),         // 4: cybertele.AnalysisEventSummary
-	(*AnalysisEventsSummaryReply)(nil),   // 5: cybertele.AnalysisEventsSummaryReply
-	(*AnalysisEventDetailRequest)(nil),   // 6: cybertele.AnalysisEventDetailRequest
-	(*AnalysisEventDetailPoint)(nil),     // 7: cybertele.AnalysisEventDetailPoint
-	(*AnalysisEventDetailReply)(nil),     // 8: cybertele.AnalysisEventDetailReply
-	(*DigitalParam)(nil),                 // 9: cybertele.DigitalParam
-	(*EventBlock)(nil),                   // 10: cybertele.EventBlock
-	(*Empty)(nil),                        // 11: cybertele.Empty
-	(*HealthReply)(nil),                  // 12: cybertele.HealthReply
+	(*MachineDigitalDataRequest)(nil),      // 0: cybertele.MachineDigitalDataRequest
+	(*DigitalEventBlock)(nil),              // 1: cybertele.DigitalEventBlock
+	(*MachineDigitalData)(nil),             // 2: cybertele.MachineDigitalData
+	(*AnalysisEventsSummaryRequest)(nil),   // 3: cybertele.AnalysisEventsSummaryRequest
+	(*AnalysisEventSummary)(nil),           // 4: cybertele.AnalysisEventSummary
+	(*AnalysisEventsSummaryReply)(nil),     // 5: cybertele.AnalysisEventsSummaryReply
+	(*AnalysisEventDetailRequest)(nil),     // 6: cybertele.AnalysisEventDetailRequest
+	(*AnalysisEventDetailPoint)(nil),       // 7: cybertele.AnalysisEventDetailPoint
+	(*AnalysisEventDetailReply)(nil),       // 8: cybertele.AnalysisEventDetailReply
+	(*AnalysisTelemetryFaultInfo)(nil),     // 9: cybertele.AnalysisTelemetryFaultInfo
+	(*AnalysisTelemetryFaultsRequest)(nil), // 10: cybertele.AnalysisTelemetryFaultsRequest
+	(*AnalysisTelemetryFaultSummary)(nil),  // 11: cybertele.AnalysisTelemetryFaultSummary
+	(*AnalysisTelemetryFaultPoint)(nil),    // 12: cybertele.AnalysisTelemetryFaultPoint
+	(*AnalysisTelemetryFaultsReply)(nil),   // 13: cybertele.AnalysisTelemetryFaultsReply
+	(*DigitalParam)(nil),                   // 14: cybertele.DigitalParam
+	(*EventBlock)(nil),                     // 15: cybertele.EventBlock
+	(*Empty)(nil),                          // 16: cybertele.Empty
+	(*HealthReply)(nil),                    // 17: cybertele.HealthReply
 }
 var file_analysis_proto_depIdxs = []int32{
-	9,  // 0: cybertele.DigitalEventBlock.param:type_name -> cybertele.DigitalParam
-	10, // 1: cybertele.DigitalEventBlock.blocks:type_name -> cybertele.EventBlock
-	10, // 2: cybertele.MachineDigitalData.connections:type_name -> cybertele.EventBlock
-	10, // 3: cybertele.MachineDigitalData.engines:type_name -> cybertele.EventBlock
-	10, // 4: cybertele.MachineDigitalData.jobs:type_name -> cybertele.EventBlock
-	10, // 5: cybertele.MachineDigitalData.wh:type_name -> cybertele.EventBlock
+	14, // 0: cybertele.DigitalEventBlock.param:type_name -> cybertele.DigitalParam
+	15, // 1: cybertele.DigitalEventBlock.blocks:type_name -> cybertele.EventBlock
+	15, // 2: cybertele.MachineDigitalData.connections:type_name -> cybertele.EventBlock
+	15, // 3: cybertele.MachineDigitalData.engines:type_name -> cybertele.EventBlock
+	15, // 4: cybertele.MachineDigitalData.jobs:type_name -> cybertele.EventBlock
+	15, // 5: cybertele.MachineDigitalData.wh:type_name -> cybertele.EventBlock
 	1,  // 6: cybertele.MachineDigitalData.data:type_name -> cybertele.DigitalEventBlock
 	4,  // 7: cybertele.AnalysisEventsSummaryReply.events:type_name -> cybertele.AnalysisEventSummary
-	7,  // 8: cybertele.AnalysisEventDetailReply.points:type_name -> cybertele.AnalysisEventDetailPoint
-	11, // 9: cybertele.Analysis.Health:input_type -> cybertele.Empty
-	0,  // 10: cybertele.Analysis.GetDigitalData:input_type -> cybertele.MachineDigitalDataRequest
-	3,  // 11: cybertele.Analysis.GetAnalysisEventsSummary:input_type -> cybertele.AnalysisEventsSummaryRequest
-	6,  // 12: cybertele.Analysis.GetAnalysisEventDetail:input_type -> cybertele.AnalysisEventDetailRequest
-	12, // 13: cybertele.Analysis.Health:output_type -> cybertele.HealthReply
-	2,  // 14: cybertele.Analysis.GetDigitalData:output_type -> cybertele.MachineDigitalData
-	5,  // 15: cybertele.Analysis.GetAnalysisEventsSummary:output_type -> cybertele.AnalysisEventsSummaryReply
-	8,  // 16: cybertele.Analysis.GetAnalysisEventDetail:output_type -> cybertele.AnalysisEventDetailReply
-	13, // [13:17] is the sub-list for method output_type
-	9,  // [9:13] is the sub-list for method input_type
-	9,  // [9:9] is the sub-list for extension type_name
-	9,  // [9:9] is the sub-list for extension extendee
-	0,  // [0:9] is the sub-list for field type_name
+	9,  // 8: cybertele.AnalysisEventDetailPoint.faults:type_name -> cybertele.AnalysisTelemetryFaultInfo
+	7,  // 9: cybertele.AnalysisEventDetailReply.points:type_name -> cybertele.AnalysisEventDetailPoint
+	11, // 10: cybertele.AnalysisTelemetryFaultsReply.summary:type_name -> cybertele.AnalysisTelemetryFaultSummary
+	12, // 11: cybertele.AnalysisTelemetryFaultsReply.points:type_name -> cybertele.AnalysisTelemetryFaultPoint
+	16, // 12: cybertele.Analysis.Health:input_type -> cybertele.Empty
+	0,  // 13: cybertele.Analysis.GetDigitalData:input_type -> cybertele.MachineDigitalDataRequest
+	3,  // 14: cybertele.Analysis.GetAnalysisEventsSummary:input_type -> cybertele.AnalysisEventsSummaryRequest
+	6,  // 15: cybertele.Analysis.GetAnalysisEventDetail:input_type -> cybertele.AnalysisEventDetailRequest
+	10, // 16: cybertele.Analysis.GetAnalysisTelemetryFaults:input_type -> cybertele.AnalysisTelemetryFaultsRequest
+	17, // 17: cybertele.Analysis.Health:output_type -> cybertele.HealthReply
+	2,  // 18: cybertele.Analysis.GetDigitalData:output_type -> cybertele.MachineDigitalData
+	5,  // 19: cybertele.Analysis.GetAnalysisEventsSummary:output_type -> cybertele.AnalysisEventsSummaryReply
+	8,  // 20: cybertele.Analysis.GetAnalysisEventDetail:output_type -> cybertele.AnalysisEventDetailReply
+	13, // 21: cybertele.Analysis.GetAnalysisTelemetryFaults:output_type -> cybertele.AnalysisTelemetryFaultsReply
+	17, // [17:22] is the sub-list for method output_type
+	12, // [12:17] is the sub-list for method input_type
+	12, // [12:12] is the sub-list for extension type_name
+	12, // [12:12] is the sub-list for extension extendee
+	0,  // [0:12] is the sub-list for field type_name
 }
 
 func init() { file_analysis_proto_init() }
@@ -895,7 +1498,7 @@ func file_analysis_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_analysis_proto_rawDesc), len(file_analysis_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   9,
+			NumMessages:   14,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

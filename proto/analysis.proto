@@ -10,6 +10,7 @@ service Analysis {
     rpc GetDigitalData (MachineDigitalDataRequest) returns(MachineDigitalData) {}
     rpc GetAnalysisEventsSummary (AnalysisEventsSummaryRequest) returns (AnalysisEventsSummaryReply) {}
     rpc GetAnalysisEventDetail (AnalysisEventDetailRequest) returns (AnalysisEventDetailReply) {}
+    rpc GetAnalysisTelemetryFaults (AnalysisTelemetryFaultsRequest) returns (AnalysisTelemetryFaultsReply) {}
 }
 
 message MachineDigitalDataRequest {
@@ -83,6 +84,9 @@ message AnalysisEventDetailPoint {
     int32 durationInBase = 3; // сумма duration_in_base в бакете, сек
     double percent = 4;       // процент в бакете
     string level = 5;         // уровень в бакете
+    int32 faultDuration = 6;  // суммарная длительность ошибочных значений в бакете, сек
+    int32 faultPoints = 7;    // число ошибочных точек в бакете
+    repeated AnalysisTelemetryFaultInfo faults = 8; // детализация по параметрам и сторонам
 }
 
 message AnalysisEventDetailReply {
@@ -92,4 +96,66 @@ message AnalysisEventDetailReply {
     string step = 4;
     string eventCode = 5;
     repeated AnalysisEventDetailPoint points = 6;
+}
+
+// AnalysisTelemetryFaultInfo — ошибочные значения одного параметра и стороны
+// порога, исключённые из расчёта события.
+message AnalysisTelemetryFaultInfo {
+    string paramCode = 1;
+    string valueTypeCode = 2; // fault_min | fault_max
+    double threshold = 3;
+    int32 pointsCount = 4;
+    int32 duration = 5;
+    double minValue = 6;
+    double maxValue = 7;
+    string firstTime = 8;
+    string lastTime = 9;
+}
+
+// AnalysisTelemetryFaultsRequest — ошибки телеметрии машины за период.
+// Пустой step означает, что нужна только сводка.
+message AnalysisTelemetryFaultsRequest {
+    string sn = 1;
+    int32 timezone = 2;
+    string from = 3; // YYYY-MM-DD
+    string to = 4;   // YYYY-MM-DD включительно
+    string step = 5; // hour | day | week | month; пусто — только сводка
+    repeated string paramCode = 6;
+    repeated string valueTypeCode = 7;
+}
+
+// AnalysisTelemetryFaultSummary — сводка по параметру, стороне и порогу.
+message AnalysisTelemetryFaultSummary {
+    string paramCode = 1;
+    string valueTypeCode = 2;
+    double threshold = 3;
+    int32 hoursCount = 4;
+    int32 pointsCount = 5;
+    int32 duration = 6;
+    double minValue = 7;
+    double maxValue = 8;
+    string firstTime = 9;
+    string lastTime = 10;
+}
+
+// AnalysisTelemetryFaultPoint — ошибки параметра и стороны в бакете шага.
+message AnalysisTelemetryFaultPoint {
+    string label = 1;
+    string paramCode = 2;
+    string valueTypeCode = 3;
+    double threshold = 4;
+    int32 hoursCount = 5;
+    int32 pointsCount = 6;
+    int32 duration = 7;
+    double minValue = 8;
+    double maxValue = 9;
+}
+
+message AnalysisTelemetryFaultsReply {
+    string sn = 1;
+    string from = 2;
+    string to = 3;
+    string step = 4;
+    repeated AnalysisTelemetryFaultSummary summary = 5;
+    repeated AnalysisTelemetryFaultPoint points = 6;
 }
