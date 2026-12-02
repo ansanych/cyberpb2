@@ -11,6 +11,12 @@ service Analysis {
     rpc GetAnalysisEventsSummary (AnalysisEventsSummaryRequest) returns (AnalysisEventsSummaryReply) {}
     rpc GetAnalysisEventDetail (AnalysisEventDetailRequest) returns (AnalysisEventDetailReply) {}
     rpc GetAnalysisTelemetryFaults (AnalysisTelemetryFaultsRequest) returns (AnalysisTelemetryFaultsReply) {}
+    // Запуск исторического пересчёта фиксаций в фоне.
+    rpc StartAnalysisBackfill (AnalysisBackfillStartRequest) returns (AnalysisBackfillJob) {}
+    // Статус задания backfill по jobKey (пустой jobKey — последнее задание).
+    rpc GetAnalysisBackfillStatus (AnalysisBackfillStatusRequest) returns (AnalysisBackfillJob) {}
+    // Отмена выполняющегося задания backfill.
+    rpc CancelAnalysisBackfill (AnalysisBackfillCancelRequest) returns (AnalysisBackfillJob) {}
 }
 
 message MachineDigitalDataRequest {
@@ -158,4 +164,42 @@ message AnalysisTelemetryFaultsReply {
     string step = 4;
     repeated AnalysisTelemetryFaultSummary summary = 5;
     repeated AnalysisTelemetryFaultPoint points = 6;
+}
+
+// AnalysisBackfillStartRequest — параметры запуска исторического пересчёта.
+// all и missing взаимоисключающие; если не задан ни один — используется all.
+message AnalysisBackfillStartRequest {
+    repeated string event = 1;  // коды событий; пусто — все включённые события
+    repeated string sn = 2;     // SN машин; пусто — без фильтра
+    bool all = 3;               // пересчитать все машины
+    bool missing = 4;           // только машины с matching без фиксаций
+    bool restart = 5;           // удалить прогресс и начать заново
+    bool ready_only = 6;        // только готовые часы
+    int32 chunk_hours = 7;      // размер чанка; 0 — значение из конфигурации
+}
+
+// AnalysisBackfillJob — состояние задания backfill.
+message AnalysisBackfillJob {
+    string job_key = 1;
+    string status = 2;               // running | done | failed | cancelled | superseded
+    string event_codes = 3;          // CSV кодов событий
+    string sn_filter = 4;            // CSV SN-фильтра
+    string last_processed_hour = 5;  // RFC3339
+    string range_from = 6;           // RFC3339, начало диапазона
+    string range_to = 7;             // RFC3339, конец диапазона
+    string started_at = 8;           // RFC3339
+    string updated_at = 9;           // RFC3339
+    string last_error = 10;
+    double percent = 11;             // прогресс 0..100
+    int64 processed_hours = 12;
+    int64 total_hours = 13;
+    bool running = 14;               // задание выполняется в текущем процессе
+}
+
+message AnalysisBackfillStatusRequest {
+    string job_key = 1; // пусто — последнее задание
+}
+
+message AnalysisBackfillCancelRequest {
+    string job_key = 1; // пусто — текущее задание
 }

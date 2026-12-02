@@ -24,6 +24,9 @@ const (
 	Analysis_GetAnalysisEventsSummary_FullMethodName   = "/cybertele.Analysis/GetAnalysisEventsSummary"
 	Analysis_GetAnalysisEventDetail_FullMethodName     = "/cybertele.Analysis/GetAnalysisEventDetail"
 	Analysis_GetAnalysisTelemetryFaults_FullMethodName = "/cybertele.Analysis/GetAnalysisTelemetryFaults"
+	Analysis_StartAnalysisBackfill_FullMethodName      = "/cybertele.Analysis/StartAnalysisBackfill"
+	Analysis_GetAnalysisBackfillStatus_FullMethodName  = "/cybertele.Analysis/GetAnalysisBackfillStatus"
+	Analysis_CancelAnalysisBackfill_FullMethodName     = "/cybertele.Analysis/CancelAnalysisBackfill"
 )
 
 // AnalysisClient is the client API for Analysis service.
@@ -35,6 +38,12 @@ type AnalysisClient interface {
 	GetAnalysisEventsSummary(ctx context.Context, in *AnalysisEventsSummaryRequest, opts ...grpc.CallOption) (*AnalysisEventsSummaryReply, error)
 	GetAnalysisEventDetail(ctx context.Context, in *AnalysisEventDetailRequest, opts ...grpc.CallOption) (*AnalysisEventDetailReply, error)
 	GetAnalysisTelemetryFaults(ctx context.Context, in *AnalysisTelemetryFaultsRequest, opts ...grpc.CallOption) (*AnalysisTelemetryFaultsReply, error)
+	// Запуск исторического пересчёта фиксаций в фоне.
+	StartAnalysisBackfill(ctx context.Context, in *AnalysisBackfillStartRequest, opts ...grpc.CallOption) (*AnalysisBackfillJob, error)
+	// Статус задания backfill по jobKey (пустой jobKey — последнее задание).
+	GetAnalysisBackfillStatus(ctx context.Context, in *AnalysisBackfillStatusRequest, opts ...grpc.CallOption) (*AnalysisBackfillJob, error)
+	// Отмена выполняющегося задания backfill.
+	CancelAnalysisBackfill(ctx context.Context, in *AnalysisBackfillCancelRequest, opts ...grpc.CallOption) (*AnalysisBackfillJob, error)
 }
 
 type analysisClient struct {
@@ -95,6 +104,36 @@ func (c *analysisClient) GetAnalysisTelemetryFaults(ctx context.Context, in *Ana
 	return out, nil
 }
 
+func (c *analysisClient) StartAnalysisBackfill(ctx context.Context, in *AnalysisBackfillStartRequest, opts ...grpc.CallOption) (*AnalysisBackfillJob, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnalysisBackfillJob)
+	err := c.cc.Invoke(ctx, Analysis_StartAnalysisBackfill_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *analysisClient) GetAnalysisBackfillStatus(ctx context.Context, in *AnalysisBackfillStatusRequest, opts ...grpc.CallOption) (*AnalysisBackfillJob, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnalysisBackfillJob)
+	err := c.cc.Invoke(ctx, Analysis_GetAnalysisBackfillStatus_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *analysisClient) CancelAnalysisBackfill(ctx context.Context, in *AnalysisBackfillCancelRequest, opts ...grpc.CallOption) (*AnalysisBackfillJob, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(AnalysisBackfillJob)
+	err := c.cc.Invoke(ctx, Analysis_CancelAnalysisBackfill_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // AnalysisServer is the server API for Analysis service.
 // All implementations must embed UnimplementedAnalysisServer
 // for forward compatibility.
@@ -104,6 +143,12 @@ type AnalysisServer interface {
 	GetAnalysisEventsSummary(context.Context, *AnalysisEventsSummaryRequest) (*AnalysisEventsSummaryReply, error)
 	GetAnalysisEventDetail(context.Context, *AnalysisEventDetailRequest) (*AnalysisEventDetailReply, error)
 	GetAnalysisTelemetryFaults(context.Context, *AnalysisTelemetryFaultsRequest) (*AnalysisTelemetryFaultsReply, error)
+	// Запуск исторического пересчёта фиксаций в фоне.
+	StartAnalysisBackfill(context.Context, *AnalysisBackfillStartRequest) (*AnalysisBackfillJob, error)
+	// Статус задания backfill по jobKey (пустой jobKey — последнее задание).
+	GetAnalysisBackfillStatus(context.Context, *AnalysisBackfillStatusRequest) (*AnalysisBackfillJob, error)
+	// Отмена выполняющегося задания backfill.
+	CancelAnalysisBackfill(context.Context, *AnalysisBackfillCancelRequest) (*AnalysisBackfillJob, error)
 	mustEmbedUnimplementedAnalysisServer()
 }
 
@@ -128,6 +173,15 @@ func (UnimplementedAnalysisServer) GetAnalysisEventDetail(context.Context, *Anal
 }
 func (UnimplementedAnalysisServer) GetAnalysisTelemetryFaults(context.Context, *AnalysisTelemetryFaultsRequest) (*AnalysisTelemetryFaultsReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetAnalysisTelemetryFaults not implemented")
+}
+func (UnimplementedAnalysisServer) StartAnalysisBackfill(context.Context, *AnalysisBackfillStartRequest) (*AnalysisBackfillJob, error) {
+	return nil, status.Error(codes.Unimplemented, "method StartAnalysisBackfill not implemented")
+}
+func (UnimplementedAnalysisServer) GetAnalysisBackfillStatus(context.Context, *AnalysisBackfillStatusRequest) (*AnalysisBackfillJob, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetAnalysisBackfillStatus not implemented")
+}
+func (UnimplementedAnalysisServer) CancelAnalysisBackfill(context.Context, *AnalysisBackfillCancelRequest) (*AnalysisBackfillJob, error) {
+	return nil, status.Error(codes.Unimplemented, "method CancelAnalysisBackfill not implemented")
 }
 func (UnimplementedAnalysisServer) mustEmbedUnimplementedAnalysisServer() {}
 func (UnimplementedAnalysisServer) testEmbeddedByValue()                  {}
@@ -240,6 +294,60 @@ func _Analysis_GetAnalysisTelemetryFaults_Handler(srv interface{}, ctx context.C
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Analysis_StartAnalysisBackfill_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AnalysisBackfillStartRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AnalysisServer).StartAnalysisBackfill(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Analysis_StartAnalysisBackfill_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AnalysisServer).StartAnalysisBackfill(ctx, req.(*AnalysisBackfillStartRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Analysis_GetAnalysisBackfillStatus_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AnalysisBackfillStatusRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AnalysisServer).GetAnalysisBackfillStatus(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Analysis_GetAnalysisBackfillStatus_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AnalysisServer).GetAnalysisBackfillStatus(ctx, req.(*AnalysisBackfillStatusRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Analysis_CancelAnalysisBackfill_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(AnalysisBackfillCancelRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(AnalysisServer).CancelAnalysisBackfill(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Analysis_CancelAnalysisBackfill_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(AnalysisServer).CancelAnalysisBackfill(ctx, req.(*AnalysisBackfillCancelRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Analysis_ServiceDesc is the grpc.ServiceDesc for Analysis service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -266,6 +374,18 @@ var Analysis_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetAnalysisTelemetryFaults",
 			Handler:    _Analysis_GetAnalysisTelemetryFaults_Handler,
+		},
+		{
+			MethodName: "StartAnalysisBackfill",
+			Handler:    _Analysis_StartAnalysisBackfill_Handler,
+		},
+		{
+			MethodName: "GetAnalysisBackfillStatus",
+			Handler:    _Analysis_GetAnalysisBackfillStatus_Handler,
+		},
+		{
+			MethodName: "CancelAnalysisBackfill",
+			Handler:    _Analysis_CancelAnalysisBackfill_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

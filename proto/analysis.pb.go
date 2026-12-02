@@ -1295,6 +1295,337 @@ func (x *AnalysisTelemetryFaultsReply) GetPoints() []*AnalysisTelemetryFaultPoin
 	return nil
 }
 
+// AnalysisBackfillStartRequest — параметры запуска исторического пересчёта.
+// all и missing взаимоисключающие; если не задан ни один — используется all.
+type AnalysisBackfillStartRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Event         []string               `protobuf:"bytes,1,rep,name=event,proto3" json:"event,omitempty"`                              // коды событий; пусто — все включённые события
+	Sn            []string               `protobuf:"bytes,2,rep,name=sn,proto3" json:"sn,omitempty"`                                    // SN машин; пусто — без фильтра
+	All           bool                   `protobuf:"varint,3,opt,name=all,proto3" json:"all,omitempty"`                                 // пересчитать все машины
+	Missing       bool                   `protobuf:"varint,4,opt,name=missing,proto3" json:"missing,omitempty"`                         // только машины с matching без фиксаций
+	Restart       bool                   `protobuf:"varint,5,opt,name=restart,proto3" json:"restart,omitempty"`                         // удалить прогресс и начать заново
+	ReadyOnly     bool                   `protobuf:"varint,6,opt,name=ready_only,json=readyOnly,proto3" json:"ready_only,omitempty"`    // только готовые часы
+	ChunkHours    int32                  `protobuf:"varint,7,opt,name=chunk_hours,json=chunkHours,proto3" json:"chunk_hours,omitempty"` // размер чанка; 0 — значение из конфигурации
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnalysisBackfillStartRequest) Reset() {
+	*x = AnalysisBackfillStartRequest{}
+	mi := &file_analysis_proto_msgTypes[14]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalysisBackfillStartRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalysisBackfillStartRequest) ProtoMessage() {}
+
+func (x *AnalysisBackfillStartRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_analysis_proto_msgTypes[14]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalysisBackfillStartRequest.ProtoReflect.Descriptor instead.
+func (*AnalysisBackfillStartRequest) Descriptor() ([]byte, []int) {
+	return file_analysis_proto_rawDescGZIP(), []int{14}
+}
+
+func (x *AnalysisBackfillStartRequest) GetEvent() []string {
+	if x != nil {
+		return x.Event
+	}
+	return nil
+}
+
+func (x *AnalysisBackfillStartRequest) GetSn() []string {
+	if x != nil {
+		return x.Sn
+	}
+	return nil
+}
+
+func (x *AnalysisBackfillStartRequest) GetAll() bool {
+	if x != nil {
+		return x.All
+	}
+	return false
+}
+
+func (x *AnalysisBackfillStartRequest) GetMissing() bool {
+	if x != nil {
+		return x.Missing
+	}
+	return false
+}
+
+func (x *AnalysisBackfillStartRequest) GetRestart() bool {
+	if x != nil {
+		return x.Restart
+	}
+	return false
+}
+
+func (x *AnalysisBackfillStartRequest) GetReadyOnly() bool {
+	if x != nil {
+		return x.ReadyOnly
+	}
+	return false
+}
+
+func (x *AnalysisBackfillStartRequest) GetChunkHours() int32 {
+	if x != nil {
+		return x.ChunkHours
+	}
+	return 0
+}
+
+// AnalysisBackfillJob — состояние задания backfill.
+type AnalysisBackfillJob struct {
+	state             protoimpl.MessageState `protogen:"open.v1"`
+	JobKey            string                 `protobuf:"bytes,1,opt,name=job_key,json=jobKey,proto3" json:"job_key,omitempty"`
+	Status            string                 `protobuf:"bytes,2,opt,name=status,proto3" json:"status,omitempty"`                                                  // running | done | failed | cancelled | superseded
+	EventCodes        string                 `protobuf:"bytes,3,opt,name=event_codes,json=eventCodes,proto3" json:"event_codes,omitempty"`                        // CSV кодов событий
+	SnFilter          string                 `protobuf:"bytes,4,opt,name=sn_filter,json=snFilter,proto3" json:"sn_filter,omitempty"`                              // CSV SN-фильтра
+	LastProcessedHour string                 `protobuf:"bytes,5,opt,name=last_processed_hour,json=lastProcessedHour,proto3" json:"last_processed_hour,omitempty"` // RFC3339
+	RangeFrom         string                 `protobuf:"bytes,6,opt,name=range_from,json=rangeFrom,proto3" json:"range_from,omitempty"`                           // RFC3339, начало диапазона
+	RangeTo           string                 `protobuf:"bytes,7,opt,name=range_to,json=rangeTo,proto3" json:"range_to,omitempty"`                                 // RFC3339, конец диапазона
+	StartedAt         string                 `protobuf:"bytes,8,opt,name=started_at,json=startedAt,proto3" json:"started_at,omitempty"`                           // RFC3339
+	UpdatedAt         string                 `protobuf:"bytes,9,opt,name=updated_at,json=updatedAt,proto3" json:"updated_at,omitempty"`                           // RFC3339
+	LastError         string                 `protobuf:"bytes,10,opt,name=last_error,json=lastError,proto3" json:"last_error,omitempty"`
+	Percent           float64                `protobuf:"fixed64,11,opt,name=percent,proto3" json:"percent,omitempty"` // прогресс 0..100
+	ProcessedHours    int64                  `protobuf:"varint,12,opt,name=processed_hours,json=processedHours,proto3" json:"processed_hours,omitempty"`
+	TotalHours        int64                  `protobuf:"varint,13,opt,name=total_hours,json=totalHours,proto3" json:"total_hours,omitempty"`
+	Running           bool                   `protobuf:"varint,14,opt,name=running,proto3" json:"running,omitempty"` // задание выполняется в текущем процессе
+	unknownFields     protoimpl.UnknownFields
+	sizeCache         protoimpl.SizeCache
+}
+
+func (x *AnalysisBackfillJob) Reset() {
+	*x = AnalysisBackfillJob{}
+	mi := &file_analysis_proto_msgTypes[15]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalysisBackfillJob) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalysisBackfillJob) ProtoMessage() {}
+
+func (x *AnalysisBackfillJob) ProtoReflect() protoreflect.Message {
+	mi := &file_analysis_proto_msgTypes[15]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalysisBackfillJob.ProtoReflect.Descriptor instead.
+func (*AnalysisBackfillJob) Descriptor() ([]byte, []int) {
+	return file_analysis_proto_rawDescGZIP(), []int{15}
+}
+
+func (x *AnalysisBackfillJob) GetJobKey() string {
+	if x != nil {
+		return x.JobKey
+	}
+	return ""
+}
+
+func (x *AnalysisBackfillJob) GetStatus() string {
+	if x != nil {
+		return x.Status
+	}
+	return ""
+}
+
+func (x *AnalysisBackfillJob) GetEventCodes() string {
+	if x != nil {
+		return x.EventCodes
+	}
+	return ""
+}
+
+func (x *AnalysisBackfillJob) GetSnFilter() string {
+	if x != nil {
+		return x.SnFilter
+	}
+	return ""
+}
+
+func (x *AnalysisBackfillJob) GetLastProcessedHour() string {
+	if x != nil {
+		return x.LastProcessedHour
+	}
+	return ""
+}
+
+func (x *AnalysisBackfillJob) GetRangeFrom() string {
+	if x != nil {
+		return x.RangeFrom
+	}
+	return ""
+}
+
+func (x *AnalysisBackfillJob) GetRangeTo() string {
+	if x != nil {
+		return x.RangeTo
+	}
+	return ""
+}
+
+func (x *AnalysisBackfillJob) GetStartedAt() string {
+	if x != nil {
+		return x.StartedAt
+	}
+	return ""
+}
+
+func (x *AnalysisBackfillJob) GetUpdatedAt() string {
+	if x != nil {
+		return x.UpdatedAt
+	}
+	return ""
+}
+
+func (x *AnalysisBackfillJob) GetLastError() string {
+	if x != nil {
+		return x.LastError
+	}
+	return ""
+}
+
+func (x *AnalysisBackfillJob) GetPercent() float64 {
+	if x != nil {
+		return x.Percent
+	}
+	return 0
+}
+
+func (x *AnalysisBackfillJob) GetProcessedHours() int64 {
+	if x != nil {
+		return x.ProcessedHours
+	}
+	return 0
+}
+
+func (x *AnalysisBackfillJob) GetTotalHours() int64 {
+	if x != nil {
+		return x.TotalHours
+	}
+	return 0
+}
+
+func (x *AnalysisBackfillJob) GetRunning() bool {
+	if x != nil {
+		return x.Running
+	}
+	return false
+}
+
+type AnalysisBackfillStatusRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	JobKey        string                 `protobuf:"bytes,1,opt,name=job_key,json=jobKey,proto3" json:"job_key,omitempty"` // пусто — последнее задание
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnalysisBackfillStatusRequest) Reset() {
+	*x = AnalysisBackfillStatusRequest{}
+	mi := &file_analysis_proto_msgTypes[16]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalysisBackfillStatusRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalysisBackfillStatusRequest) ProtoMessage() {}
+
+func (x *AnalysisBackfillStatusRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_analysis_proto_msgTypes[16]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalysisBackfillStatusRequest.ProtoReflect.Descriptor instead.
+func (*AnalysisBackfillStatusRequest) Descriptor() ([]byte, []int) {
+	return file_analysis_proto_rawDescGZIP(), []int{16}
+}
+
+func (x *AnalysisBackfillStatusRequest) GetJobKey() string {
+	if x != nil {
+		return x.JobKey
+	}
+	return ""
+}
+
+type AnalysisBackfillCancelRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	JobKey        string                 `protobuf:"bytes,1,opt,name=job_key,json=jobKey,proto3" json:"job_key,omitempty"` // пусто — текущее задание
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *AnalysisBackfillCancelRequest) Reset() {
+	*x = AnalysisBackfillCancelRequest{}
+	mi := &file_analysis_proto_msgTypes[17]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *AnalysisBackfillCancelRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*AnalysisBackfillCancelRequest) ProtoMessage() {}
+
+func (x *AnalysisBackfillCancelRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_analysis_proto_msgTypes[17]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use AnalysisBackfillCancelRequest.ProtoReflect.Descriptor instead.
+func (*AnalysisBackfillCancelRequest) Descriptor() ([]byte, []int) {
+	return file_analysis_proto_rawDescGZIP(), []int{17}
+}
+
+func (x *AnalysisBackfillCancelRequest) GetJobKey() string {
+	if x != nil {
+		return x.JobKey
+	}
+	return ""
+}
+
 var File_analysis_proto protoreflect.FileDescriptor
 
 const file_analysis_proto_rawDesc = "" +
@@ -1415,13 +1746,52 @@ const file_analysis_proto_rawDesc = "" +
 	"\x02to\x18\x03 \x01(\tR\x02to\x12\x12\n" +
 	"\x04step\x18\x04 \x01(\tR\x04step\x12B\n" +
 	"\asummary\x18\x05 \x03(\v2(.cybertele.AnalysisTelemetryFaultSummaryR\asummary\x12>\n" +
-	"\x06points\x18\x06 \x03(\v2&.cybertele.AnalysisTelemetryFaultPointR\x06points2\xe3\x03\n" +
+	"\x06points\x18\x06 \x03(\v2&.cybertele.AnalysisTelemetryFaultPointR\x06points\"\xca\x01\n" +
+	"\x1cAnalysisBackfillStartRequest\x12\x14\n" +
+	"\x05event\x18\x01 \x03(\tR\x05event\x12\x0e\n" +
+	"\x02sn\x18\x02 \x03(\tR\x02sn\x12\x10\n" +
+	"\x03all\x18\x03 \x01(\bR\x03all\x12\x18\n" +
+	"\amissing\x18\x04 \x01(\bR\amissing\x12\x18\n" +
+	"\arestart\x18\x05 \x01(\bR\arestart\x12\x1d\n" +
+	"\n" +
+	"ready_only\x18\x06 \x01(\bR\treadyOnly\x12\x1f\n" +
+	"\vchunk_hours\x18\a \x01(\x05R\n" +
+	"chunkHours\"\xc9\x03\n" +
+	"\x13AnalysisBackfillJob\x12\x17\n" +
+	"\ajob_key\x18\x01 \x01(\tR\x06jobKey\x12\x16\n" +
+	"\x06status\x18\x02 \x01(\tR\x06status\x12\x1f\n" +
+	"\vevent_codes\x18\x03 \x01(\tR\n" +
+	"eventCodes\x12\x1b\n" +
+	"\tsn_filter\x18\x04 \x01(\tR\bsnFilter\x12.\n" +
+	"\x13last_processed_hour\x18\x05 \x01(\tR\x11lastProcessedHour\x12\x1d\n" +
+	"\n" +
+	"range_from\x18\x06 \x01(\tR\trangeFrom\x12\x19\n" +
+	"\brange_to\x18\a \x01(\tR\arangeTo\x12\x1d\n" +
+	"\n" +
+	"started_at\x18\b \x01(\tR\tstartedAt\x12\x1d\n" +
+	"\n" +
+	"updated_at\x18\t \x01(\tR\tupdatedAt\x12\x1d\n" +
+	"\n" +
+	"last_error\x18\n" +
+	" \x01(\tR\tlastError\x12\x18\n" +
+	"\apercent\x18\v \x01(\x01R\apercent\x12'\n" +
+	"\x0fprocessed_hours\x18\f \x01(\x03R\x0eprocessedHours\x12\x1f\n" +
+	"\vtotal_hours\x18\r \x01(\x03R\n" +
+	"totalHours\x12\x18\n" +
+	"\arunning\x18\x0e \x01(\bR\arunning\"8\n" +
+	"\x1dAnalysisBackfillStatusRequest\x12\x17\n" +
+	"\ajob_key\x18\x01 \x01(\tR\x06jobKey\"8\n" +
+	"\x1dAnalysisBackfillCancelRequest\x12\x17\n" +
+	"\ajob_key\x18\x01 \x01(\tR\x06jobKey2\x96\x06\n" +
 	"\bAnalysis\x124\n" +
 	"\x06Health\x12\x10.cybertele.Empty\x1a\x16.cybertele.HealthReply\"\x00\x12W\n" +
 	"\x0eGetDigitalData\x12$.cybertele.MachineDigitalDataRequest\x1a\x1d.cybertele.MachineDigitalData\"\x00\x12l\n" +
 	"\x18GetAnalysisEventsSummary\x12'.cybertele.AnalysisEventsSummaryRequest\x1a%.cybertele.AnalysisEventsSummaryReply\"\x00\x12f\n" +
 	"\x16GetAnalysisEventDetail\x12%.cybertele.AnalysisEventDetailRequest\x1a#.cybertele.AnalysisEventDetailReply\"\x00\x12r\n" +
-	"\x1aGetAnalysisTelemetryFaults\x12).cybertele.AnalysisTelemetryFaultsRequest\x1a'.cybertele.AnalysisTelemetryFaultsReply\"\x00B\tZ\a./protob\x06proto3"
+	"\x1aGetAnalysisTelemetryFaults\x12).cybertele.AnalysisTelemetryFaultsRequest\x1a'.cybertele.AnalysisTelemetryFaultsReply\"\x00\x12b\n" +
+	"\x15StartAnalysisBackfill\x12'.cybertele.AnalysisBackfillStartRequest\x1a\x1e.cybertele.AnalysisBackfillJob\"\x00\x12g\n" +
+	"\x19GetAnalysisBackfillStatus\x12(.cybertele.AnalysisBackfillStatusRequest\x1a\x1e.cybertele.AnalysisBackfillJob\"\x00\x12d\n" +
+	"\x16CancelAnalysisBackfill\x12(.cybertele.AnalysisBackfillCancelRequest\x1a\x1e.cybertele.AnalysisBackfillJob\"\x00B\tZ\a./protob\x06proto3"
 
 var (
 	file_analysis_proto_rawDescOnce sync.Once
@@ -1435,7 +1805,7 @@ func file_analysis_proto_rawDescGZIP() []byte {
 	return file_analysis_proto_rawDescData
 }
 
-var file_analysis_proto_msgTypes = make([]protoimpl.MessageInfo, 14)
+var file_analysis_proto_msgTypes = make([]protoimpl.MessageInfo, 18)
 var file_analysis_proto_goTypes = []any{
 	(*MachineDigitalDataRequest)(nil),      // 0: cybertele.MachineDigitalDataRequest
 	(*DigitalEventBlock)(nil),              // 1: cybertele.DigitalEventBlock
@@ -1451,36 +1821,46 @@ var file_analysis_proto_goTypes = []any{
 	(*AnalysisTelemetryFaultSummary)(nil),  // 11: cybertele.AnalysisTelemetryFaultSummary
 	(*AnalysisTelemetryFaultPoint)(nil),    // 12: cybertele.AnalysisTelemetryFaultPoint
 	(*AnalysisTelemetryFaultsReply)(nil),   // 13: cybertele.AnalysisTelemetryFaultsReply
-	(*DigitalParam)(nil),                   // 14: cybertele.DigitalParam
-	(*EventBlock)(nil),                     // 15: cybertele.EventBlock
-	(*Empty)(nil),                          // 16: cybertele.Empty
-	(*HealthReply)(nil),                    // 17: cybertele.HealthReply
+	(*AnalysisBackfillStartRequest)(nil),   // 14: cybertele.AnalysisBackfillStartRequest
+	(*AnalysisBackfillJob)(nil),            // 15: cybertele.AnalysisBackfillJob
+	(*AnalysisBackfillStatusRequest)(nil),  // 16: cybertele.AnalysisBackfillStatusRequest
+	(*AnalysisBackfillCancelRequest)(nil),  // 17: cybertele.AnalysisBackfillCancelRequest
+	(*DigitalParam)(nil),                   // 18: cybertele.DigitalParam
+	(*EventBlock)(nil),                     // 19: cybertele.EventBlock
+	(*Empty)(nil),                          // 20: cybertele.Empty
+	(*HealthReply)(nil),                    // 21: cybertele.HealthReply
 }
 var file_analysis_proto_depIdxs = []int32{
-	14, // 0: cybertele.DigitalEventBlock.param:type_name -> cybertele.DigitalParam
-	15, // 1: cybertele.DigitalEventBlock.blocks:type_name -> cybertele.EventBlock
-	15, // 2: cybertele.MachineDigitalData.connections:type_name -> cybertele.EventBlock
-	15, // 3: cybertele.MachineDigitalData.engines:type_name -> cybertele.EventBlock
-	15, // 4: cybertele.MachineDigitalData.jobs:type_name -> cybertele.EventBlock
-	15, // 5: cybertele.MachineDigitalData.wh:type_name -> cybertele.EventBlock
+	18, // 0: cybertele.DigitalEventBlock.param:type_name -> cybertele.DigitalParam
+	19, // 1: cybertele.DigitalEventBlock.blocks:type_name -> cybertele.EventBlock
+	19, // 2: cybertele.MachineDigitalData.connections:type_name -> cybertele.EventBlock
+	19, // 3: cybertele.MachineDigitalData.engines:type_name -> cybertele.EventBlock
+	19, // 4: cybertele.MachineDigitalData.jobs:type_name -> cybertele.EventBlock
+	19, // 5: cybertele.MachineDigitalData.wh:type_name -> cybertele.EventBlock
 	1,  // 6: cybertele.MachineDigitalData.data:type_name -> cybertele.DigitalEventBlock
 	4,  // 7: cybertele.AnalysisEventsSummaryReply.events:type_name -> cybertele.AnalysisEventSummary
 	9,  // 8: cybertele.AnalysisEventDetailPoint.faults:type_name -> cybertele.AnalysisTelemetryFaultInfo
 	7,  // 9: cybertele.AnalysisEventDetailReply.points:type_name -> cybertele.AnalysisEventDetailPoint
 	11, // 10: cybertele.AnalysisTelemetryFaultsReply.summary:type_name -> cybertele.AnalysisTelemetryFaultSummary
 	12, // 11: cybertele.AnalysisTelemetryFaultsReply.points:type_name -> cybertele.AnalysisTelemetryFaultPoint
-	16, // 12: cybertele.Analysis.Health:input_type -> cybertele.Empty
+	20, // 12: cybertele.Analysis.Health:input_type -> cybertele.Empty
 	0,  // 13: cybertele.Analysis.GetDigitalData:input_type -> cybertele.MachineDigitalDataRequest
 	3,  // 14: cybertele.Analysis.GetAnalysisEventsSummary:input_type -> cybertele.AnalysisEventsSummaryRequest
 	6,  // 15: cybertele.Analysis.GetAnalysisEventDetail:input_type -> cybertele.AnalysisEventDetailRequest
 	10, // 16: cybertele.Analysis.GetAnalysisTelemetryFaults:input_type -> cybertele.AnalysisTelemetryFaultsRequest
-	17, // 17: cybertele.Analysis.Health:output_type -> cybertele.HealthReply
-	2,  // 18: cybertele.Analysis.GetDigitalData:output_type -> cybertele.MachineDigitalData
-	5,  // 19: cybertele.Analysis.GetAnalysisEventsSummary:output_type -> cybertele.AnalysisEventsSummaryReply
-	8,  // 20: cybertele.Analysis.GetAnalysisEventDetail:output_type -> cybertele.AnalysisEventDetailReply
-	13, // 21: cybertele.Analysis.GetAnalysisTelemetryFaults:output_type -> cybertele.AnalysisTelemetryFaultsReply
-	17, // [17:22] is the sub-list for method output_type
-	12, // [12:17] is the sub-list for method input_type
+	14, // 17: cybertele.Analysis.StartAnalysisBackfill:input_type -> cybertele.AnalysisBackfillStartRequest
+	16, // 18: cybertele.Analysis.GetAnalysisBackfillStatus:input_type -> cybertele.AnalysisBackfillStatusRequest
+	17, // 19: cybertele.Analysis.CancelAnalysisBackfill:input_type -> cybertele.AnalysisBackfillCancelRequest
+	21, // 20: cybertele.Analysis.Health:output_type -> cybertele.HealthReply
+	2,  // 21: cybertele.Analysis.GetDigitalData:output_type -> cybertele.MachineDigitalData
+	5,  // 22: cybertele.Analysis.GetAnalysisEventsSummary:output_type -> cybertele.AnalysisEventsSummaryReply
+	8,  // 23: cybertele.Analysis.GetAnalysisEventDetail:output_type -> cybertele.AnalysisEventDetailReply
+	13, // 24: cybertele.Analysis.GetAnalysisTelemetryFaults:output_type -> cybertele.AnalysisTelemetryFaultsReply
+	15, // 25: cybertele.Analysis.StartAnalysisBackfill:output_type -> cybertele.AnalysisBackfillJob
+	15, // 26: cybertele.Analysis.GetAnalysisBackfillStatus:output_type -> cybertele.AnalysisBackfillJob
+	15, // 27: cybertele.Analysis.CancelAnalysisBackfill:output_type -> cybertele.AnalysisBackfillJob
+	20, // [20:28] is the sub-list for method output_type
+	12, // [12:20] is the sub-list for method input_type
 	12, // [12:12] is the sub-list for extension type_name
 	12, // [12:12] is the sub-list for extension extendee
 	0,  // [0:12] is the sub-list for field type_name
@@ -1498,7 +1878,7 @@ func file_analysis_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_analysis_proto_rawDesc), len(file_analysis_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   14,
+			NumMessages:   18,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
