@@ -2299,9 +2299,13 @@ func (x *MongoDataTypes) GetData() []*MongoDataType {
 }
 
 type HistoryRequest struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Sn            string                 `protobuf:"bytes,1,opt,name=sn,proto3" json:"sn,omitempty"`
-	Date          string                 `protobuf:"bytes,2,opt,name=date,proto3" json:"date,omitempty"`
+	state protoimpl.MessageState `protogen:"open.v1"`
+	Sn    string                 `protobuf:"bytes,1,opt,name=sn,proto3" json:"sn,omitempty"`
+	Date  string                 `protobuf:"bytes,2,opt,name=date,proto3" json:"date,omitempty"`
+	// from/to — диапазон дат истории наработки (YYYY-MM-DD).
+	// from — включительно, to — включительно.
+	From          string `protobuf:"bytes,3,opt,name=from,proto3" json:"from,omitempty"`
+	To            string `protobuf:"bytes,4,opt,name=to,proto3" json:"to,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -2346,6 +2350,20 @@ func (x *HistoryRequest) GetSn() string {
 func (x *HistoryRequest) GetDate() string {
 	if x != nil {
 		return x.Date
+	}
+	return ""
+}
+
+func (x *HistoryRequest) GetFrom() string {
+	if x != nil {
+		return x.From
+	}
+	return ""
+}
+
+func (x *HistoryRequest) GetTo() string {
+	if x != nil {
+		return x.To
 	}
 	return ""
 }
@@ -4687,10 +4705,12 @@ const file_cyber_proto_rawDesc = "" +
 	"\bfullName\x18\x03 \x01(\tR\bfullName\x12\x18\n" +
 	"\ameaning\x18\x04 \x01(\tR\ameaning\">\n" +
 	"\x0eMongoDataTypes\x12,\n" +
-	"\x04data\x18\x01 \x03(\v2\x18.cybertele.MongoDataTypeR\x04data\"4\n" +
+	"\x04data\x18\x01 \x03(\v2\x18.cybertele.MongoDataTypeR\x04data\"X\n" +
 	"\x0eHistoryRequest\x12\x0e\n" +
 	"\x02sn\x18\x01 \x01(\tR\x02sn\x12\x12\n" +
-	"\x04date\x18\x02 \x01(\tR\x04date\"8\n" +
+	"\x04date\x18\x02 \x01(\tR\x04date\x12\x12\n" +
+	"\x04from\x18\x03 \x01(\tR\x04from\x12\x0e\n" +
+	"\x02to\x18\x04 \x01(\tR\x02to\"8\n" +
 	"\fWorkhourItem\x12\x12\n" +
 	"\x04date\x18\x01 \x01(\tR\x04date\x12\x14\n" +
 	"\x05value\x18\x02 \x01(\x02R\x05value\"N\n" +

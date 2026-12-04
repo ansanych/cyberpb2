@@ -250,6 +250,10 @@ message MongoDataTypes {
 message HistoryRequest {
     string sn = 1;
     string date = 2;
+    // from/to — диапазон дат истории наработки (YYYY-MM-DD).
+    // from — включительно, to — включительно.
+    string from = 3;
+    string to = 4;
 }
 
 message WorkhourItem {
