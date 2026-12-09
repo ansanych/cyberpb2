@@ -25,6 +25,7 @@ service Cybermetrica {
     rpc GetAdminMachines (AdminMachinesRequest) returns (AdminMachines) {}
     rpc GetFuelSensorState (FuelSensorStateRequest) returns (FuelSensorState) {}
     rpc GetFuelEvents (MachineStatisticRequest) returns (FuelEvents) {}
+    rpc MachineErrorsStatistic (MachineErrorsStatisticRequest) returns (MachineErrorsStatisticReply) {}
 }
 
 message FuelEvents {
@@ -239,4 +240,47 @@ message Timeline {
     repeated EventBlock jobs = 8;
     repeated EventBlock errors = 9;
     repeated ConnectionDataBlock data = 10;
+}
+
+// MachineErrorsStatisticRequest — запрос статистики ошибок машины за период.
+// levels/systems — необязательные фильтры; пустой массив = без фильтра.
+message MachineErrorsStatisticRequest {
+    string sn = 1;
+    string from = 2;
+    string to = 3;
+    int32 timezone = 4;
+    repeated string levels = 5;
+    repeated string systems = 6;
+}
+
+// ErrorCountItem — количество ошибок, сгруппированное по ключу
+// (уровень критичности или система).
+message ErrorCountItem {
+    string key = 1;
+    int32 count = 2;
+}
+
+// MachineErrorsStatisticBucket — строка таблицы статистики за шаг периода:
+// дата/период, наработка и общее количество ошибок, а также разбивка
+// по уровням и системам внутри шага.
+message MachineErrorsStatisticBucket {
+    string label = 1;
+    float workhours = 2;
+    int32 errorsCount = 3;
+    repeated ErrorCountItem byLevel = 4;
+    repeated ErrorCountItem bySystem = 5;
+}
+
+// MachineErrorsStatisticReply — ответ со статистикой ошибок: итоги за период
+// (общее количество, разбивка по уровням и системам) и разбивка по шагам.
+message MachineErrorsStatisticReply {
+    string sn = 1;
+    int32 timezone = 2;
+    string from = 3;
+    string to = 4;
+    string step = 5;
+    int32 errorsCount = 6;
+    repeated ErrorCountItem byLevel = 7;
+    repeated ErrorCountItem bySystem = 8;
+    repeated MachineErrorsStatisticBucket buckets = 9;
 }

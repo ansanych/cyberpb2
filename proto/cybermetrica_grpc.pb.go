@@ -38,6 +38,7 @@ const (
 	Cybermetrica_GetAdminMachines_FullMethodName          = "/cybertele.Cybermetrica/GetAdminMachines"
 	Cybermetrica_GetFuelSensorState_FullMethodName        = "/cybertele.Cybermetrica/GetFuelSensorState"
 	Cybermetrica_GetFuelEvents_FullMethodName             = "/cybertele.Cybermetrica/GetFuelEvents"
+	Cybermetrica_MachineErrorsStatistic_FullMethodName    = "/cybertele.Cybermetrica/MachineErrorsStatistic"
 )
 
 // CybermetricaClient is the client API for Cybermetrica service.
@@ -63,6 +64,7 @@ type CybermetricaClient interface {
 	GetAdminMachines(ctx context.Context, in *AdminMachinesRequest, opts ...grpc.CallOption) (*AdminMachines, error)
 	GetFuelSensorState(ctx context.Context, in *FuelSensorStateRequest, opts ...grpc.CallOption) (*FuelSensorState, error)
 	GetFuelEvents(ctx context.Context, in *MachineStatisticRequest, opts ...grpc.CallOption) (*FuelEvents, error)
+	MachineErrorsStatistic(ctx context.Context, in *MachineErrorsStatisticRequest, opts ...grpc.CallOption) (*MachineErrorsStatisticReply, error)
 }
 
 type cybermetricaClient struct {
@@ -263,6 +265,16 @@ func (c *cybermetricaClient) GetFuelEvents(ctx context.Context, in *MachineStati
 	return out, nil
 }
 
+func (c *cybermetricaClient) MachineErrorsStatistic(ctx context.Context, in *MachineErrorsStatisticRequest, opts ...grpc.CallOption) (*MachineErrorsStatisticReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MachineErrorsStatisticReply)
+	err := c.cc.Invoke(ctx, Cybermetrica_MachineErrorsStatistic_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // CybermetricaServer is the server API for Cybermetrica service.
 // All implementations must embed UnimplementedCybermetricaServer
 // for forward compatibility.
@@ -286,6 +298,7 @@ type CybermetricaServer interface {
 	GetAdminMachines(context.Context, *AdminMachinesRequest) (*AdminMachines, error)
 	GetFuelSensorState(context.Context, *FuelSensorStateRequest) (*FuelSensorState, error)
 	GetFuelEvents(context.Context, *MachineStatisticRequest) (*FuelEvents, error)
+	MachineErrorsStatistic(context.Context, *MachineErrorsStatisticRequest) (*MachineErrorsStatisticReply, error)
 	mustEmbedUnimplementedCybermetricaServer()
 }
 
@@ -352,6 +365,9 @@ func (UnimplementedCybermetricaServer) GetFuelSensorState(context.Context, *Fuel
 }
 func (UnimplementedCybermetricaServer) GetFuelEvents(context.Context, *MachineStatisticRequest) (*FuelEvents, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetFuelEvents not implemented")
+}
+func (UnimplementedCybermetricaServer) MachineErrorsStatistic(context.Context, *MachineErrorsStatisticRequest) (*MachineErrorsStatisticReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method MachineErrorsStatistic not implemented")
 }
 func (UnimplementedCybermetricaServer) mustEmbedUnimplementedCybermetricaServer() {}
 func (UnimplementedCybermetricaServer) testEmbeddedByValue()                      {}
@@ -716,6 +732,24 @@ func _Cybermetrica_GetFuelEvents_Handler(srv interface{}, ctx context.Context, d
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Cybermetrica_MachineErrorsStatistic_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(MachineErrorsStatisticRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CybermetricaServer).MachineErrorsStatistic(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Cybermetrica_MachineErrorsStatistic_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CybermetricaServer).MachineErrorsStatistic(ctx, req.(*MachineErrorsStatisticRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Cybermetrica_ServiceDesc is the grpc.ServiceDesc for Cybermetrica service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -798,6 +832,10 @@ var Cybermetrica_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetFuelEvents",
 			Handler:    _Cybermetrica_GetFuelEvents_Handler,
+		},
+		{
+			MethodName: "MachineErrorsStatistic",
+			Handler:    _Cybermetrica_MachineErrorsStatistic_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

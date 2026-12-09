@@ -67,6 +67,9 @@ service Info {
     rpc GetEventRules(Empty) returns(AnalysisEventRules) {}
 
     rpc GetStatPresets(StatPresetsRequest) returns(StatPresetsReply) {}
+
+    rpc GetErrorLevels(Empty) returns(ErrorLevels) {}
+    rpc GetErrorSystems(Empty) returns(ErrorSystems) {}
 }
 
 // StatPresetsRequest — запрос справочников периодов и шагов статистики.
@@ -92,4 +95,16 @@ message StatStepPreset {
 message StatPresetsReply {
     repeated StatPeriodPreset periods = 1;
     repeated StatStepPreset steps = 2;
+}
+
+// ErrorLevels — известные уровни ошибок (справочник ct-info).
+// Пока отдаётся жёстко зашитым списком.
+message ErrorLevels {
+    repeated string data = 1;
+}
+
+// ErrorSystems — известные системы, к которым относятся ошибки (справочник ct-info).
+// Пока отдаётся жёстко зашитым списком.
+message ErrorSystems {
+    repeated string data = 1;
 }

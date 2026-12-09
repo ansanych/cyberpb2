@@ -70,6 +70,8 @@ const (
 	Info_DeleteAnalysisConstant_FullMethodName             = "/cybertele.Info/DeleteAnalysisConstant"
 	Info_GetEventRules_FullMethodName                      = "/cybertele.Info/GetEventRules"
 	Info_GetStatPresets_FullMethodName                     = "/cybertele.Info/GetStatPresets"
+	Info_GetErrorLevels_FullMethodName                     = "/cybertele.Info/GetErrorLevels"
+	Info_GetErrorSystems_FullMethodName                    = "/cybertele.Info/GetErrorSystems"
 )
 
 // InfoClient is the client API for Info service.
@@ -127,6 +129,8 @@ type InfoClient interface {
 	DeleteAnalysisConstant(ctx context.Context, in *AnalysisConstant, opts ...grpc.CallOption) (*StatusReply, error)
 	GetEventRules(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*AnalysisEventRules, error)
 	GetStatPresets(ctx context.Context, in *StatPresetsRequest, opts ...grpc.CallOption) (*StatPresetsReply, error)
+	GetErrorLevels(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*ErrorLevels, error)
+	GetErrorSystems(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*ErrorSystems, error)
 }
 
 type infoClient struct {
@@ -647,6 +651,26 @@ func (c *infoClient) GetStatPresets(ctx context.Context, in *StatPresetsRequest,
 	return out, nil
 }
 
+func (c *infoClient) GetErrorLevels(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*ErrorLevels, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ErrorLevels)
+	err := c.cc.Invoke(ctx, Info_GetErrorLevels_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *infoClient) GetErrorSystems(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*ErrorSystems, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(ErrorSystems)
+	err := c.cc.Invoke(ctx, Info_GetErrorSystems_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // InfoServer is the server API for Info service.
 // All implementations must embed UnimplementedInfoServer
 // for forward compatibility.
@@ -702,6 +726,8 @@ type InfoServer interface {
 	DeleteAnalysisConstant(context.Context, *AnalysisConstant) (*StatusReply, error)
 	GetEventRules(context.Context, *Empty) (*AnalysisEventRules, error)
 	GetStatPresets(context.Context, *StatPresetsRequest) (*StatPresetsReply, error)
+	GetErrorLevels(context.Context, *Empty) (*ErrorLevels, error)
+	GetErrorSystems(context.Context, *Empty) (*ErrorSystems, error)
 	mustEmbedUnimplementedInfoServer()
 }
 
@@ -864,6 +890,12 @@ func (UnimplementedInfoServer) GetEventRules(context.Context, *Empty) (*Analysis
 }
 func (UnimplementedInfoServer) GetStatPresets(context.Context, *StatPresetsRequest) (*StatPresetsReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetStatPresets not implemented")
+}
+func (UnimplementedInfoServer) GetErrorLevels(context.Context, *Empty) (*ErrorLevels, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetErrorLevels not implemented")
+}
+func (UnimplementedInfoServer) GetErrorSystems(context.Context, *Empty) (*ErrorSystems, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetErrorSystems not implemented")
 }
 func (UnimplementedInfoServer) mustEmbedUnimplementedInfoServer() {}
 func (UnimplementedInfoServer) testEmbeddedByValue()              {}
@@ -1804,6 +1836,42 @@ func _Info_GetStatPresets_Handler(srv interface{}, ctx context.Context, dec func
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Info_GetErrorLevels_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(InfoServer).GetErrorLevels(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Info_GetErrorLevels_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(InfoServer).GetErrorLevels(ctx, req.(*Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Info_GetErrorSystems_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(InfoServer).GetErrorSystems(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Info_GetErrorSystems_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(InfoServer).GetErrorSystems(ctx, req.(*Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Info_ServiceDesc is the grpc.ServiceDesc for Info service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -2014,6 +2082,14 @@ var Info_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetStatPresets",
 			Handler:    _Info_GetStatPresets_Handler,
+		},
+		{
+			MethodName: "GetErrorLevels",
+			Handler:    _Info_GetErrorLevels_Handler,
+		},
+		{
+			MethodName: "GetErrorSystems",
+			Handler:    _Info_GetErrorSystems_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

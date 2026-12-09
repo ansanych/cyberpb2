@@ -383,12 +383,16 @@ func (x *GetGroupEventsRequest) GetLimit() int32 {
 
 // GetMachineErrorsPeriodRequest — запрос ошибок машины за период.
 // from/to — даты в формате "2006-01-02" (включительно), tz — часовой пояс машины.
+// levels/systems — необязательные фильтры по уровню ошибки и системе;
+// пустой массив означает отсутствие фильтра по соответствующему полю.
 type GetMachineErrorsPeriodRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	Sn            string                 `protobuf:"bytes,1,opt,name=sn,proto3" json:"sn,omitempty"`
 	From          string                 `protobuf:"bytes,2,opt,name=from,proto3" json:"from,omitempty"`
 	To            string                 `protobuf:"bytes,3,opt,name=to,proto3" json:"to,omitempty"`
 	Tz            int32                  `protobuf:"varint,4,opt,name=tz,proto3" json:"tz,omitempty"`
+	Levels        []string               `protobuf:"bytes,5,rep,name=levels,proto3" json:"levels,omitempty"`
+	Systems       []string               `protobuf:"bytes,6,rep,name=systems,proto3" json:"systems,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -449,6 +453,20 @@ func (x *GetMachineErrorsPeriodRequest) GetTz() int32 {
 		return x.Tz
 	}
 	return 0
+}
+
+func (x *GetMachineErrorsPeriodRequest) GetLevels() []string {
+	if x != nil {
+		return x.Levels
+	}
+	return nil
+}
+
+func (x *GetMachineErrorsPeriodRequest) GetSystems() []string {
+	if x != nil {
+		return x.Systems
+	}
+	return nil
 }
 
 type EventsReply struct {
@@ -524,12 +542,14 @@ const file_events_proto_rawDesc = "" +
 	"\x02tz\x18\x03 \x01(\x05R\x02tz\x12\x16\n" +
 	"\x06fromId\x18\x04 \x01(\x03R\x06fromId\x12\x1c\n" +
 	"\tdirection\x18\x05 \x01(\tR\tdirection\x12\x14\n" +
-	"\x05limit\x18\x06 \x01(\x05R\x05limit\"c\n" +
+	"\x05limit\x18\x06 \x01(\x05R\x05limit\"\x95\x01\n" +
 	"\x1dGetMachineErrorsPeriodRequest\x12\x0e\n" +
 	"\x02sn\x18\x01 \x01(\tR\x02sn\x12\x12\n" +
 	"\x04from\x18\x02 \x01(\tR\x04from\x12\x0e\n" +
 	"\x02to\x18\x03 \x01(\tR\x02to\x12\x0e\n" +
-	"\x02tz\x18\x04 \x01(\x05R\x02tz\"7\n" +
+	"\x02tz\x18\x04 \x01(\x05R\x02tz\x12\x16\n" +
+	"\x06levels\x18\x05 \x03(\tR\x06levels\x12\x18\n" +
+	"\asystems\x18\x06 \x03(\tR\asystems\"7\n" +
 	"\vEventsReply\x12(\n" +
 	"\x06events\x18\x01 \x03(\v2\x10.cybertele.EventR\x06events2\x94\x04\n" +
 	"\vCyberevents\x124\n" +

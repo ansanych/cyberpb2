@@ -53,11 +53,15 @@ message GetGroupEventsRequest {
 
 // GetMachineErrorsPeriodRequest — запрос ошибок машины за период.
 // from/to — даты в формате "2006-01-02" (включительно), tz — часовой пояс машины.
+// levels/systems — необязательные фильтры по уровню ошибки и системе;
+// пустой массив означает отсутствие фильтра по соответствующему полю.
 message GetMachineErrorsPeriodRequest {
     string sn = 1;
     string from = 2;
     string to = 3;
     int32 tz = 4;
+    repeated string levels = 5;
+    repeated string systems = 6;
 }
 
 message EventsReply {

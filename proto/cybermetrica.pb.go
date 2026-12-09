@@ -2018,6 +2018,335 @@ func (x *Timeline) GetData() []*ConnectionDataBlock {
 	return nil
 }
 
+// MachineErrorsStatisticRequest — запрос статистики ошибок машины за период.
+// levels/systems — необязательные фильтры; пустой массив = без фильтра.
+type MachineErrorsStatisticRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Sn            string                 `protobuf:"bytes,1,opt,name=sn,proto3" json:"sn,omitempty"`
+	From          string                 `protobuf:"bytes,2,opt,name=from,proto3" json:"from,omitempty"`
+	To            string                 `protobuf:"bytes,3,opt,name=to,proto3" json:"to,omitempty"`
+	Timezone      int32                  `protobuf:"varint,4,opt,name=timezone,proto3" json:"timezone,omitempty"`
+	Levels        []string               `protobuf:"bytes,5,rep,name=levels,proto3" json:"levels,omitempty"`
+	Systems       []string               `protobuf:"bytes,6,rep,name=systems,proto3" json:"systems,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MachineErrorsStatisticRequest) Reset() {
+	*x = MachineErrorsStatisticRequest{}
+	mi := &file_cybermetrica_proto_msgTypes[29]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MachineErrorsStatisticRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MachineErrorsStatisticRequest) ProtoMessage() {}
+
+func (x *MachineErrorsStatisticRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_cybermetrica_proto_msgTypes[29]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MachineErrorsStatisticRequest.ProtoReflect.Descriptor instead.
+func (*MachineErrorsStatisticRequest) Descriptor() ([]byte, []int) {
+	return file_cybermetrica_proto_rawDescGZIP(), []int{29}
+}
+
+func (x *MachineErrorsStatisticRequest) GetSn() string {
+	if x != nil {
+		return x.Sn
+	}
+	return ""
+}
+
+func (x *MachineErrorsStatisticRequest) GetFrom() string {
+	if x != nil {
+		return x.From
+	}
+	return ""
+}
+
+func (x *MachineErrorsStatisticRequest) GetTo() string {
+	if x != nil {
+		return x.To
+	}
+	return ""
+}
+
+func (x *MachineErrorsStatisticRequest) GetTimezone() int32 {
+	if x != nil {
+		return x.Timezone
+	}
+	return 0
+}
+
+func (x *MachineErrorsStatisticRequest) GetLevels() []string {
+	if x != nil {
+		return x.Levels
+	}
+	return nil
+}
+
+func (x *MachineErrorsStatisticRequest) GetSystems() []string {
+	if x != nil {
+		return x.Systems
+	}
+	return nil
+}
+
+// ErrorCountItem — количество ошибок, сгруппированное по ключу
+// (уровень критичности или система).
+type ErrorCountItem struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Key           string                 `protobuf:"bytes,1,opt,name=key,proto3" json:"key,omitempty"`
+	Count         int32                  `protobuf:"varint,2,opt,name=count,proto3" json:"count,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ErrorCountItem) Reset() {
+	*x = ErrorCountItem{}
+	mi := &file_cybermetrica_proto_msgTypes[30]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ErrorCountItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ErrorCountItem) ProtoMessage() {}
+
+func (x *ErrorCountItem) ProtoReflect() protoreflect.Message {
+	mi := &file_cybermetrica_proto_msgTypes[30]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ErrorCountItem.ProtoReflect.Descriptor instead.
+func (*ErrorCountItem) Descriptor() ([]byte, []int) {
+	return file_cybermetrica_proto_rawDescGZIP(), []int{30}
+}
+
+func (x *ErrorCountItem) GetKey() string {
+	if x != nil {
+		return x.Key
+	}
+	return ""
+}
+
+func (x *ErrorCountItem) GetCount() int32 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+// MachineErrorsStatisticBucket — строка таблицы статистики за шаг периода:
+// дата/период, наработка и общее количество ошибок, а также разбивка
+// по уровням и системам внутри шага.
+type MachineErrorsStatisticBucket struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Label         string                 `protobuf:"bytes,1,opt,name=label,proto3" json:"label,omitempty"`
+	Workhours     float32                `protobuf:"fixed32,2,opt,name=workhours,proto3" json:"workhours,omitempty"`
+	ErrorsCount   int32                  `protobuf:"varint,3,opt,name=errorsCount,proto3" json:"errorsCount,omitempty"`
+	ByLevel       []*ErrorCountItem      `protobuf:"bytes,4,rep,name=byLevel,proto3" json:"byLevel,omitempty"`
+	BySystem      []*ErrorCountItem      `protobuf:"bytes,5,rep,name=bySystem,proto3" json:"bySystem,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MachineErrorsStatisticBucket) Reset() {
+	*x = MachineErrorsStatisticBucket{}
+	mi := &file_cybermetrica_proto_msgTypes[31]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MachineErrorsStatisticBucket) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MachineErrorsStatisticBucket) ProtoMessage() {}
+
+func (x *MachineErrorsStatisticBucket) ProtoReflect() protoreflect.Message {
+	mi := &file_cybermetrica_proto_msgTypes[31]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MachineErrorsStatisticBucket.ProtoReflect.Descriptor instead.
+func (*MachineErrorsStatisticBucket) Descriptor() ([]byte, []int) {
+	return file_cybermetrica_proto_rawDescGZIP(), []int{31}
+}
+
+func (x *MachineErrorsStatisticBucket) GetLabel() string {
+	if x != nil {
+		return x.Label
+	}
+	return ""
+}
+
+func (x *MachineErrorsStatisticBucket) GetWorkhours() float32 {
+	if x != nil {
+		return x.Workhours
+	}
+	return 0
+}
+
+func (x *MachineErrorsStatisticBucket) GetErrorsCount() int32 {
+	if x != nil {
+		return x.ErrorsCount
+	}
+	return 0
+}
+
+func (x *MachineErrorsStatisticBucket) GetByLevel() []*ErrorCountItem {
+	if x != nil {
+		return x.ByLevel
+	}
+	return nil
+}
+
+func (x *MachineErrorsStatisticBucket) GetBySystem() []*ErrorCountItem {
+	if x != nil {
+		return x.BySystem
+	}
+	return nil
+}
+
+// MachineErrorsStatisticReply — ответ со статистикой ошибок: итоги за период
+// (общее количество, разбивка по уровням и системам) и разбивка по шагам.
+type MachineErrorsStatisticReply struct {
+	state         protoimpl.MessageState          `protogen:"open.v1"`
+	Sn            string                          `protobuf:"bytes,1,opt,name=sn,proto3" json:"sn,omitempty"`
+	Timezone      int32                           `protobuf:"varint,2,opt,name=timezone,proto3" json:"timezone,omitempty"`
+	From          string                          `protobuf:"bytes,3,opt,name=from,proto3" json:"from,omitempty"`
+	To            string                          `protobuf:"bytes,4,opt,name=to,proto3" json:"to,omitempty"`
+	Step          string                          `protobuf:"bytes,5,opt,name=step,proto3" json:"step,omitempty"`
+	ErrorsCount   int32                           `protobuf:"varint,6,opt,name=errorsCount,proto3" json:"errorsCount,omitempty"`
+	ByLevel       []*ErrorCountItem               `protobuf:"bytes,7,rep,name=byLevel,proto3" json:"byLevel,omitempty"`
+	BySystem      []*ErrorCountItem               `protobuf:"bytes,8,rep,name=bySystem,proto3" json:"bySystem,omitempty"`
+	Buckets       []*MachineErrorsStatisticBucket `protobuf:"bytes,9,rep,name=buckets,proto3" json:"buckets,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MachineErrorsStatisticReply) Reset() {
+	*x = MachineErrorsStatisticReply{}
+	mi := &file_cybermetrica_proto_msgTypes[32]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MachineErrorsStatisticReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MachineErrorsStatisticReply) ProtoMessage() {}
+
+func (x *MachineErrorsStatisticReply) ProtoReflect() protoreflect.Message {
+	mi := &file_cybermetrica_proto_msgTypes[32]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MachineErrorsStatisticReply.ProtoReflect.Descriptor instead.
+func (*MachineErrorsStatisticReply) Descriptor() ([]byte, []int) {
+	return file_cybermetrica_proto_rawDescGZIP(), []int{32}
+}
+
+func (x *MachineErrorsStatisticReply) GetSn() string {
+	if x != nil {
+		return x.Sn
+	}
+	return ""
+}
+
+func (x *MachineErrorsStatisticReply) GetTimezone() int32 {
+	if x != nil {
+		return x.Timezone
+	}
+	return 0
+}
+
+func (x *MachineErrorsStatisticReply) GetFrom() string {
+	if x != nil {
+		return x.From
+	}
+	return ""
+}
+
+func (x *MachineErrorsStatisticReply) GetTo() string {
+	if x != nil {
+		return x.To
+	}
+	return ""
+}
+
+func (x *MachineErrorsStatisticReply) GetStep() string {
+	if x != nil {
+		return x.Step
+	}
+	return ""
+}
+
+func (x *MachineErrorsStatisticReply) GetErrorsCount() int32 {
+	if x != nil {
+		return x.ErrorsCount
+	}
+	return 0
+}
+
+func (x *MachineErrorsStatisticReply) GetByLevel() []*ErrorCountItem {
+	if x != nil {
+		return x.ByLevel
+	}
+	return nil
+}
+
+func (x *MachineErrorsStatisticReply) GetBySystem() []*ErrorCountItem {
+	if x != nil {
+		return x.BySystem
+	}
+	return nil
+}
+
+func (x *MachineErrorsStatisticReply) GetBuckets() []*MachineErrorsStatisticBucket {
+	if x != nil {
+		return x.Buckets
+	}
+	return nil
+}
+
 var File_cybermetrica_proto protoreflect.FileDescriptor
 
 const file_cybermetrica_proto_rawDesc = "" +
@@ -2186,8 +2515,33 @@ const file_cybermetrica_proto_rawDesc = "" +
 	"\x04jobs\x18\b \x03(\v2\x15.cybertele.EventBlockR\x04jobs\x12-\n" +
 	"\x06errors\x18\t \x03(\v2\x15.cybertele.EventBlockR\x06errors\x122\n" +
 	"\x04data\x18\n" +
-	" \x03(\v2\x1e.cybertele.ConnectionDataBlockR\x04data2\xfd\n" +
-	"\n" +
+	" \x03(\v2\x1e.cybertele.ConnectionDataBlockR\x04data\"\xa1\x01\n" +
+	"\x1dMachineErrorsStatisticRequest\x12\x0e\n" +
+	"\x02sn\x18\x01 \x01(\tR\x02sn\x12\x12\n" +
+	"\x04from\x18\x02 \x01(\tR\x04from\x12\x0e\n" +
+	"\x02to\x18\x03 \x01(\tR\x02to\x12\x1a\n" +
+	"\btimezone\x18\x04 \x01(\x05R\btimezone\x12\x16\n" +
+	"\x06levels\x18\x05 \x03(\tR\x06levels\x12\x18\n" +
+	"\asystems\x18\x06 \x03(\tR\asystems\"8\n" +
+	"\x0eErrorCountItem\x12\x10\n" +
+	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
+	"\x05count\x18\x02 \x01(\x05R\x05count\"\xe0\x01\n" +
+	"\x1cMachineErrorsStatisticBucket\x12\x14\n" +
+	"\x05label\x18\x01 \x01(\tR\x05label\x12\x1c\n" +
+	"\tworkhours\x18\x02 \x01(\x02R\tworkhours\x12 \n" +
+	"\verrorsCount\x18\x03 \x01(\x05R\verrorsCount\x123\n" +
+	"\abyLevel\x18\x04 \x03(\v2\x19.cybertele.ErrorCountItemR\abyLevel\x125\n" +
+	"\bbySystem\x18\x05 \x03(\v2\x19.cybertele.ErrorCountItemR\bbySystem\"\xd2\x02\n" +
+	"\x1bMachineErrorsStatisticReply\x12\x0e\n" +
+	"\x02sn\x18\x01 \x01(\tR\x02sn\x12\x1a\n" +
+	"\btimezone\x18\x02 \x01(\x05R\btimezone\x12\x12\n" +
+	"\x04from\x18\x03 \x01(\tR\x04from\x12\x0e\n" +
+	"\x02to\x18\x04 \x01(\tR\x02to\x12\x12\n" +
+	"\x04step\x18\x05 \x01(\tR\x04step\x12 \n" +
+	"\verrorsCount\x18\x06 \x01(\x05R\verrorsCount\x123\n" +
+	"\abyLevel\x18\a \x03(\v2\x19.cybertele.ErrorCountItemR\abyLevel\x125\n" +
+	"\bbySystem\x18\b \x03(\v2\x19.cybertele.ErrorCountItemR\bbySystem\x12A\n" +
+	"\abuckets\x18\t \x03(\v2'.cybertele.MachineErrorsStatisticBucketR\abuckets2\xeb\v\n" +
 	"\fCybermetrica\x124\n" +
 	"\x06Health\x12\x10.cybertele.Empty\x1a\x16.cybertele.HealthReply\"\x00\x12:\n" +
 	"\vStartParser\x12\x10.cybertele.Empty\x1a\x17.cybertele.ParserStatus\"\x00\x129\n" +
@@ -2208,7 +2562,8 @@ const file_cybermetrica_proto_rawDesc = "" +
 	"\x12GetMachineWorkdays\x12\x1a.cybertele.WorkdaysRequest\x1a\x18.cybertele.WorkdaysReply\"\x00\x12O\n" +
 	"\x10GetAdminMachines\x12\x1f.cybertele.AdminMachinesRequest\x1a\x18.cybertele.AdminMachines\"\x00\x12U\n" +
 	"\x12GetFuelSensorState\x12!.cybertele.FuelSensorStateRequest\x1a\x1a.cybertele.FuelSensorState\"\x00\x12L\n" +
-	"\rGetFuelEvents\x12\".cybertele.MachineStatisticRequest\x1a\x15.cybertele.FuelEvents\"\x00B\tZ\a./protob\x06proto3"
+	"\rGetFuelEvents\x12\".cybertele.MachineStatisticRequest\x1a\x15.cybertele.FuelEvents\"\x00\x12l\n" +
+	"\x16MachineErrorsStatistic\x12(.cybertele.MachineErrorsStatisticRequest\x1a&.cybertele.MachineErrorsStatisticReply\"\x00B\tZ\a./protob\x06proto3"
 
 var (
 	file_cybermetrica_proto_rawDescOnce sync.Once
@@ -2222,53 +2577,57 @@ func file_cybermetrica_proto_rawDescGZIP() []byte {
 	return file_cybermetrica_proto_rawDescData
 }
 
-var file_cybermetrica_proto_msgTypes = make([]protoimpl.MessageInfo, 29)
+var file_cybermetrica_proto_msgTypes = make([]protoimpl.MessageInfo, 33)
 var file_cybermetrica_proto_goTypes = []any{
-	(*FuelEvents)(nil),              // 0: cybertele.FuelEvents
-	(*FuelEvent)(nil),               // 1: cybertele.FuelEvent
-	(*FuelSensorStateRequest)(nil),  // 2: cybertele.FuelSensorStateRequest
-	(*FuelSensorState)(nil),         // 3: cybertele.FuelSensorState
-	(*AdminMachinesRequest)(nil),    // 4: cybertele.AdminMachinesRequest
-	(*AdminMachine)(nil),            // 5: cybertele.AdminMachine
-	(*AdminMachines)(nil),           // 6: cybertele.AdminMachines
-	(*WorkdaysRequest)(nil),         // 7: cybertele.WorkdaysRequest
-	(*WorkdaysReply)(nil),           // 8: cybertele.WorkdaysReply
-	(*CoordsRequest)(nil),           // 9: cybertele.CoordsRequest
-	(*CoordsPoint)(nil),             // 10: cybertele.CoordsPoint
-	(*Coords)(nil),                  // 11: cybertele.Coords
-	(*LastDataRequest)(nil),         // 12: cybertele.LastDataRequest
-	(*LastData)(nil),                // 13: cybertele.LastData
-	(*LastDataRow)(nil),             // 14: cybertele.LastDataRow
-	(*LastDatas)(nil),               // 15: cybertele.LastDatas
-	(*MachineWorkhours)(nil),        // 16: cybertele.MachineWorkhours
-	(*Workhours)(nil),               // 17: cybertele.Workhours
-	(*ParserMetricaLog)(nil),        // 18: cybertele.ParserMetricaLog
-	(*ParserMetricaLogsReply)(nil),  // 19: cybertele.ParserMetricaLogsReply
-	(*MachineStatisticRequest)(nil), // 20: cybertele.MachineStatisticRequest
-	(*StatisticEngine)(nil),         // 21: cybertele.StatisticEngine
-	(*StatisticFuel)(nil),           // 22: cybertele.StatisticFuel
-	(*StatisticPeriodItem)(nil),     // 23: cybertele.StatisticPeriodItem
-	(*StatisticPeriod)(nil),         // 24: cybertele.StatisticPeriod
-	(*TimelineRequest)(nil),         // 25: cybertele.TimelineRequest
-	(*DataValuesRow)(nil),           // 26: cybertele.DataValuesRow
-	(*ConnectionDataBlock)(nil),     // 27: cybertele.ConnectionDataBlock
-	(*Timeline)(nil),                // 28: cybertele.Timeline
-	(*Machine)(nil),                 // 29: cybertele.Machine
-	(*Pagination)(nil),              // 30: cybertele.Pagination
-	(*EventBlock)(nil),              // 31: cybertele.EventBlock
-	(*Empty)(nil),                   // 32: cybertele.Empty
-	(*PageRequest)(nil),             // 33: cybertele.PageRequest
-	(*TelemertyParam)(nil),          // 34: cybertele.TelemertyParam
-	(*HistoryRequest)(nil),          // 35: cybertele.HistoryRequest
-	(*HealthReply)(nil),             // 36: cybertele.HealthReply
-	(*ParserStatus)(nil),            // 37: cybertele.ParserStatus
-	(*TelemertyParams)(nil),         // 38: cybertele.TelemertyParams
-	(*StatusReply)(nil),             // 39: cybertele.StatusReply
-	(*WorkhourHistory)(nil),         // 40: cybertele.WorkhourHistory
+	(*FuelEvents)(nil),                    // 0: cybertele.FuelEvents
+	(*FuelEvent)(nil),                     // 1: cybertele.FuelEvent
+	(*FuelSensorStateRequest)(nil),        // 2: cybertele.FuelSensorStateRequest
+	(*FuelSensorState)(nil),               // 3: cybertele.FuelSensorState
+	(*AdminMachinesRequest)(nil),          // 4: cybertele.AdminMachinesRequest
+	(*AdminMachine)(nil),                  // 5: cybertele.AdminMachine
+	(*AdminMachines)(nil),                 // 6: cybertele.AdminMachines
+	(*WorkdaysRequest)(nil),               // 7: cybertele.WorkdaysRequest
+	(*WorkdaysReply)(nil),                 // 8: cybertele.WorkdaysReply
+	(*CoordsRequest)(nil),                 // 9: cybertele.CoordsRequest
+	(*CoordsPoint)(nil),                   // 10: cybertele.CoordsPoint
+	(*Coords)(nil),                        // 11: cybertele.Coords
+	(*LastDataRequest)(nil),               // 12: cybertele.LastDataRequest
+	(*LastData)(nil),                      // 13: cybertele.LastData
+	(*LastDataRow)(nil),                   // 14: cybertele.LastDataRow
+	(*LastDatas)(nil),                     // 15: cybertele.LastDatas
+	(*MachineWorkhours)(nil),              // 16: cybertele.MachineWorkhours
+	(*Workhours)(nil),                     // 17: cybertele.Workhours
+	(*ParserMetricaLog)(nil),              // 18: cybertele.ParserMetricaLog
+	(*ParserMetricaLogsReply)(nil),        // 19: cybertele.ParserMetricaLogsReply
+	(*MachineStatisticRequest)(nil),       // 20: cybertele.MachineStatisticRequest
+	(*StatisticEngine)(nil),               // 21: cybertele.StatisticEngine
+	(*StatisticFuel)(nil),                 // 22: cybertele.StatisticFuel
+	(*StatisticPeriodItem)(nil),           // 23: cybertele.StatisticPeriodItem
+	(*StatisticPeriod)(nil),               // 24: cybertele.StatisticPeriod
+	(*TimelineRequest)(nil),               // 25: cybertele.TimelineRequest
+	(*DataValuesRow)(nil),                 // 26: cybertele.DataValuesRow
+	(*ConnectionDataBlock)(nil),           // 27: cybertele.ConnectionDataBlock
+	(*Timeline)(nil),                      // 28: cybertele.Timeline
+	(*MachineErrorsStatisticRequest)(nil), // 29: cybertele.MachineErrorsStatisticRequest
+	(*ErrorCountItem)(nil),                // 30: cybertele.ErrorCountItem
+	(*MachineErrorsStatisticBucket)(nil),  // 31: cybertele.MachineErrorsStatisticBucket
+	(*MachineErrorsStatisticReply)(nil),   // 32: cybertele.MachineErrorsStatisticReply
+	(*Machine)(nil),                       // 33: cybertele.Machine
+	(*Pagination)(nil),                    // 34: cybertele.Pagination
+	(*EventBlock)(nil),                    // 35: cybertele.EventBlock
+	(*Empty)(nil),                         // 36: cybertele.Empty
+	(*PageRequest)(nil),                   // 37: cybertele.PageRequest
+	(*TelemertyParam)(nil),                // 38: cybertele.TelemertyParam
+	(*HistoryRequest)(nil),                // 39: cybertele.HistoryRequest
+	(*HealthReply)(nil),                   // 40: cybertele.HealthReply
+	(*ParserStatus)(nil),                  // 41: cybertele.ParserStatus
+	(*TelemertyParams)(nil),               // 42: cybertele.TelemertyParams
+	(*StatusReply)(nil),                   // 43: cybertele.StatusReply
+	(*WorkhourHistory)(nil),               // 44: cybertele.WorkhourHistory
 }
 var file_cybermetrica_proto_depIdxs = []int32{
 	1,  // 0: cybertele.FuelEvents.event:type_name -> cybertele.FuelEvent
-	29, // 1: cybertele.AdminMachine.machine:type_name -> cybertele.Machine
+	33, // 1: cybertele.AdminMachine.machine:type_name -> cybertele.Machine
 	13, // 2: cybertele.AdminMachine.lastData:type_name -> cybertele.LastData
 	5,  // 3: cybertele.AdminMachines.machines:type_name -> cybertele.AdminMachine
 	10, // 4: cybertele.Coords.points:type_name -> cybertele.CoordsPoint
@@ -2277,60 +2636,67 @@ var file_cybermetrica_proto_depIdxs = []int32{
 	13, // 7: cybertele.LastDatas.machines:type_name -> cybertele.LastData
 	16, // 8: cybertele.Workhours.data:type_name -> cybertele.MachineWorkhours
 	18, // 9: cybertele.ParserMetricaLogsReply.data:type_name -> cybertele.ParserMetricaLog
-	30, // 10: cybertele.ParserMetricaLogsReply.pagination:type_name -> cybertele.Pagination
+	34, // 10: cybertele.ParserMetricaLogsReply.pagination:type_name -> cybertele.Pagination
 	21, // 11: cybertele.StatisticPeriodItem.engine:type_name -> cybertele.StatisticEngine
 	22, // 12: cybertele.StatisticPeriodItem.fuel:type_name -> cybertele.StatisticFuel
 	23, // 13: cybertele.StatisticPeriod.data:type_name -> cybertele.StatisticPeriodItem
 	22, // 14: cybertele.StatisticPeriod.fuel:type_name -> cybertele.StatisticFuel
 	26, // 15: cybertele.ConnectionDataBlock.dataValues:type_name -> cybertele.DataValuesRow
-	31, // 16: cybertele.Timeline.connections:type_name -> cybertele.EventBlock
-	31, // 17: cybertele.Timeline.engines:type_name -> cybertele.EventBlock
-	31, // 18: cybertele.Timeline.jobs:type_name -> cybertele.EventBlock
-	31, // 19: cybertele.Timeline.errors:type_name -> cybertele.EventBlock
+	35, // 16: cybertele.Timeline.connections:type_name -> cybertele.EventBlock
+	35, // 17: cybertele.Timeline.engines:type_name -> cybertele.EventBlock
+	35, // 18: cybertele.Timeline.jobs:type_name -> cybertele.EventBlock
+	35, // 19: cybertele.Timeline.errors:type_name -> cybertele.EventBlock
 	27, // 20: cybertele.Timeline.data:type_name -> cybertele.ConnectionDataBlock
-	32, // 21: cybertele.Cybermetrica.Health:input_type -> cybertele.Empty
-	32, // 22: cybertele.Cybermetrica.StartParser:input_type -> cybertele.Empty
-	32, // 23: cybertele.Cybermetrica.StopParser:input_type -> cybertele.Empty
-	32, // 24: cybertele.Cybermetrica.GetParserStatus:input_type -> cybertele.Empty
-	33, // 25: cybertele.Cybermetrica.GetParserLogs:input_type -> cybertele.PageRequest
-	33, // 26: cybertele.Cybermetrica.MachineLogs:input_type -> cybertele.PageRequest
-	20, // 27: cybertele.Cybermetrica.MachineStatisticPeriod:input_type -> cybertele.MachineStatisticRequest
-	32, // 28: cybertele.Cybermetrica.GetTelemetryParams:input_type -> cybertele.Empty
-	34, // 29: cybertele.Cybermetrica.CreateTelemetryParam:input_type -> cybertele.TelemertyParam
-	34, // 30: cybertele.Cybermetrica.UpdateTelemetryParam:input_type -> cybertele.TelemertyParam
-	25, // 31: cybertele.Cybermetrica.GetTimeline:input_type -> cybertele.TimelineRequest
-	32, // 32: cybertele.Cybermetrica.AllMachinesWorkhours:input_type -> cybertele.Empty
-	35, // 33: cybertele.Cybermetrica.GetMachineWorkhourHistory:input_type -> cybertele.HistoryRequest
-	12, // 34: cybertele.Cybermetrica.GetLastMachinesData:input_type -> cybertele.LastDataRequest
-	9,  // 35: cybertele.Cybermetrica.GetMachineCoords:input_type -> cybertele.CoordsRequest
-	7,  // 36: cybertele.Cybermetrica.GetMachineWorkdays:input_type -> cybertele.WorkdaysRequest
-	4,  // 37: cybertele.Cybermetrica.GetAdminMachines:input_type -> cybertele.AdminMachinesRequest
-	2,  // 38: cybertele.Cybermetrica.GetFuelSensorState:input_type -> cybertele.FuelSensorStateRequest
-	20, // 39: cybertele.Cybermetrica.GetFuelEvents:input_type -> cybertele.MachineStatisticRequest
-	36, // 40: cybertele.Cybermetrica.Health:output_type -> cybertele.HealthReply
-	37, // 41: cybertele.Cybermetrica.StartParser:output_type -> cybertele.ParserStatus
-	37, // 42: cybertele.Cybermetrica.StopParser:output_type -> cybertele.ParserStatus
-	37, // 43: cybertele.Cybermetrica.GetParserStatus:output_type -> cybertele.ParserStatus
-	19, // 44: cybertele.Cybermetrica.GetParserLogs:output_type -> cybertele.ParserMetricaLogsReply
-	19, // 45: cybertele.Cybermetrica.MachineLogs:output_type -> cybertele.ParserMetricaLogsReply
-	24, // 46: cybertele.Cybermetrica.MachineStatisticPeriod:output_type -> cybertele.StatisticPeriod
-	38, // 47: cybertele.Cybermetrica.GetTelemetryParams:output_type -> cybertele.TelemertyParams
-	39, // 48: cybertele.Cybermetrica.CreateTelemetryParam:output_type -> cybertele.StatusReply
-	39, // 49: cybertele.Cybermetrica.UpdateTelemetryParam:output_type -> cybertele.StatusReply
-	28, // 50: cybertele.Cybermetrica.GetTimeline:output_type -> cybertele.Timeline
-	17, // 51: cybertele.Cybermetrica.AllMachinesWorkhours:output_type -> cybertele.Workhours
-	40, // 52: cybertele.Cybermetrica.GetMachineWorkhourHistory:output_type -> cybertele.WorkhourHistory
-	15, // 53: cybertele.Cybermetrica.GetLastMachinesData:output_type -> cybertele.LastDatas
-	11, // 54: cybertele.Cybermetrica.GetMachineCoords:output_type -> cybertele.Coords
-	8,  // 55: cybertele.Cybermetrica.GetMachineWorkdays:output_type -> cybertele.WorkdaysReply
-	6,  // 56: cybertele.Cybermetrica.GetAdminMachines:output_type -> cybertele.AdminMachines
-	3,  // 57: cybertele.Cybermetrica.GetFuelSensorState:output_type -> cybertele.FuelSensorState
-	0,  // 58: cybertele.Cybermetrica.GetFuelEvents:output_type -> cybertele.FuelEvents
-	40, // [40:59] is the sub-list for method output_type
-	21, // [21:40] is the sub-list for method input_type
-	21, // [21:21] is the sub-list for extension type_name
-	21, // [21:21] is the sub-list for extension extendee
-	0,  // [0:21] is the sub-list for field type_name
+	30, // 21: cybertele.MachineErrorsStatisticBucket.byLevel:type_name -> cybertele.ErrorCountItem
+	30, // 22: cybertele.MachineErrorsStatisticBucket.bySystem:type_name -> cybertele.ErrorCountItem
+	30, // 23: cybertele.MachineErrorsStatisticReply.byLevel:type_name -> cybertele.ErrorCountItem
+	30, // 24: cybertele.MachineErrorsStatisticReply.bySystem:type_name -> cybertele.ErrorCountItem
+	31, // 25: cybertele.MachineErrorsStatisticReply.buckets:type_name -> cybertele.MachineErrorsStatisticBucket
+	36, // 26: cybertele.Cybermetrica.Health:input_type -> cybertele.Empty
+	36, // 27: cybertele.Cybermetrica.StartParser:input_type -> cybertele.Empty
+	36, // 28: cybertele.Cybermetrica.StopParser:input_type -> cybertele.Empty
+	36, // 29: cybertele.Cybermetrica.GetParserStatus:input_type -> cybertele.Empty
+	37, // 30: cybertele.Cybermetrica.GetParserLogs:input_type -> cybertele.PageRequest
+	37, // 31: cybertele.Cybermetrica.MachineLogs:input_type -> cybertele.PageRequest
+	20, // 32: cybertele.Cybermetrica.MachineStatisticPeriod:input_type -> cybertele.MachineStatisticRequest
+	36, // 33: cybertele.Cybermetrica.GetTelemetryParams:input_type -> cybertele.Empty
+	38, // 34: cybertele.Cybermetrica.CreateTelemetryParam:input_type -> cybertele.TelemertyParam
+	38, // 35: cybertele.Cybermetrica.UpdateTelemetryParam:input_type -> cybertele.TelemertyParam
+	25, // 36: cybertele.Cybermetrica.GetTimeline:input_type -> cybertele.TimelineRequest
+	36, // 37: cybertele.Cybermetrica.AllMachinesWorkhours:input_type -> cybertele.Empty
+	39, // 38: cybertele.Cybermetrica.GetMachineWorkhourHistory:input_type -> cybertele.HistoryRequest
+	12, // 39: cybertele.Cybermetrica.GetLastMachinesData:input_type -> cybertele.LastDataRequest
+	9,  // 40: cybertele.Cybermetrica.GetMachineCoords:input_type -> cybertele.CoordsRequest
+	7,  // 41: cybertele.Cybermetrica.GetMachineWorkdays:input_type -> cybertele.WorkdaysRequest
+	4,  // 42: cybertele.Cybermetrica.GetAdminMachines:input_type -> cybertele.AdminMachinesRequest
+	2,  // 43: cybertele.Cybermetrica.GetFuelSensorState:input_type -> cybertele.FuelSensorStateRequest
+	20, // 44: cybertele.Cybermetrica.GetFuelEvents:input_type -> cybertele.MachineStatisticRequest
+	29, // 45: cybertele.Cybermetrica.MachineErrorsStatistic:input_type -> cybertele.MachineErrorsStatisticRequest
+	40, // 46: cybertele.Cybermetrica.Health:output_type -> cybertele.HealthReply
+	41, // 47: cybertele.Cybermetrica.StartParser:output_type -> cybertele.ParserStatus
+	41, // 48: cybertele.Cybermetrica.StopParser:output_type -> cybertele.ParserStatus
+	41, // 49: cybertele.Cybermetrica.GetParserStatus:output_type -> cybertele.ParserStatus
+	19, // 50: cybertele.Cybermetrica.GetParserLogs:output_type -> cybertele.ParserMetricaLogsReply
+	19, // 51: cybertele.Cybermetrica.MachineLogs:output_type -> cybertele.ParserMetricaLogsReply
+	24, // 52: cybertele.Cybermetrica.MachineStatisticPeriod:output_type -> cybertele.StatisticPeriod
+	42, // 53: cybertele.Cybermetrica.GetTelemetryParams:output_type -> cybertele.TelemertyParams
+	43, // 54: cybertele.Cybermetrica.CreateTelemetryParam:output_type -> cybertele.StatusReply
+	43, // 55: cybertele.Cybermetrica.UpdateTelemetryParam:output_type -> cybertele.StatusReply
+	28, // 56: cybertele.Cybermetrica.GetTimeline:output_type -> cybertele.Timeline
+	17, // 57: cybertele.Cybermetrica.AllMachinesWorkhours:output_type -> cybertele.Workhours
+	44, // 58: cybertele.Cybermetrica.GetMachineWorkhourHistory:output_type -> cybertele.WorkhourHistory
+	15, // 59: cybertele.Cybermetrica.GetLastMachinesData:output_type -> cybertele.LastDatas
+	11, // 60: cybertele.Cybermetrica.GetMachineCoords:output_type -> cybertele.Coords
+	8,  // 61: cybertele.Cybermetrica.GetMachineWorkdays:output_type -> cybertele.WorkdaysReply
+	6,  // 62: cybertele.Cybermetrica.GetAdminMachines:output_type -> cybertele.AdminMachines
+	3,  // 63: cybertele.Cybermetrica.GetFuelSensorState:output_type -> cybertele.FuelSensorState
+	0,  // 64: cybertele.Cybermetrica.GetFuelEvents:output_type -> cybertele.FuelEvents
+	32, // 65: cybertele.Cybermetrica.MachineErrorsStatistic:output_type -> cybertele.MachineErrorsStatisticReply
+	46, // [46:66] is the sub-list for method output_type
+	26, // [26:46] is the sub-list for method input_type
+	26, // [26:26] is the sub-list for extension type_name
+	26, // [26:26] is the sub-list for extension extendee
+	0,  // [0:26] is the sub-list for field type_name
 }
 
 func init() { file_cybermetrica_proto_init() }
@@ -2345,7 +2711,7 @@ func file_cybermetrica_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cybermetrica_proto_rawDesc), len(file_cybermetrica_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   29,
+			NumMessages:   33,
 			NumExtensions: 0,
 			NumServices:   1,
 		},
