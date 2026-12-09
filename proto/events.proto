@@ -12,6 +12,7 @@ service Cyberevents {
     rpc GetGroupEvents (GetGroupEventsRequest) returns (EventsReply) {}
     rpc GetGroupEventsCount (GetGroupEventsRequest) returns (EventsCount) {}
     rpc GetMachineErrorsPeriod (GetMachineErrorsPeriodRequest) returns (EventsReply) {}
+    rpc GetMachineErrorsPeriodList (GetMachineErrorsPeriodListRequest) returns (MachineErrorsPage) {}
     rpc GetEventTypes (Empty) returns (EventTypes) {}
 }
 
@@ -66,4 +67,31 @@ message GetMachineErrorsPeriodRequest {
 
 message EventsReply {
     repeated Event events = 1;
+}
+
+// GetMachineErrorsPeriodListRequest — запрос постраничного списка ошибок машины
+// за период (используется для детализации статистики ошибок).
+// from/to — даты "2006-01-02" (включительно), tz — часовой пояс машины.
+// levels/systems — необязательные фильтры по уровню ошибки и системе;
+// пустой массив означает отсутствие фильтра по соответствующему полю.
+// hour — фильтр по часу суток машины (0..23); -1 означает отсутствие фильтра.
+// page — номер страницы (1-based), limit — размер страницы.
+message GetMachineErrorsPeriodListRequest {
+    string sn = 1;
+    string from = 2;
+    string to = 3;
+    int32 tz = 4;
+    repeated string levels = 5;
+    repeated string systems = 6;
+    int32 hour = 7;
+    int32 page = 8;
+    int32 limit = 9;
+}
+
+// MachineErrorsPage — страница ошибок с общим количеством по фильтру.
+message MachineErrorsPage {
+    repeated Event events = 1;
+    int32 total = 2;
+    int32 page = 3;
+    int32 limit = 4;
 }
