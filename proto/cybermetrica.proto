@@ -269,6 +269,15 @@ message MachineErrorsStatisticBucket {
     int32 errorsCount = 3;
     repeated ErrorCountItem byLevel = 4;
     repeated ErrorCountItem bySystem = 5;
+    // Времена за шаг в секундах.
+    int64 connectionSeconds = 6; // машина на связи
+    int64 engineSeconds = 7;     // время работы ДВС (idle + work + high)
+    int64 operatorSeconds = 8;   // время работы оператора
+    int64 errorsSeconds = 9;     // суммарная длительность ошибок
+    // Отношение времени ошибок к соответствующему времени (доля 0..1).
+    double errorsToConnection = 10;
+    double errorsToEngine = 11;
+    double errorsToOperator = 12;
 }
 
 // MachineErrorsStatisticReply — ответ со статистикой ошибок: итоги за период
@@ -283,4 +292,12 @@ message MachineErrorsStatisticReply {
     repeated ErrorCountItem byLevel = 7;
     repeated ErrorCountItem bySystem = 8;
     repeated MachineErrorsStatisticBucket buckets = 9;
+    // Итоги за период (секунды) и отношения времени ошибок.
+    int64 connectionSeconds = 10;
+    int64 engineSeconds = 11;
+    int64 operatorSeconds = 12;
+    int64 errorsSeconds = 13;
+    double errorsToConnection = 14;
+    double errorsToEngine = 15;
+    double errorsToOperator = 16;
 }

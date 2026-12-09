@@ -2162,14 +2162,23 @@ func (x *ErrorCountItem) GetCount() int32 {
 // дата/период, наработка и общее количество ошибок, а также разбивка
 // по уровням и системам внутри шага.
 type MachineErrorsStatisticBucket struct {
-	state         protoimpl.MessageState `protogen:"open.v1"`
-	Label         string                 `protobuf:"bytes,1,opt,name=label,proto3" json:"label,omitempty"`
-	Workhours     float32                `protobuf:"fixed32,2,opt,name=workhours,proto3" json:"workhours,omitempty"`
-	ErrorsCount   int32                  `protobuf:"varint,3,opt,name=errorsCount,proto3" json:"errorsCount,omitempty"`
-	ByLevel       []*ErrorCountItem      `protobuf:"bytes,4,rep,name=byLevel,proto3" json:"byLevel,omitempty"`
-	BySystem      []*ErrorCountItem      `protobuf:"bytes,5,rep,name=bySystem,proto3" json:"bySystem,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state       protoimpl.MessageState `protogen:"open.v1"`
+	Label       string                 `protobuf:"bytes,1,opt,name=label,proto3" json:"label,omitempty"`
+	Workhours   float32                `protobuf:"fixed32,2,opt,name=workhours,proto3" json:"workhours,omitempty"`
+	ErrorsCount int32                  `protobuf:"varint,3,opt,name=errorsCount,proto3" json:"errorsCount,omitempty"`
+	ByLevel     []*ErrorCountItem      `protobuf:"bytes,4,rep,name=byLevel,proto3" json:"byLevel,omitempty"`
+	BySystem    []*ErrorCountItem      `protobuf:"bytes,5,rep,name=bySystem,proto3" json:"bySystem,omitempty"`
+	// Времена за шаг в секундах.
+	ConnectionSeconds int64 `protobuf:"varint,6,opt,name=connectionSeconds,proto3" json:"connectionSeconds,omitempty"` // машина на связи
+	EngineSeconds     int64 `protobuf:"varint,7,opt,name=engineSeconds,proto3" json:"engineSeconds,omitempty"`         // время работы ДВС (idle + work + high)
+	OperatorSeconds   int64 `protobuf:"varint,8,opt,name=operatorSeconds,proto3" json:"operatorSeconds,omitempty"`     // время работы оператора
+	ErrorsSeconds     int64 `protobuf:"varint,9,opt,name=errorsSeconds,proto3" json:"errorsSeconds,omitempty"`         // суммарная длительность ошибок
+	// Отношение времени ошибок к соответствующему времени (доля 0..1).
+	ErrorsToConnection float64 `protobuf:"fixed64,10,opt,name=errorsToConnection,proto3" json:"errorsToConnection,omitempty"`
+	ErrorsToEngine     float64 `protobuf:"fixed64,11,opt,name=errorsToEngine,proto3" json:"errorsToEngine,omitempty"`
+	ErrorsToOperator   float64 `protobuf:"fixed64,12,opt,name=errorsToOperator,proto3" json:"errorsToOperator,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *MachineErrorsStatisticBucket) Reset() {
@@ -2237,21 +2246,78 @@ func (x *MachineErrorsStatisticBucket) GetBySystem() []*ErrorCountItem {
 	return nil
 }
 
+func (x *MachineErrorsStatisticBucket) GetConnectionSeconds() int64 {
+	if x != nil {
+		return x.ConnectionSeconds
+	}
+	return 0
+}
+
+func (x *MachineErrorsStatisticBucket) GetEngineSeconds() int64 {
+	if x != nil {
+		return x.EngineSeconds
+	}
+	return 0
+}
+
+func (x *MachineErrorsStatisticBucket) GetOperatorSeconds() int64 {
+	if x != nil {
+		return x.OperatorSeconds
+	}
+	return 0
+}
+
+func (x *MachineErrorsStatisticBucket) GetErrorsSeconds() int64 {
+	if x != nil {
+		return x.ErrorsSeconds
+	}
+	return 0
+}
+
+func (x *MachineErrorsStatisticBucket) GetErrorsToConnection() float64 {
+	if x != nil {
+		return x.ErrorsToConnection
+	}
+	return 0
+}
+
+func (x *MachineErrorsStatisticBucket) GetErrorsToEngine() float64 {
+	if x != nil {
+		return x.ErrorsToEngine
+	}
+	return 0
+}
+
+func (x *MachineErrorsStatisticBucket) GetErrorsToOperator() float64 {
+	if x != nil {
+		return x.ErrorsToOperator
+	}
+	return 0
+}
+
 // MachineErrorsStatisticReply — ответ со статистикой ошибок: итоги за период
 // (общее количество, разбивка по уровням и системам) и разбивка по шагам.
 type MachineErrorsStatisticReply struct {
-	state         protoimpl.MessageState          `protogen:"open.v1"`
-	Sn            string                          `protobuf:"bytes,1,opt,name=sn,proto3" json:"sn,omitempty"`
-	Timezone      int32                           `protobuf:"varint,2,opt,name=timezone,proto3" json:"timezone,omitempty"`
-	From          string                          `protobuf:"bytes,3,opt,name=from,proto3" json:"from,omitempty"`
-	To            string                          `protobuf:"bytes,4,opt,name=to,proto3" json:"to,omitempty"`
-	Step          string                          `protobuf:"bytes,5,opt,name=step,proto3" json:"step,omitempty"`
-	ErrorsCount   int32                           `protobuf:"varint,6,opt,name=errorsCount,proto3" json:"errorsCount,omitempty"`
-	ByLevel       []*ErrorCountItem               `protobuf:"bytes,7,rep,name=byLevel,proto3" json:"byLevel,omitempty"`
-	BySystem      []*ErrorCountItem               `protobuf:"bytes,8,rep,name=bySystem,proto3" json:"bySystem,omitempty"`
-	Buckets       []*MachineErrorsStatisticBucket `protobuf:"bytes,9,rep,name=buckets,proto3" json:"buckets,omitempty"`
-	unknownFields protoimpl.UnknownFields
-	sizeCache     protoimpl.SizeCache
+	state       protoimpl.MessageState          `protogen:"open.v1"`
+	Sn          string                          `protobuf:"bytes,1,opt,name=sn,proto3" json:"sn,omitempty"`
+	Timezone    int32                           `protobuf:"varint,2,opt,name=timezone,proto3" json:"timezone,omitempty"`
+	From        string                          `protobuf:"bytes,3,opt,name=from,proto3" json:"from,omitempty"`
+	To          string                          `protobuf:"bytes,4,opt,name=to,proto3" json:"to,omitempty"`
+	Step        string                          `protobuf:"bytes,5,opt,name=step,proto3" json:"step,omitempty"`
+	ErrorsCount int32                           `protobuf:"varint,6,opt,name=errorsCount,proto3" json:"errorsCount,omitempty"`
+	ByLevel     []*ErrorCountItem               `protobuf:"bytes,7,rep,name=byLevel,proto3" json:"byLevel,omitempty"`
+	BySystem    []*ErrorCountItem               `protobuf:"bytes,8,rep,name=bySystem,proto3" json:"bySystem,omitempty"`
+	Buckets     []*MachineErrorsStatisticBucket `protobuf:"bytes,9,rep,name=buckets,proto3" json:"buckets,omitempty"`
+	// Итоги за период (секунды) и отношения времени ошибок.
+	ConnectionSeconds  int64   `protobuf:"varint,10,opt,name=connectionSeconds,proto3" json:"connectionSeconds,omitempty"`
+	EngineSeconds      int64   `protobuf:"varint,11,opt,name=engineSeconds,proto3" json:"engineSeconds,omitempty"`
+	OperatorSeconds    int64   `protobuf:"varint,12,opt,name=operatorSeconds,proto3" json:"operatorSeconds,omitempty"`
+	ErrorsSeconds      int64   `protobuf:"varint,13,opt,name=errorsSeconds,proto3" json:"errorsSeconds,omitempty"`
+	ErrorsToConnection float64 `protobuf:"fixed64,14,opt,name=errorsToConnection,proto3" json:"errorsToConnection,omitempty"`
+	ErrorsToEngine     float64 `protobuf:"fixed64,15,opt,name=errorsToEngine,proto3" json:"errorsToEngine,omitempty"`
+	ErrorsToOperator   float64 `protobuf:"fixed64,16,opt,name=errorsToOperator,proto3" json:"errorsToOperator,omitempty"`
+	unknownFields      protoimpl.UnknownFields
+	sizeCache          protoimpl.SizeCache
 }
 
 func (x *MachineErrorsStatisticReply) Reset() {
@@ -2345,6 +2411,55 @@ func (x *MachineErrorsStatisticReply) GetBuckets() []*MachineErrorsStatisticBuck
 		return x.Buckets
 	}
 	return nil
+}
+
+func (x *MachineErrorsStatisticReply) GetConnectionSeconds() int64 {
+	if x != nil {
+		return x.ConnectionSeconds
+	}
+	return 0
+}
+
+func (x *MachineErrorsStatisticReply) GetEngineSeconds() int64 {
+	if x != nil {
+		return x.EngineSeconds
+	}
+	return 0
+}
+
+func (x *MachineErrorsStatisticReply) GetOperatorSeconds() int64 {
+	if x != nil {
+		return x.OperatorSeconds
+	}
+	return 0
+}
+
+func (x *MachineErrorsStatisticReply) GetErrorsSeconds() int64 {
+	if x != nil {
+		return x.ErrorsSeconds
+	}
+	return 0
+}
+
+func (x *MachineErrorsStatisticReply) GetErrorsToConnection() float64 {
+	if x != nil {
+		return x.ErrorsToConnection
+	}
+	return 0
+}
+
+func (x *MachineErrorsStatisticReply) GetErrorsToEngine() float64 {
+	if x != nil {
+		return x.ErrorsToEngine
+	}
+	return 0
+}
+
+func (x *MachineErrorsStatisticReply) GetErrorsToOperator() float64 {
+	if x != nil {
+		return x.ErrorsToOperator
+	}
+	return 0
 }
 
 var File_cybermetrica_proto protoreflect.FileDescriptor
@@ -2525,13 +2640,21 @@ const file_cybermetrica_proto_rawDesc = "" +
 	"\asystems\x18\x06 \x03(\tR\asystems\"8\n" +
 	"\x0eErrorCountItem\x12\x10\n" +
 	"\x03key\x18\x01 \x01(\tR\x03key\x12\x14\n" +
-	"\x05count\x18\x02 \x01(\x05R\x05count\"\xe0\x01\n" +
+	"\x05count\x18\x02 \x01(\x05R\x05count\"\x88\x04\n" +
 	"\x1cMachineErrorsStatisticBucket\x12\x14\n" +
 	"\x05label\x18\x01 \x01(\tR\x05label\x12\x1c\n" +
 	"\tworkhours\x18\x02 \x01(\x02R\tworkhours\x12 \n" +
 	"\verrorsCount\x18\x03 \x01(\x05R\verrorsCount\x123\n" +
 	"\abyLevel\x18\x04 \x03(\v2\x19.cybertele.ErrorCountItemR\abyLevel\x125\n" +
-	"\bbySystem\x18\x05 \x03(\v2\x19.cybertele.ErrorCountItemR\bbySystem\"\xd2\x02\n" +
+	"\bbySystem\x18\x05 \x03(\v2\x19.cybertele.ErrorCountItemR\bbySystem\x12,\n" +
+	"\x11connectionSeconds\x18\x06 \x01(\x03R\x11connectionSeconds\x12$\n" +
+	"\rengineSeconds\x18\a \x01(\x03R\rengineSeconds\x12(\n" +
+	"\x0foperatorSeconds\x18\b \x01(\x03R\x0foperatorSeconds\x12$\n" +
+	"\rerrorsSeconds\x18\t \x01(\x03R\rerrorsSeconds\x12.\n" +
+	"\x12errorsToConnection\x18\n" +
+	" \x01(\x01R\x12errorsToConnection\x12&\n" +
+	"\x0eerrorsToEngine\x18\v \x01(\x01R\x0eerrorsToEngine\x12*\n" +
+	"\x10errorsToOperator\x18\f \x01(\x01R\x10errorsToOperator\"\xfa\x04\n" +
 	"\x1bMachineErrorsStatisticReply\x12\x0e\n" +
 	"\x02sn\x18\x01 \x01(\tR\x02sn\x12\x1a\n" +
 	"\btimezone\x18\x02 \x01(\x05R\btimezone\x12\x12\n" +
@@ -2541,7 +2664,15 @@ const file_cybermetrica_proto_rawDesc = "" +
 	"\verrorsCount\x18\x06 \x01(\x05R\verrorsCount\x123\n" +
 	"\abyLevel\x18\a \x03(\v2\x19.cybertele.ErrorCountItemR\abyLevel\x125\n" +
 	"\bbySystem\x18\b \x03(\v2\x19.cybertele.ErrorCountItemR\bbySystem\x12A\n" +
-	"\abuckets\x18\t \x03(\v2'.cybertele.MachineErrorsStatisticBucketR\abuckets2\xeb\v\n" +
+	"\abuckets\x18\t \x03(\v2'.cybertele.MachineErrorsStatisticBucketR\abuckets\x12,\n" +
+	"\x11connectionSeconds\x18\n" +
+	" \x01(\x03R\x11connectionSeconds\x12$\n" +
+	"\rengineSeconds\x18\v \x01(\x03R\rengineSeconds\x12(\n" +
+	"\x0foperatorSeconds\x18\f \x01(\x03R\x0foperatorSeconds\x12$\n" +
+	"\rerrorsSeconds\x18\r \x01(\x03R\rerrorsSeconds\x12.\n" +
+	"\x12errorsToConnection\x18\x0e \x01(\x01R\x12errorsToConnection\x12&\n" +
+	"\x0eerrorsToEngine\x18\x0f \x01(\x01R\x0eerrorsToEngine\x12*\n" +
+	"\x10errorsToOperator\x18\x10 \x01(\x01R\x10errorsToOperator2\xeb\v\n" +
 	"\fCybermetrica\x124\n" +
 	"\x06Health\x12\x10.cybertele.Empty\x1a\x16.cybertele.HealthReply\"\x00\x12:\n" +
 	"\vStartParser\x12\x10.cybertele.Empty\x1a\x17.cybertele.ParserStatus\"\x00\x129\n" +
