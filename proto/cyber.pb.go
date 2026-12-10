@@ -1283,6 +1283,7 @@ type Event struct {
 	Sn            string                 `protobuf:"bytes,13,opt,name=sn,proto3" json:"sn,omitempty"`
 	ConnectionId  int64                  `protobuf:"varint,14,opt,name=connectionId,proto3" json:"connectionId,omitempty"`
 	ErrorCodeInt  int32                  `protobuf:"varint,15,opt,name=errorCodeInt,proto3" json:"errorCodeInt,omitempty"`
+	Fmi           int32                  `protobuf:"varint,16,opt,name=fmi,proto3" json:"fmi,omitempty"`
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -1418,6 +1419,13 @@ func (x *Event) GetConnectionId() int64 {
 func (x *Event) GetErrorCodeInt() int32 {
 	if x != nil {
 		return x.ErrorCodeInt
+	}
+	return 0
+}
+
+func (x *Event) GetFmi() int32 {
+	if x != nil {
+		return x.Fmi
 	}
 	return 0
 }
@@ -4630,7 +4638,7 @@ const file_cyber_proto_rawDesc = "" +
 	"\bendValue\x18\x06 \x01(\x02R\bendValue\x12\x14\n" +
 	"\x05trend\x18\a \x01(\tR\x05trend\":\n" +
 	"\bSegments\x12.\n" +
-	"\bsegments\x18\x01 \x03(\v2\x12.cybertele.SegmentR\bsegments\"\xa5\x03\n" +
+	"\bsegments\x18\x01 \x03(\v2\x12.cybertele.SegmentR\bsegments\"\xb7\x03\n" +
 	"\x05Event\x12\x0e\n" +
 	"\x02id\x18\x01 \x01(\x03R\x02id\x12\x1c\n" +
 	"\tstartTime\x18\x02 \x01(\tR\tstartTime\x12\x18\n" +
@@ -4647,7 +4655,8 @@ const file_cyber_proto_rawDesc = "" +
 	"\vendTimeUnix\x18\f \x01(\x03R\vendTimeUnix\x12\x0e\n" +
 	"\x02sn\x18\r \x01(\tR\x02sn\x12\"\n" +
 	"\fconnectionId\x18\x0e \x01(\x03R\fconnectionId\x12\"\n" +
-	"\ferrorCodeInt\x18\x0f \x01(\x05R\ferrorCodeInt\"\x1d\n" +
+	"\ferrorCodeInt\x18\x0f \x01(\x05R\ferrorCodeInt\x12\x10\n" +
+	"\x03fmi\x18\x10 \x01(\x05R\x03fmi\"\x1d\n" +
 	"\x05Count\x12\x14\n" +
 	"\x05count\x18\x01 \x01(\x05R\x05count\"P\n" +
 	"\fCyberService\x12\x18\n" +

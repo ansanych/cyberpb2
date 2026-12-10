@@ -157,6 +157,7 @@ message Event {
     string sn = 13;
     int64 connectionId = 14;
     int32 errorCodeInt = 15;
+    int32 fmi = 16;
 }
 
 message Count {
