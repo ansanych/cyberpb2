@@ -26,6 +26,7 @@ const (
 	Cyberevents_GetGroupEventsCount_FullMethodName        = "/cybertele.Cyberevents/GetGroupEventsCount"
 	Cyberevents_GetMachineErrorsPeriod_FullMethodName     = "/cybertele.Cyberevents/GetMachineErrorsPeriod"
 	Cyberevents_GetMachineErrorsPeriodList_FullMethodName = "/cybertele.Cyberevents/GetMachineErrorsPeriodList"
+	Cyberevents_GetMachineErrorsTop_FullMethodName        = "/cybertele.Cyberevents/GetMachineErrorsTop"
 	Cyberevents_GetEventTypes_FullMethodName              = "/cybertele.Cyberevents/GetEventTypes"
 )
 
@@ -40,6 +41,7 @@ type CybereventsClient interface {
 	GetGroupEventsCount(ctx context.Context, in *GetGroupEventsRequest, opts ...grpc.CallOption) (*EventsCount, error)
 	GetMachineErrorsPeriod(ctx context.Context, in *GetMachineErrorsPeriodRequest, opts ...grpc.CallOption) (*EventsReply, error)
 	GetMachineErrorsPeriodList(ctx context.Context, in *GetMachineErrorsPeriodListRequest, opts ...grpc.CallOption) (*MachineErrorsPage, error)
+	GetMachineErrorsTop(ctx context.Context, in *GetMachineErrorsTopRequest, opts ...grpc.CallOption) (*MachineErrorsTopReply, error)
 	GetEventTypes(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*EventTypes, error)
 }
 
@@ -121,6 +123,16 @@ func (c *cybereventsClient) GetMachineErrorsPeriodList(ctx context.Context, in *
 	return out, nil
 }
 
+func (c *cybereventsClient) GetMachineErrorsTop(ctx context.Context, in *GetMachineErrorsTopRequest, opts ...grpc.CallOption) (*MachineErrorsTopReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MachineErrorsTopReply)
+	err := c.cc.Invoke(ctx, Cyberevents_GetMachineErrorsTop_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *cybereventsClient) GetEventTypes(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*EventTypes, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(EventTypes)
@@ -142,6 +154,7 @@ type CybereventsServer interface {
 	GetGroupEventsCount(context.Context, *GetGroupEventsRequest) (*EventsCount, error)
 	GetMachineErrorsPeriod(context.Context, *GetMachineErrorsPeriodRequest) (*EventsReply, error)
 	GetMachineErrorsPeriodList(context.Context, *GetMachineErrorsPeriodListRequest) (*MachineErrorsPage, error)
+	GetMachineErrorsTop(context.Context, *GetMachineErrorsTopRequest) (*MachineErrorsTopReply, error)
 	GetEventTypes(context.Context, *Empty) (*EventTypes, error)
 	mustEmbedUnimplementedCybereventsServer()
 }
@@ -173,6 +186,9 @@ func (UnimplementedCybereventsServer) GetMachineErrorsPeriod(context.Context, *G
 }
 func (UnimplementedCybereventsServer) GetMachineErrorsPeriodList(context.Context, *GetMachineErrorsPeriodListRequest) (*MachineErrorsPage, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetMachineErrorsPeriodList not implemented")
+}
+func (UnimplementedCybereventsServer) GetMachineErrorsTop(context.Context, *GetMachineErrorsTopRequest) (*MachineErrorsTopReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMachineErrorsTop not implemented")
 }
 func (UnimplementedCybereventsServer) GetEventTypes(context.Context, *Empty) (*EventTypes, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetEventTypes not implemented")
@@ -324,6 +340,24 @@ func _Cyberevents_GetMachineErrorsPeriodList_Handler(srv interface{}, ctx contex
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Cyberevents_GetMachineErrorsTop_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetMachineErrorsTopRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CybereventsServer).GetMachineErrorsTop(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Cyberevents_GetMachineErrorsTop_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CybereventsServer).GetMachineErrorsTop(ctx, req.(*GetMachineErrorsTopRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _Cyberevents_GetEventTypes_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(Empty)
 	if err := dec(in); err != nil {
@@ -376,6 +410,10 @@ var Cyberevents_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetMachineErrorsPeriodList",
 			Handler:    _Cyberevents_GetMachineErrorsPeriodList_Handler,
+		},
+		{
+			MethodName: "GetMachineErrorsTop",
+			Handler:    _Cyberevents_GetMachineErrorsTop_Handler,
 		},
 		{
 			MethodName: "GetEventTypes",

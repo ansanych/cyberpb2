@@ -70,6 +70,11 @@ class CybereventsStub:
                 request_serializer=events__pb2.GetMachineErrorsPeriodListRequest.SerializeToString,
                 response_deserializer=events__pb2.MachineErrorsPage.FromString,
                 _registered_method=True)
+        self.GetMachineErrorsTop = channel.unary_unary(
+                '/cybertele.Cyberevents/GetMachineErrorsTop',
+                request_serializer=events__pb2.GetMachineErrorsTopRequest.SerializeToString,
+                response_deserializer=events__pb2.MachineErrorsTopReply.FromString,
+                _registered_method=True)
         self.GetEventTypes = channel.unary_unary(
                 '/cybertele.Cyberevents/GetEventTypes',
                 request_serializer=cyber__pb2.Empty.SerializeToString,
@@ -122,6 +127,12 @@ class CybereventsServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def GetMachineErrorsTop(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def GetEventTypes(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
@@ -165,6 +176,11 @@ def add_CybereventsServicer_to_server(servicer, server):
                     servicer.GetMachineErrorsPeriodList,
                     request_deserializer=events__pb2.GetMachineErrorsPeriodListRequest.FromString,
                     response_serializer=events__pb2.MachineErrorsPage.SerializeToString,
+            ),
+            'GetMachineErrorsTop': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetMachineErrorsTop,
+                    request_deserializer=events__pb2.GetMachineErrorsTopRequest.FromString,
+                    response_serializer=events__pb2.MachineErrorsTopReply.SerializeToString,
             ),
             'GetEventTypes': grpc.unary_unary_rpc_method_handler(
                     servicer.GetEventTypes,
@@ -361,6 +377,33 @@ class Cyberevents:
             '/cybertele.Cyberevents/GetMachineErrorsPeriodList',
             events__pb2.GetMachineErrorsPeriodListRequest.SerializeToString,
             events__pb2.MachineErrorsPage.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetMachineErrorsTop(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cybertele.Cyberevents/GetMachineErrorsTop',
+            events__pb2.GetMachineErrorsTopRequest.SerializeToString,
+            events__pb2.MachineErrorsTopReply.FromString,
             options,
             channel_credentials,
             insecure,

@@ -697,6 +697,274 @@ func (x *MachineErrorsPage) GetLimit() int32 {
 	return 0
 }
 
+// GetMachineErrorsTopRequest — запрос топа часто встречающихся ошибок машины
+// за период. from/to — даты "2006-01-02" (включительно), tz — часовой пояс машины.
+// levels/systems — необязательные фильтры по уровню ошибки и системе;
+// пустой массив означает отсутствие фильтра по соответствующему полю.
+// limit — максимальное число строк топа (по умолчанию 20).
+type GetMachineErrorsTopRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Sn            string                 `protobuf:"bytes,1,opt,name=sn,proto3" json:"sn,omitempty"`
+	From          string                 `protobuf:"bytes,2,opt,name=from,proto3" json:"from,omitempty"`
+	To            string                 `protobuf:"bytes,3,opt,name=to,proto3" json:"to,omitempty"`
+	Tz            int32                  `protobuf:"varint,4,opt,name=tz,proto3" json:"tz,omitempty"`
+	Levels        []string               `protobuf:"bytes,5,rep,name=levels,proto3" json:"levels,omitempty"`
+	Systems       []string               `protobuf:"bytes,6,rep,name=systems,proto3" json:"systems,omitempty"`
+	Limit         int32                  `protobuf:"varint,7,opt,name=limit,proto3" json:"limit,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *GetMachineErrorsTopRequest) Reset() {
+	*x = GetMachineErrorsTopRequest{}
+	mi := &file_events_proto_msgTypes[10]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *GetMachineErrorsTopRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*GetMachineErrorsTopRequest) ProtoMessage() {}
+
+func (x *GetMachineErrorsTopRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_events_proto_msgTypes[10]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use GetMachineErrorsTopRequest.ProtoReflect.Descriptor instead.
+func (*GetMachineErrorsTopRequest) Descriptor() ([]byte, []int) {
+	return file_events_proto_rawDescGZIP(), []int{10}
+}
+
+func (x *GetMachineErrorsTopRequest) GetSn() string {
+	if x != nil {
+		return x.Sn
+	}
+	return ""
+}
+
+func (x *GetMachineErrorsTopRequest) GetFrom() string {
+	if x != nil {
+		return x.From
+	}
+	return ""
+}
+
+func (x *GetMachineErrorsTopRequest) GetTo() string {
+	if x != nil {
+		return x.To
+	}
+	return ""
+}
+
+func (x *GetMachineErrorsTopRequest) GetTz() int32 {
+	if x != nil {
+		return x.Tz
+	}
+	return 0
+}
+
+func (x *GetMachineErrorsTopRequest) GetLevels() []string {
+	if x != nil {
+		return x.Levels
+	}
+	return nil
+}
+
+func (x *GetMachineErrorsTopRequest) GetSystems() []string {
+	if x != nil {
+		return x.Systems
+	}
+	return nil
+}
+
+func (x *GetMachineErrorsTopRequest) GetLimit() int32 {
+	if x != nil {
+		return x.Limit
+	}
+	return 0
+}
+
+// ErrorTopItem — часто встречающаяся ошибка: код ошибки (SPN*100+FMI),
+// разложенный на SPN и FMI, описание, уровень, система и количество срабатываний.
+type ErrorTopItem struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ErrorCode     int32                  `protobuf:"varint,1,opt,name=errorCode,proto3" json:"errorCode,omitempty"` // код ошибки, умноженный на 100 (SPN*100 + FMI)
+	Spn           float32                `protobuf:"fixed32,2,opt,name=spn,proto3" json:"spn,omitempty"`            // SPN — код ошибки без младших двух разрядов
+	Fmi           int32                  `protobuf:"varint,3,opt,name=fmi,proto3" json:"fmi,omitempty"`             // FMI — младшие два разряда кода ошибки
+	Message       string                 `protobuf:"bytes,4,opt,name=message,proto3" json:"message,omitempty"`
+	Level         string                 `protobuf:"bytes,5,opt,name=level,proto3" json:"level,omitempty"`
+	System        string                 `protobuf:"bytes,6,opt,name=system,proto3" json:"system,omitempty"`
+	Count         int32                  `protobuf:"varint,7,opt,name=count,proto3" json:"count,omitempty"` // количество срабатываний за период
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *ErrorTopItem) Reset() {
+	*x = ErrorTopItem{}
+	mi := &file_events_proto_msgTypes[11]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *ErrorTopItem) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*ErrorTopItem) ProtoMessage() {}
+
+func (x *ErrorTopItem) ProtoReflect() protoreflect.Message {
+	mi := &file_events_proto_msgTypes[11]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use ErrorTopItem.ProtoReflect.Descriptor instead.
+func (*ErrorTopItem) Descriptor() ([]byte, []int) {
+	return file_events_proto_rawDescGZIP(), []int{11}
+}
+
+func (x *ErrorTopItem) GetErrorCode() int32 {
+	if x != nil {
+		return x.ErrorCode
+	}
+	return 0
+}
+
+func (x *ErrorTopItem) GetSpn() float32 {
+	if x != nil {
+		return x.Spn
+	}
+	return 0
+}
+
+func (x *ErrorTopItem) GetFmi() int32 {
+	if x != nil {
+		return x.Fmi
+	}
+	return 0
+}
+
+func (x *ErrorTopItem) GetMessage() string {
+	if x != nil {
+		return x.Message
+	}
+	return ""
+}
+
+func (x *ErrorTopItem) GetLevel() string {
+	if x != nil {
+		return x.Level
+	}
+	return ""
+}
+
+func (x *ErrorTopItem) GetSystem() string {
+	if x != nil {
+		return x.System
+	}
+	return ""
+}
+
+func (x *ErrorTopItem) GetCount() int32 {
+	if x != nil {
+		return x.Count
+	}
+	return 0
+}
+
+// MachineErrorsTopReply — топ часто встречающихся ошибок машины за период.
+type MachineErrorsTopReply struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Sn            string                 `protobuf:"bytes,1,opt,name=sn,proto3" json:"sn,omitempty"`
+	From          string                 `protobuf:"bytes,2,opt,name=from,proto3" json:"from,omitempty"`
+	To            string                 `protobuf:"bytes,3,opt,name=to,proto3" json:"to,omitempty"`
+	Tz            int32                  `protobuf:"varint,4,opt,name=tz,proto3" json:"tz,omitempty"`
+	Items         []*ErrorTopItem        `protobuf:"bytes,5,rep,name=items,proto3" json:"items,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MachineErrorsTopReply) Reset() {
+	*x = MachineErrorsTopReply{}
+	mi := &file_events_proto_msgTypes[12]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MachineErrorsTopReply) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MachineErrorsTopReply) ProtoMessage() {}
+
+func (x *MachineErrorsTopReply) ProtoReflect() protoreflect.Message {
+	mi := &file_events_proto_msgTypes[12]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MachineErrorsTopReply.ProtoReflect.Descriptor instead.
+func (*MachineErrorsTopReply) Descriptor() ([]byte, []int) {
+	return file_events_proto_rawDescGZIP(), []int{12}
+}
+
+func (x *MachineErrorsTopReply) GetSn() string {
+	if x != nil {
+		return x.Sn
+	}
+	return ""
+}
+
+func (x *MachineErrorsTopReply) GetFrom() string {
+	if x != nil {
+		return x.From
+	}
+	return ""
+}
+
+func (x *MachineErrorsTopReply) GetTo() string {
+	if x != nil {
+		return x.To
+	}
+	return ""
+}
+
+func (x *MachineErrorsTopReply) GetTz() int32 {
+	if x != nil {
+		return x.Tz
+	}
+	return 0
+}
+
+func (x *MachineErrorsTopReply) GetItems() []*ErrorTopItem {
+	if x != nil {
+		return x.Items
+	}
+	return nil
+}
+
 var File_events_proto protoreflect.FileDescriptor
 
 const file_events_proto_rawDesc = "" +
@@ -750,7 +1018,29 @@ const file_events_proto_rawDesc = "" +
 	"\x06events\x18\x01 \x03(\v2\x10.cybertele.EventR\x06events\x12\x14\n" +
 	"\x05total\x18\x02 \x01(\x05R\x05total\x12\x12\n" +
 	"\x04page\x18\x03 \x01(\x05R\x04page\x12\x14\n" +
-	"\x05limit\x18\x04 \x01(\x05R\x05limit2\x80\x05\n" +
+	"\x05limit\x18\x04 \x01(\x05R\x05limit\"\xa8\x01\n" +
+	"\x1aGetMachineErrorsTopRequest\x12\x0e\n" +
+	"\x02sn\x18\x01 \x01(\tR\x02sn\x12\x12\n" +
+	"\x04from\x18\x02 \x01(\tR\x04from\x12\x0e\n" +
+	"\x02to\x18\x03 \x01(\tR\x02to\x12\x0e\n" +
+	"\x02tz\x18\x04 \x01(\x05R\x02tz\x12\x16\n" +
+	"\x06levels\x18\x05 \x03(\tR\x06levels\x12\x18\n" +
+	"\asystems\x18\x06 \x03(\tR\asystems\x12\x14\n" +
+	"\x05limit\x18\a \x01(\x05R\x05limit\"\xae\x01\n" +
+	"\fErrorTopItem\x12\x1c\n" +
+	"\terrorCode\x18\x01 \x01(\x05R\terrorCode\x12\x10\n" +
+	"\x03spn\x18\x02 \x01(\x02R\x03spn\x12\x10\n" +
+	"\x03fmi\x18\x03 \x01(\x05R\x03fmi\x12\x18\n" +
+	"\amessage\x18\x04 \x01(\tR\amessage\x12\x14\n" +
+	"\x05level\x18\x05 \x01(\tR\x05level\x12\x16\n" +
+	"\x06system\x18\x06 \x01(\tR\x06system\x12\x14\n" +
+	"\x05count\x18\a \x01(\x05R\x05count\"\x8a\x01\n" +
+	"\x15MachineErrorsTopReply\x12\x0e\n" +
+	"\x02sn\x18\x01 \x01(\tR\x02sn\x12\x12\n" +
+	"\x04from\x18\x02 \x01(\tR\x04from\x12\x0e\n" +
+	"\x02to\x18\x03 \x01(\tR\x02to\x12\x0e\n" +
+	"\x02tz\x18\x04 \x01(\x05R\x02tz\x12-\n" +
+	"\x05items\x18\x05 \x03(\v2\x17.cybertele.ErrorTopItemR\x05items2\xe2\x05\n" +
 	"\vCyberevents\x124\n" +
 	"\x06Health\x12\x10.cybertele.Empty\x1a\x16.cybertele.HealthReply\"\x00\x12B\n" +
 	"\tSetEvents\x12\x1b.cybertele.SetEventsRequest\x1a\x16.cybertele.StatusReply\"\x00\x12P\n" +
@@ -758,7 +1048,8 @@ const file_events_proto_rawDesc = "" +
 	"\x0eGetGroupEvents\x12 .cybertele.GetGroupEventsRequest\x1a\x16.cybertele.EventsReply\"\x00\x12Q\n" +
 	"\x13GetGroupEventsCount\x12 .cybertele.GetGroupEventsRequest\x1a\x16.cybertele.EventsCount\"\x00\x12\\\n" +
 	"\x16GetMachineErrorsPeriod\x12(.cybertele.GetMachineErrorsPeriodRequest\x1a\x16.cybertele.EventsReply\"\x00\x12j\n" +
-	"\x1aGetMachineErrorsPeriodList\x12,.cybertele.GetMachineErrorsPeriodListRequest\x1a\x1c.cybertele.MachineErrorsPage\"\x00\x12:\n" +
+	"\x1aGetMachineErrorsPeriodList\x12,.cybertele.GetMachineErrorsPeriodListRequest\x1a\x1c.cybertele.MachineErrorsPage\"\x00\x12`\n" +
+	"\x13GetMachineErrorsTop\x12%.cybertele.GetMachineErrorsTopRequest\x1a .cybertele.MachineErrorsTopReply\"\x00\x12:\n" +
 	"\rGetEventTypes\x12\x10.cybertele.Empty\x1a\x15.cybertele.EventTypes\"\x00B\tZ\a./protob\x06proto3"
 
 var (
@@ -773,7 +1064,7 @@ func file_events_proto_rawDescGZIP() []byte {
 	return file_events_proto_rawDescData
 }
 
-var file_events_proto_msgTypes = make([]protoimpl.MessageInfo, 10)
+var file_events_proto_msgTypes = make([]protoimpl.MessageInfo, 13)
 var file_events_proto_goTypes = []any{
 	(*EventType)(nil),                         // 0: cybertele.EventType
 	(*EventTypes)(nil),                        // 1: cybertele.EventTypes
@@ -785,37 +1076,43 @@ var file_events_proto_goTypes = []any{
 	(*EventsReply)(nil),                       // 7: cybertele.EventsReply
 	(*GetMachineErrorsPeriodListRequest)(nil), // 8: cybertele.GetMachineErrorsPeriodListRequest
 	(*MachineErrorsPage)(nil),                 // 9: cybertele.MachineErrorsPage
-	(*Event)(nil),                             // 10: cybertele.Event
-	(*Empty)(nil),                             // 11: cybertele.Empty
-	(*HealthReply)(nil),                       // 12: cybertele.HealthReply
-	(*StatusReply)(nil),                       // 13: cybertele.StatusReply
+	(*GetMachineErrorsTopRequest)(nil),        // 10: cybertele.GetMachineErrorsTopRequest
+	(*ErrorTopItem)(nil),                      // 11: cybertele.ErrorTopItem
+	(*MachineErrorsTopReply)(nil),             // 12: cybertele.MachineErrorsTopReply
+	(*Event)(nil),                             // 13: cybertele.Event
+	(*Empty)(nil),                             // 14: cybertele.Empty
+	(*HealthReply)(nil),                       // 15: cybertele.HealthReply
+	(*StatusReply)(nil),                       // 16: cybertele.StatusReply
 }
 var file_events_proto_depIdxs = []int32{
 	0,  // 0: cybertele.EventTypes.data:type_name -> cybertele.EventType
-	10, // 1: cybertele.SetEventsRequest.events:type_name -> cybertele.Event
-	10, // 2: cybertele.EventsReply.events:type_name -> cybertele.Event
-	10, // 3: cybertele.MachineErrorsPage.events:type_name -> cybertele.Event
-	11, // 4: cybertele.Cyberevents.Health:input_type -> cybertele.Empty
-	3,  // 5: cybertele.Cyberevents.SetEvents:input_type -> cybertele.SetEventsRequest
-	4,  // 6: cybertele.Cyberevents.GetMachineEvents:input_type -> cybertele.GetMachineEventsRequest
-	5,  // 7: cybertele.Cyberevents.GetGroupEvents:input_type -> cybertele.GetGroupEventsRequest
-	5,  // 8: cybertele.Cyberevents.GetGroupEventsCount:input_type -> cybertele.GetGroupEventsRequest
-	6,  // 9: cybertele.Cyberevents.GetMachineErrorsPeriod:input_type -> cybertele.GetMachineErrorsPeriodRequest
-	8,  // 10: cybertele.Cyberevents.GetMachineErrorsPeriodList:input_type -> cybertele.GetMachineErrorsPeriodListRequest
-	11, // 11: cybertele.Cyberevents.GetEventTypes:input_type -> cybertele.Empty
-	12, // 12: cybertele.Cyberevents.Health:output_type -> cybertele.HealthReply
-	13, // 13: cybertele.Cyberevents.SetEvents:output_type -> cybertele.StatusReply
-	7,  // 14: cybertele.Cyberevents.GetMachineEvents:output_type -> cybertele.EventsReply
-	7,  // 15: cybertele.Cyberevents.GetGroupEvents:output_type -> cybertele.EventsReply
-	2,  // 16: cybertele.Cyberevents.GetGroupEventsCount:output_type -> cybertele.EventsCount
-	7,  // 17: cybertele.Cyberevents.GetMachineErrorsPeriod:output_type -> cybertele.EventsReply
-	9,  // 18: cybertele.Cyberevents.GetMachineErrorsPeriodList:output_type -> cybertele.MachineErrorsPage
-	1,  // 19: cybertele.Cyberevents.GetEventTypes:output_type -> cybertele.EventTypes
-	12, // [12:20] is the sub-list for method output_type
-	4,  // [4:12] is the sub-list for method input_type
-	4,  // [4:4] is the sub-list for extension type_name
-	4,  // [4:4] is the sub-list for extension extendee
-	0,  // [0:4] is the sub-list for field type_name
+	13, // 1: cybertele.SetEventsRequest.events:type_name -> cybertele.Event
+	13, // 2: cybertele.EventsReply.events:type_name -> cybertele.Event
+	13, // 3: cybertele.MachineErrorsPage.events:type_name -> cybertele.Event
+	11, // 4: cybertele.MachineErrorsTopReply.items:type_name -> cybertele.ErrorTopItem
+	14, // 5: cybertele.Cyberevents.Health:input_type -> cybertele.Empty
+	3,  // 6: cybertele.Cyberevents.SetEvents:input_type -> cybertele.SetEventsRequest
+	4,  // 7: cybertele.Cyberevents.GetMachineEvents:input_type -> cybertele.GetMachineEventsRequest
+	5,  // 8: cybertele.Cyberevents.GetGroupEvents:input_type -> cybertele.GetGroupEventsRequest
+	5,  // 9: cybertele.Cyberevents.GetGroupEventsCount:input_type -> cybertele.GetGroupEventsRequest
+	6,  // 10: cybertele.Cyberevents.GetMachineErrorsPeriod:input_type -> cybertele.GetMachineErrorsPeriodRequest
+	8,  // 11: cybertele.Cyberevents.GetMachineErrorsPeriodList:input_type -> cybertele.GetMachineErrorsPeriodListRequest
+	10, // 12: cybertele.Cyberevents.GetMachineErrorsTop:input_type -> cybertele.GetMachineErrorsTopRequest
+	14, // 13: cybertele.Cyberevents.GetEventTypes:input_type -> cybertele.Empty
+	15, // 14: cybertele.Cyberevents.Health:output_type -> cybertele.HealthReply
+	16, // 15: cybertele.Cyberevents.SetEvents:output_type -> cybertele.StatusReply
+	7,  // 16: cybertele.Cyberevents.GetMachineEvents:output_type -> cybertele.EventsReply
+	7,  // 17: cybertele.Cyberevents.GetGroupEvents:output_type -> cybertele.EventsReply
+	2,  // 18: cybertele.Cyberevents.GetGroupEventsCount:output_type -> cybertele.EventsCount
+	7,  // 19: cybertele.Cyberevents.GetMachineErrorsPeriod:output_type -> cybertele.EventsReply
+	9,  // 20: cybertele.Cyberevents.GetMachineErrorsPeriodList:output_type -> cybertele.MachineErrorsPage
+	12, // 21: cybertele.Cyberevents.GetMachineErrorsTop:output_type -> cybertele.MachineErrorsTopReply
+	1,  // 22: cybertele.Cyberevents.GetEventTypes:output_type -> cybertele.EventTypes
+	14, // [14:23] is the sub-list for method output_type
+	5,  // [5:14] is the sub-list for method input_type
+	5,  // [5:5] is the sub-list for extension type_name
+	5,  // [5:5] is the sub-list for extension extendee
+	0,  // [0:5] is the sub-list for field type_name
 }
 
 func init() { file_events_proto_init() }
@@ -830,7 +1127,7 @@ func file_events_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_events_proto_rawDesc), len(file_events_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   10,
+			NumMessages:   13,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

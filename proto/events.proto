@@ -13,6 +13,7 @@ service Cyberevents {
     rpc GetGroupEventsCount (GetGroupEventsRequest) returns (EventsCount) {}
     rpc GetMachineErrorsPeriod (GetMachineErrorsPeriodRequest) returns (EventsReply) {}
     rpc GetMachineErrorsPeriodList (GetMachineErrorsPeriodListRequest) returns (MachineErrorsPage) {}
+    rpc GetMachineErrorsTop (GetMachineErrorsTopRequest) returns (MachineErrorsTopReply) {}
     rpc GetEventTypes (Empty) returns (EventTypes) {}
 }
 
@@ -94,4 +95,40 @@ message MachineErrorsPage {
     int32 total = 2;
     int32 page = 3;
     int32 limit = 4;
+}
+
+// GetMachineErrorsTopRequest — запрос топа часто встречающихся ошибок машины
+// за период. from/to — даты "2006-01-02" (включительно), tz — часовой пояс машины.
+// levels/systems — необязательные фильтры по уровню ошибки и системе;
+// пустой массив означает отсутствие фильтра по соответствующему полю.
+// limit — максимальное число строк топа (по умолчанию 20).
+message GetMachineErrorsTopRequest {
+    string sn = 1;
+    string from = 2;
+    string to = 3;
+    int32 tz = 4;
+    repeated string levels = 5;
+    repeated string systems = 6;
+    int32 limit = 7;
+}
+
+// ErrorTopItem — часто встречающаяся ошибка: код ошибки (SPN*100+FMI),
+// разложенный на SPN и FMI, описание, уровень, система и количество срабатываний.
+message ErrorTopItem {
+    int32 errorCode = 1; // код ошибки, умноженный на 100 (SPN*100 + FMI)
+    float spn = 2;       // SPN — код ошибки без младших двух разрядов
+    int32 fmi = 3;       // FMI — младшие два разряда кода ошибки
+    string message = 4;
+    string level = 5;
+    string system = 6;
+    int32 count = 7;     // количество срабатываний за период
+}
+
+// MachineErrorsTopReply — топ часто встречающихся ошибок машины за период.
+message MachineErrorsTopReply {
+    string sn = 1;
+    string from = 2;
+    string to = 3;
+    int32 tz = 4;
+    repeated ErrorTopItem items = 5;
 }
