@@ -121,7 +121,8 @@ message ErrorTopItem {
     string message = 4;
     string level = 5;
     string system = 6;
-    int32 count = 7;     // количество срабатываний за период
+    int32 count = 7;          // количество срабатываний за период
+    int64 errorsSeconds = 8;  // суммарная длительность ошибок кода за период, сек
 }
 
 // MachineErrorsTopReply — топ часто встречающихся ошибок машины за период.

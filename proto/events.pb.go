@@ -804,7 +804,8 @@ type ErrorTopItem struct {
 	Message       string                 `protobuf:"bytes,4,opt,name=message,proto3" json:"message,omitempty"`
 	Level         string                 `protobuf:"bytes,5,opt,name=level,proto3" json:"level,omitempty"`
 	System        string                 `protobuf:"bytes,6,opt,name=system,proto3" json:"system,omitempty"`
-	Count         int32                  `protobuf:"varint,7,opt,name=count,proto3" json:"count,omitempty"` // количество срабатываний за период
+	Count         int32                  `protobuf:"varint,7,opt,name=count,proto3" json:"count,omitempty"`                 // количество срабатываний за период
+	ErrorsSeconds int64                  `protobuf:"varint,8,opt,name=errorsSeconds,proto3" json:"errorsSeconds,omitempty"` // суммарная длительность ошибок кода за период, сек
 	unknownFields protoimpl.UnknownFields
 	sizeCache     protoimpl.SizeCache
 }
@@ -884,6 +885,13 @@ func (x *ErrorTopItem) GetSystem() string {
 func (x *ErrorTopItem) GetCount() int32 {
 	if x != nil {
 		return x.Count
+	}
+	return 0
+}
+
+func (x *ErrorTopItem) GetErrorsSeconds() int64 {
+	if x != nil {
+		return x.ErrorsSeconds
 	}
 	return 0
 }
@@ -1026,7 +1034,7 @@ const file_events_proto_rawDesc = "" +
 	"\x02tz\x18\x04 \x01(\x05R\x02tz\x12\x16\n" +
 	"\x06levels\x18\x05 \x03(\tR\x06levels\x12\x18\n" +
 	"\asystems\x18\x06 \x03(\tR\asystems\x12\x14\n" +
-	"\x05limit\x18\a \x01(\x05R\x05limit\"\xae\x01\n" +
+	"\x05limit\x18\a \x01(\x05R\x05limit\"\xd4\x01\n" +
 	"\fErrorTopItem\x12\x1c\n" +
 	"\terrorCode\x18\x01 \x01(\x05R\terrorCode\x12\x10\n" +
 	"\x03spn\x18\x02 \x01(\x02R\x03spn\x12\x10\n" +
@@ -1034,7 +1042,8 @@ const file_events_proto_rawDesc = "" +
 	"\amessage\x18\x04 \x01(\tR\amessage\x12\x14\n" +
 	"\x05level\x18\x05 \x01(\tR\x05level\x12\x16\n" +
 	"\x06system\x18\x06 \x01(\tR\x06system\x12\x14\n" +
-	"\x05count\x18\a \x01(\x05R\x05count\"\x8a\x01\n" +
+	"\x05count\x18\a \x01(\x05R\x05count\x12$\n" +
+	"\rerrorsSeconds\x18\b \x01(\x03R\rerrorsSeconds\"\x8a\x01\n" +
 	"\x15MachineErrorsTopReply\x12\x0e\n" +
 	"\x02sn\x18\x01 \x01(\tR\x02sn\x12\x12\n" +
 	"\x04from\x18\x02 \x01(\tR\x04from\x12\x0e\n" +
