@@ -52,6 +52,7 @@ const (
 	Info_DeleteTelemetryParamsSetValue_FullMethodName      = "/cybertele.Info/DeleteTelemetryParamsSetValue"
 	Info_GetTelemetryParamsSetMatchings_FullMethodName     = "/cybertele.Info/GetTelemetryParamsSetMatchings"
 	Info_SetTelemetryParamsSetMatching_FullMethodName      = "/cybertele.Info/SetTelemetryParamsSetMatching"
+	Info_GetMachineTelemetryParams_FullMethodName          = "/cybertele.Info/GetMachineTelemetryParams"
 	Info_GetAnalysisEvents_FullMethodName                  = "/cybertele.Info/GetAnalysisEvents"
 	Info_SetAnalysisEvent_FullMethodName                   = "/cybertele.Info/SetAnalysisEvent"
 	Info_UpdateAnalysisEvent_FullMethodName                = "/cybertele.Info/UpdateAnalysisEvent"
@@ -111,6 +112,7 @@ type InfoClient interface {
 	DeleteTelemetryParamsSetValue(ctx context.Context, in *TelemetryParamsSetValue, opts ...grpc.CallOption) (*StatusReply, error)
 	GetTelemetryParamsSetMatchings(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*TelemetryParamsSetMatchings, error)
 	SetTelemetryParamsSetMatching(ctx context.Context, in *TelemetryParamsSetMatching, opts ...grpc.CallOption) (*StatusReply, error)
+	GetMachineTelemetryParams(ctx context.Context, in *TelemetryParamsByMachineRequest, opts ...grpc.CallOption) (*MachineTelemetryParams, error)
 	GetAnalysisEvents(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*AnalysisEvents, error)
 	SetAnalysisEvent(ctx context.Context, in *AnalysisEvent, opts ...grpc.CallOption) (*AnalysisEvent, error)
 	UpdateAnalysisEvent(ctx context.Context, in *AnalysisEvent, opts ...grpc.CallOption) (*StatusReply, error)
@@ -471,6 +473,16 @@ func (c *infoClient) SetTelemetryParamsSetMatching(ctx context.Context, in *Tele
 	return out, nil
 }
 
+func (c *infoClient) GetMachineTelemetryParams(ctx context.Context, in *TelemetryParamsByMachineRequest, opts ...grpc.CallOption) (*MachineTelemetryParams, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MachineTelemetryParams)
+	err := c.cc.Invoke(ctx, Info_GetMachineTelemetryParams_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 func (c *infoClient) GetAnalysisEvents(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*AnalysisEvents, error) {
 	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
 	out := new(AnalysisEvents)
@@ -708,6 +720,7 @@ type InfoServer interface {
 	DeleteTelemetryParamsSetValue(context.Context, *TelemetryParamsSetValue) (*StatusReply, error)
 	GetTelemetryParamsSetMatchings(context.Context, *Empty) (*TelemetryParamsSetMatchings, error)
 	SetTelemetryParamsSetMatching(context.Context, *TelemetryParamsSetMatching) (*StatusReply, error)
+	GetMachineTelemetryParams(context.Context, *TelemetryParamsByMachineRequest) (*MachineTelemetryParams, error)
 	GetAnalysisEvents(context.Context, *Empty) (*AnalysisEvents, error)
 	SetAnalysisEvent(context.Context, *AnalysisEvent) (*AnalysisEvent, error)
 	UpdateAnalysisEvent(context.Context, *AnalysisEvent) (*StatusReply, error)
@@ -836,6 +849,9 @@ func (UnimplementedInfoServer) GetTelemetryParamsSetMatchings(context.Context, *
 }
 func (UnimplementedInfoServer) SetTelemetryParamsSetMatching(context.Context, *TelemetryParamsSetMatching) (*StatusReply, error) {
 	return nil, status.Error(codes.Unimplemented, "method SetTelemetryParamsSetMatching not implemented")
+}
+func (UnimplementedInfoServer) GetMachineTelemetryParams(context.Context, *TelemetryParamsByMachineRequest) (*MachineTelemetryParams, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMachineTelemetryParams not implemented")
 }
 func (UnimplementedInfoServer) GetAnalysisEvents(context.Context, *Empty) (*AnalysisEvents, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetAnalysisEvents not implemented")
@@ -1512,6 +1528,24 @@ func _Info_SetTelemetryParamsSetMatching_Handler(srv interface{}, ctx context.Co
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Info_GetMachineTelemetryParams_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(TelemetryParamsByMachineRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(InfoServer).GetMachineTelemetryParams(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Info_GetMachineTelemetryParams_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(InfoServer).GetMachineTelemetryParams(ctx, req.(*TelemetryParamsByMachineRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 func _Info_GetAnalysisEvents_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
 	in := new(Empty)
 	if err := dec(in); err != nil {
@@ -2010,6 +2044,10 @@ var Info_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "SetTelemetryParamsSetMatching",
 			Handler:    _Info_SetTelemetryParamsSetMatching_Handler,
+		},
+		{
+			MethodName: "GetMachineTelemetryParams",
+			Handler:    _Info_GetMachineTelemetryParams_Handler,
 		},
 		{
 			MethodName: "GetAnalysisEvents",

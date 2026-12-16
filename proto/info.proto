@@ -43,6 +43,7 @@ service Info {
 
     rpc GetTelemetryParamsSetMatchings(Empty) returns(TelemetryParamsSetMatchings) {}
     rpc SetTelemetryParamsSetMatching(TelemetryParamsSetMatching) returns(StatusReply) {}
+    rpc GetMachineTelemetryParams(TelemetryParamsByMachineRequest) returns(MachineTelemetryParams) {}
 
     rpc GetAnalysisEvents(Empty) returns(AnalysisEvents) {}
     rpc SetAnalysisEvent(AnalysisEvent) returns(AnalysisEvent) {}
@@ -70,6 +71,11 @@ service Info {
 
     rpc GetErrorLevels(Empty) returns(ErrorLevels) {}
     rpc GetErrorSystems(Empty) returns(ErrorSystems) {}
+}
+
+// TelemetryParamsByMachineRequest — запрос параметров набора по номеру машины.
+message TelemetryParamsByMachineRequest {
+    string sn = 1;
 }
 
 // StatPresetsRequest — запрос справочников периодов и шагов статистики.

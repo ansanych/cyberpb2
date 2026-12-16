@@ -3488,6 +3488,182 @@ func (x *TelemetryParamsSetMatchings) GetData() []*TelemetryParamsSetMatching {
 	return nil
 }
 
+// TelemetryParamValue — одно значение порога параметра набора.
+type TelemetryParamValue struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ValueTypeCode string                 `protobuf:"bytes,1,opt,name=valueTypeCode,proto3" json:"valueTypeCode,omitempty"`
+	Value         float64                `protobuf:"fixed64,2,opt,name=value,proto3" json:"value,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TelemetryParamValue) Reset() {
+	*x = TelemetryParamValue{}
+	mi := &file_cyber_proto_msgTypes[53]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TelemetryParamValue) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TelemetryParamValue) ProtoMessage() {}
+
+func (x *TelemetryParamValue) ProtoReflect() protoreflect.Message {
+	mi := &file_cyber_proto_msgTypes[53]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TelemetryParamValue.ProtoReflect.Descriptor instead.
+func (*TelemetryParamValue) Descriptor() ([]byte, []int) {
+	return file_cyber_proto_rawDescGZIP(), []int{53}
+}
+
+func (x *TelemetryParamValue) GetValueTypeCode() string {
+	if x != nil {
+		return x.ValueTypeCode
+	}
+	return ""
+}
+
+func (x *TelemetryParamValue) GetValue() float64 {
+	if x != nil {
+		return x.Value
+	}
+	return 0
+}
+
+// TelemetryParamValues — параметр набора со всеми своими значениями порогов.
+type TelemetryParamValues struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Code          string                 `protobuf:"bytes,1,opt,name=code,proto3" json:"code,omitempty"`
+	Required      bool                   `protobuf:"varint,2,opt,name=required,proto3" json:"required,omitempty"`
+	Values        []*TelemetryParamValue `protobuf:"bytes,3,rep,name=values,proto3" json:"values,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TelemetryParamValues) Reset() {
+	*x = TelemetryParamValues{}
+	mi := &file_cyber_proto_msgTypes[54]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TelemetryParamValues) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TelemetryParamValues) ProtoMessage() {}
+
+func (x *TelemetryParamValues) ProtoReflect() protoreflect.Message {
+	mi := &file_cyber_proto_msgTypes[54]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TelemetryParamValues.ProtoReflect.Descriptor instead.
+func (*TelemetryParamValues) Descriptor() ([]byte, []int) {
+	return file_cyber_proto_rawDescGZIP(), []int{54}
+}
+
+func (x *TelemetryParamValues) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *TelemetryParamValues) GetRequired() bool {
+	if x != nil {
+		return x.Required
+	}
+	return false
+}
+
+func (x *TelemetryParamValues) GetValues() []*TelemetryParamValue {
+	if x != nil {
+		return x.Values
+	}
+	return nil
+}
+
+// MachineTelemetryParams — параметры набора, сопоставленного машине
+// (по связке template/class/generation). Если соответствий нет — set = nil.
+type MachineTelemetryParams struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Sn            string                  `protobuf:"bytes,1,opt,name=sn,proto3" json:"sn,omitempty"`
+	Set           *TelemetryParamsSet     `protobuf:"bytes,2,opt,name=set,proto3" json:"set,omitempty"`
+	Params        []*TelemetryParamValues `protobuf:"bytes,3,rep,name=params,proto3" json:"params,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MachineTelemetryParams) Reset() {
+	*x = MachineTelemetryParams{}
+	mi := &file_cyber_proto_msgTypes[55]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MachineTelemetryParams) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MachineTelemetryParams) ProtoMessage() {}
+
+func (x *MachineTelemetryParams) ProtoReflect() protoreflect.Message {
+	mi := &file_cyber_proto_msgTypes[55]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MachineTelemetryParams.ProtoReflect.Descriptor instead.
+func (*MachineTelemetryParams) Descriptor() ([]byte, []int) {
+	return file_cyber_proto_rawDescGZIP(), []int{55}
+}
+
+func (x *MachineTelemetryParams) GetSn() string {
+	if x != nil {
+		return x.Sn
+	}
+	return ""
+}
+
+func (x *MachineTelemetryParams) GetSet() *TelemetryParamsSet {
+	if x != nil {
+		return x.Set
+	}
+	return nil
+}
+
+func (x *MachineTelemetryParams) GetParams() []*TelemetryParamValues {
+	if x != nil {
+		return x.Params
+	}
+	return nil
+}
+
 type AnalysisConstant struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
 	ID            int32                  `protobuf:"varint,1,opt,name=ID,proto3" json:"ID,omitempty"`
@@ -3503,7 +3679,7 @@ type AnalysisConstant struct {
 
 func (x *AnalysisConstant) Reset() {
 	*x = AnalysisConstant{}
-	mi := &file_cyber_proto_msgTypes[53]
+	mi := &file_cyber_proto_msgTypes[56]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3515,7 +3691,7 @@ func (x *AnalysisConstant) String() string {
 func (*AnalysisConstant) ProtoMessage() {}
 
 func (x *AnalysisConstant) ProtoReflect() protoreflect.Message {
-	mi := &file_cyber_proto_msgTypes[53]
+	mi := &file_cyber_proto_msgTypes[56]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3528,7 +3704,7 @@ func (x *AnalysisConstant) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisConstant.ProtoReflect.Descriptor instead.
 func (*AnalysisConstant) Descriptor() ([]byte, []int) {
-	return file_cyber_proto_rawDescGZIP(), []int{53}
+	return file_cyber_proto_rawDescGZIP(), []int{56}
 }
 
 func (x *AnalysisConstant) GetID() int32 {
@@ -3589,7 +3765,7 @@ type AnalysisConstants struct {
 
 func (x *AnalysisConstants) Reset() {
 	*x = AnalysisConstants{}
-	mi := &file_cyber_proto_msgTypes[54]
+	mi := &file_cyber_proto_msgTypes[57]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3601,7 +3777,7 @@ func (x *AnalysisConstants) String() string {
 func (*AnalysisConstants) ProtoMessage() {}
 
 func (x *AnalysisConstants) ProtoReflect() protoreflect.Message {
-	mi := &file_cyber_proto_msgTypes[54]
+	mi := &file_cyber_proto_msgTypes[57]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3614,7 +3790,7 @@ func (x *AnalysisConstants) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisConstants.ProtoReflect.Descriptor instead.
 func (*AnalysisConstants) Descriptor() ([]byte, []int) {
-	return file_cyber_proto_rawDescGZIP(), []int{54}
+	return file_cyber_proto_rawDescGZIP(), []int{57}
 }
 
 func (x *AnalysisConstants) GetData() []*AnalysisConstant {
@@ -3636,7 +3812,7 @@ type AnalysisEventGroup struct {
 
 func (x *AnalysisEventGroup) Reset() {
 	*x = AnalysisEventGroup{}
-	mi := &file_cyber_proto_msgTypes[55]
+	mi := &file_cyber_proto_msgTypes[58]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3648,7 +3824,7 @@ func (x *AnalysisEventGroup) String() string {
 func (*AnalysisEventGroup) ProtoMessage() {}
 
 func (x *AnalysisEventGroup) ProtoReflect() protoreflect.Message {
-	mi := &file_cyber_proto_msgTypes[55]
+	mi := &file_cyber_proto_msgTypes[58]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3661,7 +3837,7 @@ func (x *AnalysisEventGroup) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisEventGroup.ProtoReflect.Descriptor instead.
 func (*AnalysisEventGroup) Descriptor() ([]byte, []int) {
-	return file_cyber_proto_rawDescGZIP(), []int{55}
+	return file_cyber_proto_rawDescGZIP(), []int{58}
 }
 
 func (x *AnalysisEventGroup) GetID() int32 {
@@ -3712,7 +3888,7 @@ type AnalysisEventCondition struct {
 
 func (x *AnalysisEventCondition) Reset() {
 	*x = AnalysisEventCondition{}
-	mi := &file_cyber_proto_msgTypes[56]
+	mi := &file_cyber_proto_msgTypes[59]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3724,7 +3900,7 @@ func (x *AnalysisEventCondition) String() string {
 func (*AnalysisEventCondition) ProtoMessage() {}
 
 func (x *AnalysisEventCondition) ProtoReflect() protoreflect.Message {
-	mi := &file_cyber_proto_msgTypes[56]
+	mi := &file_cyber_proto_msgTypes[59]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3737,7 +3913,7 @@ func (x *AnalysisEventCondition) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisEventCondition.ProtoReflect.Descriptor instead.
 func (*AnalysisEventCondition) Descriptor() ([]byte, []int) {
-	return file_cyber_proto_rawDescGZIP(), []int{56}
+	return file_cyber_proto_rawDescGZIP(), []int{59}
 }
 
 func (x *AnalysisEventCondition) GetID() int32 {
@@ -3837,7 +4013,7 @@ type AnalysisEventLevel struct {
 
 func (x *AnalysisEventLevel) Reset() {
 	*x = AnalysisEventLevel{}
-	mi := &file_cyber_proto_msgTypes[57]
+	mi := &file_cyber_proto_msgTypes[60]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3849,7 +4025,7 @@ func (x *AnalysisEventLevel) String() string {
 func (*AnalysisEventLevel) ProtoMessage() {}
 
 func (x *AnalysisEventLevel) ProtoReflect() protoreflect.Message {
-	mi := &file_cyber_proto_msgTypes[57]
+	mi := &file_cyber_proto_msgTypes[60]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3862,7 +4038,7 @@ func (x *AnalysisEventLevel) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisEventLevel.ProtoReflect.Descriptor instead.
 func (*AnalysisEventLevel) Descriptor() ([]byte, []int) {
-	return file_cyber_proto_rawDescGZIP(), []int{57}
+	return file_cyber_proto_rawDescGZIP(), []int{60}
 }
 
 func (x *AnalysisEventLevel) GetID() int32 {
@@ -3915,7 +4091,7 @@ type AnalysisEventImportanceLevel struct {
 
 func (x *AnalysisEventImportanceLevel) Reset() {
 	*x = AnalysisEventImportanceLevel{}
-	mi := &file_cyber_proto_msgTypes[58]
+	mi := &file_cyber_proto_msgTypes[61]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3927,7 +4103,7 @@ func (x *AnalysisEventImportanceLevel) String() string {
 func (*AnalysisEventImportanceLevel) ProtoMessage() {}
 
 func (x *AnalysisEventImportanceLevel) ProtoReflect() protoreflect.Message {
-	mi := &file_cyber_proto_msgTypes[58]
+	mi := &file_cyber_proto_msgTypes[61]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -3940,7 +4116,7 @@ func (x *AnalysisEventImportanceLevel) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisEventImportanceLevel.ProtoReflect.Descriptor instead.
 func (*AnalysisEventImportanceLevel) Descriptor() ([]byte, []int) {
-	return file_cyber_proto_rawDescGZIP(), []int{58}
+	return file_cyber_proto_rawDescGZIP(), []int{61}
 }
 
 func (x *AnalysisEventImportanceLevel) GetID() int32 {
@@ -3980,7 +4156,7 @@ type AnalysisEventImportanceLevels struct {
 
 func (x *AnalysisEventImportanceLevels) Reset() {
 	*x = AnalysisEventImportanceLevels{}
-	mi := &file_cyber_proto_msgTypes[59]
+	mi := &file_cyber_proto_msgTypes[62]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -3992,7 +4168,7 @@ func (x *AnalysisEventImportanceLevels) String() string {
 func (*AnalysisEventImportanceLevels) ProtoMessage() {}
 
 func (x *AnalysisEventImportanceLevels) ProtoReflect() protoreflect.Message {
-	mi := &file_cyber_proto_msgTypes[59]
+	mi := &file_cyber_proto_msgTypes[62]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4005,7 +4181,7 @@ func (x *AnalysisEventImportanceLevels) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisEventImportanceLevels.ProtoReflect.Descriptor instead.
 func (*AnalysisEventImportanceLevels) Descriptor() ([]byte, []int) {
-	return file_cyber_proto_rawDescGZIP(), []int{59}
+	return file_cyber_proto_rawDescGZIP(), []int{62}
 }
 
 func (x *AnalysisEventImportanceLevels) GetData() []*AnalysisEventImportanceLevel {
@@ -4029,7 +4205,7 @@ type AnalysisCriticalityLevel struct {
 
 func (x *AnalysisCriticalityLevel) Reset() {
 	*x = AnalysisCriticalityLevel{}
-	mi := &file_cyber_proto_msgTypes[60]
+	mi := &file_cyber_proto_msgTypes[63]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4041,7 +4217,7 @@ func (x *AnalysisCriticalityLevel) String() string {
 func (*AnalysisCriticalityLevel) ProtoMessage() {}
 
 func (x *AnalysisCriticalityLevel) ProtoReflect() protoreflect.Message {
-	mi := &file_cyber_proto_msgTypes[60]
+	mi := &file_cyber_proto_msgTypes[63]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4054,7 +4230,7 @@ func (x *AnalysisCriticalityLevel) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisCriticalityLevel.ProtoReflect.Descriptor instead.
 func (*AnalysisCriticalityLevel) Descriptor() ([]byte, []int) {
-	return file_cyber_proto_rawDescGZIP(), []int{60}
+	return file_cyber_proto_rawDescGZIP(), []int{63}
 }
 
 func (x *AnalysisCriticalityLevel) GetID() int32 {
@@ -4094,7 +4270,7 @@ type AnalysisCriticalityLevels struct {
 
 func (x *AnalysisCriticalityLevels) Reset() {
 	*x = AnalysisCriticalityLevels{}
-	mi := &file_cyber_proto_msgTypes[61]
+	mi := &file_cyber_proto_msgTypes[64]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4106,7 +4282,7 @@ func (x *AnalysisCriticalityLevels) String() string {
 func (*AnalysisCriticalityLevels) ProtoMessage() {}
 
 func (x *AnalysisCriticalityLevels) ProtoReflect() protoreflect.Message {
-	mi := &file_cyber_proto_msgTypes[61]
+	mi := &file_cyber_proto_msgTypes[64]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4119,7 +4295,7 @@ func (x *AnalysisCriticalityLevels) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisCriticalityLevels.ProtoReflect.Descriptor instead.
 func (*AnalysisCriticalityLevels) Descriptor() ([]byte, []int) {
-	return file_cyber_proto_rawDescGZIP(), []int{61}
+	return file_cyber_proto_rawDescGZIP(), []int{64}
 }
 
 func (x *AnalysisCriticalityLevels) GetData() []*AnalysisCriticalityLevel {
@@ -4150,7 +4326,7 @@ type AnalysisEvent struct {
 
 func (x *AnalysisEvent) Reset() {
 	*x = AnalysisEvent{}
-	mi := &file_cyber_proto_msgTypes[62]
+	mi := &file_cyber_proto_msgTypes[65]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4162,7 +4338,7 @@ func (x *AnalysisEvent) String() string {
 func (*AnalysisEvent) ProtoMessage() {}
 
 func (x *AnalysisEvent) ProtoReflect() protoreflect.Message {
-	mi := &file_cyber_proto_msgTypes[62]
+	mi := &file_cyber_proto_msgTypes[65]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4175,7 +4351,7 @@ func (x *AnalysisEvent) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisEvent.ProtoReflect.Descriptor instead.
 func (*AnalysisEvent) Descriptor() ([]byte, []int) {
-	return file_cyber_proto_rawDescGZIP(), []int{62}
+	return file_cyber_proto_rawDescGZIP(), []int{65}
 }
 
 func (x *AnalysisEvent) GetID() int32 {
@@ -4278,7 +4454,7 @@ type AnalysisEvents struct {
 
 func (x *AnalysisEvents) Reset() {
 	*x = AnalysisEvents{}
-	mi := &file_cyber_proto_msgTypes[63]
+	mi := &file_cyber_proto_msgTypes[66]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4290,7 +4466,7 @@ func (x *AnalysisEvents) String() string {
 func (*AnalysisEvents) ProtoMessage() {}
 
 func (x *AnalysisEvents) ProtoReflect() protoreflect.Message {
-	mi := &file_cyber_proto_msgTypes[63]
+	mi := &file_cyber_proto_msgTypes[66]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4303,7 +4479,7 @@ func (x *AnalysisEvents) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisEvents.ProtoReflect.Descriptor instead.
 func (*AnalysisEvents) Descriptor() ([]byte, []int) {
-	return file_cyber_proto_rawDescGZIP(), []int{63}
+	return file_cyber_proto_rawDescGZIP(), []int{66}
 }
 
 func (x *AnalysisEvents) GetData() []*AnalysisEvent {
@@ -4323,7 +4499,7 @@ type AnalysisEventRules struct {
 
 func (x *AnalysisEventRules) Reset() {
 	*x = AnalysisEventRules{}
-	mi := &file_cyber_proto_msgTypes[64]
+	mi := &file_cyber_proto_msgTypes[67]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4335,7 +4511,7 @@ func (x *AnalysisEventRules) String() string {
 func (*AnalysisEventRules) ProtoMessage() {}
 
 func (x *AnalysisEventRules) ProtoReflect() protoreflect.Message {
-	mi := &file_cyber_proto_msgTypes[64]
+	mi := &file_cyber_proto_msgTypes[67]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4348,7 +4524,7 @@ func (x *AnalysisEventRules) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use AnalysisEventRules.ProtoReflect.Descriptor instead.
 func (*AnalysisEventRules) Descriptor() ([]byte, []int) {
-	return file_cyber_proto_rawDescGZIP(), []int{64}
+	return file_cyber_proto_rawDescGZIP(), []int{67}
 }
 
 func (x *AnalysisEventRules) GetEvents() []*AnalysisEvent {
@@ -4376,7 +4552,7 @@ type DigitalParam struct {
 
 func (x *DigitalParam) Reset() {
 	*x = DigitalParam{}
-	mi := &file_cyber_proto_msgTypes[65]
+	mi := &file_cyber_proto_msgTypes[68]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4388,7 +4564,7 @@ func (x *DigitalParam) String() string {
 func (*DigitalParam) ProtoMessage() {}
 
 func (x *DigitalParam) ProtoReflect() protoreflect.Message {
-	mi := &file_cyber_proto_msgTypes[65]
+	mi := &file_cyber_proto_msgTypes[68]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4401,7 +4577,7 @@ func (x *DigitalParam) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DigitalParam.ProtoReflect.Descriptor instead.
 func (*DigitalParam) Descriptor() ([]byte, []int) {
-	return file_cyber_proto_rawDescGZIP(), []int{65}
+	return file_cyber_proto_rawDescGZIP(), []int{68}
 }
 
 func (x *DigitalParam) GetCode() string {
@@ -4434,7 +4610,7 @@ type DigitalParams struct {
 
 func (x *DigitalParams) Reset() {
 	*x = DigitalParams{}
-	mi := &file_cyber_proto_msgTypes[66]
+	mi := &file_cyber_proto_msgTypes[69]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4446,7 +4622,7 @@ func (x *DigitalParams) String() string {
 func (*DigitalParams) ProtoMessage() {}
 
 func (x *DigitalParams) ProtoReflect() protoreflect.Message {
-	mi := &file_cyber_proto_msgTypes[66]
+	mi := &file_cyber_proto_msgTypes[69]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4459,7 +4635,7 @@ func (x *DigitalParams) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use DigitalParams.ProtoReflect.Descriptor instead.
 func (*DigitalParams) Descriptor() ([]byte, []int) {
-	return file_cyber_proto_rawDescGZIP(), []int{66}
+	return file_cyber_proto_rawDescGZIP(), []int{69}
 }
 
 func (x *DigitalParams) GetParams() []*DigitalParam {
@@ -4481,7 +4657,7 @@ type EventBlock struct {
 
 func (x *EventBlock) Reset() {
 	*x = EventBlock{}
-	mi := &file_cyber_proto_msgTypes[67]
+	mi := &file_cyber_proto_msgTypes[70]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -4493,7 +4669,7 @@ func (x *EventBlock) String() string {
 func (*EventBlock) ProtoMessage() {}
 
 func (x *EventBlock) ProtoReflect() protoreflect.Message {
-	mi := &file_cyber_proto_msgTypes[67]
+	mi := &file_cyber_proto_msgTypes[70]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -4506,7 +4682,7 @@ func (x *EventBlock) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use EventBlock.ProtoReflect.Descriptor instead.
 func (*EventBlock) Descriptor() ([]byte, []int) {
-	return file_cyber_proto_rawDescGZIP(), []int{67}
+	return file_cyber_proto_rawDescGZIP(), []int{70}
 }
 
 func (x *EventBlock) GetStart() int64 {
@@ -4803,7 +4979,18 @@ const file_cyber_proto_rawDesc = "" +
 	" \x01(\v2\x1d.cybertele.TelemetryParamsSetR\x03set\x12\x18\n" +
 	"\acomment\x18\v \x01(\tR\acomment\"X\n" +
 	"\x1bTelemetryParamsSetMatchings\x129\n" +
-	"\x04data\x18\x01 \x03(\v2%.cybertele.TelemetryParamsSetMatchingR\x04data\"\xb6\x01\n" +
+	"\x04data\x18\x01 \x03(\v2%.cybertele.TelemetryParamsSetMatchingR\x04data\"Q\n" +
+	"\x13TelemetryParamValue\x12$\n" +
+	"\rvalueTypeCode\x18\x01 \x01(\tR\rvalueTypeCode\x12\x14\n" +
+	"\x05value\x18\x02 \x01(\x01R\x05value\"~\n" +
+	"\x14TelemetryParamValues\x12\x12\n" +
+	"\x04code\x18\x01 \x01(\tR\x04code\x12\x1a\n" +
+	"\brequired\x18\x02 \x01(\bR\brequired\x126\n" +
+	"\x06values\x18\x03 \x03(\v2\x1e.cybertele.TelemetryParamValueR\x06values\"\x92\x01\n" +
+	"\x16MachineTelemetryParams\x12\x0e\n" +
+	"\x02sn\x18\x01 \x01(\tR\x02sn\x12/\n" +
+	"\x03set\x18\x02 \x01(\v2\x1d.cybertele.TelemetryParamsSetR\x03set\x127\n" +
+	"\x06params\x18\x03 \x03(\v2\x1f.cybertele.TelemetryParamValuesR\x06params\"\xb6\x01\n" +
 	"\x10AnalysisConstant\x12\x0e\n" +
 	"\x02ID\x18\x01 \x01(\x05R\x02ID\x12\x12\n" +
 	"\x04code\x18\x02 \x01(\tR\x04code\x12\x12\n" +
@@ -4911,7 +5098,7 @@ func file_cyber_proto_rawDescGZIP() []byte {
 }
 
 var file_cyber_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_cyber_proto_msgTypes = make([]protoimpl.MessageInfo, 68)
+var file_cyber_proto_msgTypes = make([]protoimpl.MessageInfo, 71)
 var file_cyber_proto_goTypes = []any{
 	(Status)(0),                             // 0: cybertele.Status
 	(*StatusReply)(nil),                     // 1: cybertele.StatusReply
@@ -4967,21 +5154,24 @@ var file_cyber_proto_goTypes = []any{
 	(*TelemetryParamsSetValuesRequest)(nil), // 51: cybertele.TelemetryParamsSetValuesRequest
 	(*TelemetryParamsSetMatching)(nil),      // 52: cybertele.TelemetryParamsSetMatching
 	(*TelemetryParamsSetMatchings)(nil),     // 53: cybertele.TelemetryParamsSetMatchings
-	(*AnalysisConstant)(nil),                // 54: cybertele.AnalysisConstant
-	(*AnalysisConstants)(nil),               // 55: cybertele.AnalysisConstants
-	(*AnalysisEventGroup)(nil),              // 56: cybertele.AnalysisEventGroup
-	(*AnalysisEventCondition)(nil),          // 57: cybertele.AnalysisEventCondition
-	(*AnalysisEventLevel)(nil),              // 58: cybertele.AnalysisEventLevel
-	(*AnalysisEventImportanceLevel)(nil),    // 59: cybertele.AnalysisEventImportanceLevel
-	(*AnalysisEventImportanceLevels)(nil),   // 60: cybertele.AnalysisEventImportanceLevels
-	(*AnalysisCriticalityLevel)(nil),        // 61: cybertele.AnalysisCriticalityLevel
-	(*AnalysisCriticalityLevels)(nil),       // 62: cybertele.AnalysisCriticalityLevels
-	(*AnalysisEvent)(nil),                   // 63: cybertele.AnalysisEvent
-	(*AnalysisEvents)(nil),                  // 64: cybertele.AnalysisEvents
-	(*AnalysisEventRules)(nil),              // 65: cybertele.AnalysisEventRules
-	(*DigitalParam)(nil),                    // 66: cybertele.DigitalParam
-	(*DigitalParams)(nil),                   // 67: cybertele.DigitalParams
-	(*EventBlock)(nil),                      // 68: cybertele.EventBlock
+	(*TelemetryParamValue)(nil),             // 54: cybertele.TelemetryParamValue
+	(*TelemetryParamValues)(nil),            // 55: cybertele.TelemetryParamValues
+	(*MachineTelemetryParams)(nil),          // 56: cybertele.MachineTelemetryParams
+	(*AnalysisConstant)(nil),                // 57: cybertele.AnalysisConstant
+	(*AnalysisConstants)(nil),               // 58: cybertele.AnalysisConstants
+	(*AnalysisEventGroup)(nil),              // 59: cybertele.AnalysisEventGroup
+	(*AnalysisEventCondition)(nil),          // 60: cybertele.AnalysisEventCondition
+	(*AnalysisEventLevel)(nil),              // 61: cybertele.AnalysisEventLevel
+	(*AnalysisEventImportanceLevel)(nil),    // 62: cybertele.AnalysisEventImportanceLevel
+	(*AnalysisEventImportanceLevels)(nil),   // 63: cybertele.AnalysisEventImportanceLevels
+	(*AnalysisCriticalityLevel)(nil),        // 64: cybertele.AnalysisCriticalityLevel
+	(*AnalysisCriticalityLevels)(nil),       // 65: cybertele.AnalysisCriticalityLevels
+	(*AnalysisEvent)(nil),                   // 66: cybertele.AnalysisEvent
+	(*AnalysisEvents)(nil),                  // 67: cybertele.AnalysisEvents
+	(*AnalysisEventRules)(nil),              // 68: cybertele.AnalysisEventRules
+	(*DigitalParam)(nil),                    // 69: cybertele.DigitalParam
+	(*DigitalParams)(nil),                   // 70: cybertele.DigitalParams
+	(*EventBlock)(nil),                      // 71: cybertele.EventBlock
 }
 var file_cyber_proto_depIdxs = []int32{
 	0,  // 0: cybertele.StatusReply.status:type_name -> cybertele.Status
@@ -5016,21 +5206,24 @@ var file_cyber_proto_depIdxs = []int32{
 	49, // 29: cybertele.TelemetryParamsSetValues.data:type_name -> cybertele.TelemetryParamsSetValue
 	45, // 30: cybertele.TelemetryParamsSetMatching.set:type_name -> cybertele.TelemetryParamsSet
 	52, // 31: cybertele.TelemetryParamsSetMatchings.data:type_name -> cybertele.TelemetryParamsSetMatching
-	54, // 32: cybertele.AnalysisConstants.data:type_name -> cybertele.AnalysisConstant
-	59, // 33: cybertele.AnalysisEventImportanceLevels.data:type_name -> cybertele.AnalysisEventImportanceLevel
-	61, // 34: cybertele.AnalysisCriticalityLevels.data:type_name -> cybertele.AnalysisCriticalityLevel
-	56, // 35: cybertele.AnalysisEvent.groups:type_name -> cybertele.AnalysisEventGroup
-	57, // 36: cybertele.AnalysisEvent.conditions:type_name -> cybertele.AnalysisEventCondition
-	58, // 37: cybertele.AnalysisEvent.levels:type_name -> cybertele.AnalysisEventLevel
-	63, // 38: cybertele.AnalysisEvents.data:type_name -> cybertele.AnalysisEvent
-	63, // 39: cybertele.AnalysisEventRules.events:type_name -> cybertele.AnalysisEvent
-	54, // 40: cybertele.AnalysisEventRules.constants:type_name -> cybertele.AnalysisConstant
-	66, // 41: cybertele.DigitalParams.params:type_name -> cybertele.DigitalParam
-	42, // [42:42] is the sub-list for method output_type
-	42, // [42:42] is the sub-list for method input_type
-	42, // [42:42] is the sub-list for extension type_name
-	42, // [42:42] is the sub-list for extension extendee
-	0,  // [0:42] is the sub-list for field type_name
+	54, // 32: cybertele.TelemetryParamValues.values:type_name -> cybertele.TelemetryParamValue
+	45, // 33: cybertele.MachineTelemetryParams.set:type_name -> cybertele.TelemetryParamsSet
+	55, // 34: cybertele.MachineTelemetryParams.params:type_name -> cybertele.TelemetryParamValues
+	57, // 35: cybertele.AnalysisConstants.data:type_name -> cybertele.AnalysisConstant
+	62, // 36: cybertele.AnalysisEventImportanceLevels.data:type_name -> cybertele.AnalysisEventImportanceLevel
+	64, // 37: cybertele.AnalysisCriticalityLevels.data:type_name -> cybertele.AnalysisCriticalityLevel
+	59, // 38: cybertele.AnalysisEvent.groups:type_name -> cybertele.AnalysisEventGroup
+	60, // 39: cybertele.AnalysisEvent.conditions:type_name -> cybertele.AnalysisEventCondition
+	61, // 40: cybertele.AnalysisEvent.levels:type_name -> cybertele.AnalysisEventLevel
+	66, // 41: cybertele.AnalysisEvents.data:type_name -> cybertele.AnalysisEvent
+	66, // 42: cybertele.AnalysisEventRules.events:type_name -> cybertele.AnalysisEvent
+	57, // 43: cybertele.AnalysisEventRules.constants:type_name -> cybertele.AnalysisConstant
+	69, // 44: cybertele.DigitalParams.params:type_name -> cybertele.DigitalParam
+	45, // [45:45] is the sub-list for method output_type
+	45, // [45:45] is the sub-list for method input_type
+	45, // [45:45] is the sub-list for extension type_name
+	45, // [45:45] is the sub-list for extension extendee
+	0,  // [0:45] is the sub-list for field type_name
 }
 
 func init() { file_cyber_proto_init() }
@@ -5044,7 +5237,7 @@ func file_cyber_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cyber_proto_rawDesc), len(file_cyber_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   68,
+			NumMessages:   71,
 			NumExtensions: 0,
 			NumServices:   0,
 		},

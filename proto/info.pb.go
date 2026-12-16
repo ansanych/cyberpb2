@@ -21,6 +21,51 @@ const (
 	_ = protoimpl.EnforceVersion(protoimpl.MaxVersion - 20)
 )
 
+// TelemetryParamsByMachineRequest — запрос параметров набора по номеру машины.
+type TelemetryParamsByMachineRequest struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Sn            string                 `protobuf:"bytes,1,opt,name=sn,proto3" json:"sn,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *TelemetryParamsByMachineRequest) Reset() {
+	*x = TelemetryParamsByMachineRequest{}
+	mi := &file_info_proto_msgTypes[0]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *TelemetryParamsByMachineRequest) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*TelemetryParamsByMachineRequest) ProtoMessage() {}
+
+func (x *TelemetryParamsByMachineRequest) ProtoReflect() protoreflect.Message {
+	mi := &file_info_proto_msgTypes[0]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use TelemetryParamsByMachineRequest.ProtoReflect.Descriptor instead.
+func (*TelemetryParamsByMachineRequest) Descriptor() ([]byte, []int) {
+	return file_info_proto_rawDescGZIP(), []int{0}
+}
+
+func (x *TelemetryParamsByMachineRequest) GetSn() string {
+	if x != nil {
+		return x.Sn
+	}
+	return ""
+}
+
 // StatPresetsRequest — запрос справочников периодов и шагов статистики.
 type StatPresetsRequest struct {
 	state         protoimpl.MessageState `protogen:"open.v1"`
@@ -31,7 +76,7 @@ type StatPresetsRequest struct {
 
 func (x *StatPresetsRequest) Reset() {
 	*x = StatPresetsRequest{}
-	mi := &file_info_proto_msgTypes[0]
+	mi := &file_info_proto_msgTypes[1]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -43,7 +88,7 @@ func (x *StatPresetsRequest) String() string {
 func (*StatPresetsRequest) ProtoMessage() {}
 
 func (x *StatPresetsRequest) ProtoReflect() protoreflect.Message {
-	mi := &file_info_proto_msgTypes[0]
+	mi := &file_info_proto_msgTypes[1]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -56,7 +101,7 @@ func (x *StatPresetsRequest) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StatPresetsRequest.ProtoReflect.Descriptor instead.
 func (*StatPresetsRequest) Descriptor() ([]byte, []int) {
-	return file_info_proto_rawDescGZIP(), []int{0}
+	return file_info_proto_rawDescGZIP(), []int{1}
 }
 
 func (x *StatPresetsRequest) GetTimezone() int32 {
@@ -79,7 +124,7 @@ type StatPeriodPreset struct {
 
 func (x *StatPeriodPreset) Reset() {
 	*x = StatPeriodPreset{}
-	mi := &file_info_proto_msgTypes[1]
+	mi := &file_info_proto_msgTypes[2]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -91,7 +136,7 @@ func (x *StatPeriodPreset) String() string {
 func (*StatPeriodPreset) ProtoMessage() {}
 
 func (x *StatPeriodPreset) ProtoReflect() protoreflect.Message {
-	mi := &file_info_proto_msgTypes[1]
+	mi := &file_info_proto_msgTypes[2]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -104,7 +149,7 @@ func (x *StatPeriodPreset) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StatPeriodPreset.ProtoReflect.Descriptor instead.
 func (*StatPeriodPreset) Descriptor() ([]byte, []int) {
-	return file_info_proto_rawDescGZIP(), []int{1}
+	return file_info_proto_rawDescGZIP(), []int{2}
 }
 
 func (x *StatPeriodPreset) GetCode() string {
@@ -147,7 +192,7 @@ type StatStepPreset struct {
 
 func (x *StatStepPreset) Reset() {
 	*x = StatStepPreset{}
-	mi := &file_info_proto_msgTypes[2]
+	mi := &file_info_proto_msgTypes[3]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -159,7 +204,7 @@ func (x *StatStepPreset) String() string {
 func (*StatStepPreset) ProtoMessage() {}
 
 func (x *StatStepPreset) ProtoReflect() protoreflect.Message {
-	mi := &file_info_proto_msgTypes[2]
+	mi := &file_info_proto_msgTypes[3]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -172,7 +217,7 @@ func (x *StatStepPreset) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StatStepPreset.ProtoReflect.Descriptor instead.
 func (*StatStepPreset) Descriptor() ([]byte, []int) {
-	return file_info_proto_rawDescGZIP(), []int{2}
+	return file_info_proto_rawDescGZIP(), []int{3}
 }
 
 func (x *StatStepPreset) GetCode() string {
@@ -206,7 +251,7 @@ type StatPresetsReply struct {
 
 func (x *StatPresetsReply) Reset() {
 	*x = StatPresetsReply{}
-	mi := &file_info_proto_msgTypes[3]
+	mi := &file_info_proto_msgTypes[4]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -218,7 +263,7 @@ func (x *StatPresetsReply) String() string {
 func (*StatPresetsReply) ProtoMessage() {}
 
 func (x *StatPresetsReply) ProtoReflect() protoreflect.Message {
-	mi := &file_info_proto_msgTypes[3]
+	mi := &file_info_proto_msgTypes[4]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -231,7 +276,7 @@ func (x *StatPresetsReply) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use StatPresetsReply.ProtoReflect.Descriptor instead.
 func (*StatPresetsReply) Descriptor() ([]byte, []int) {
-	return file_info_proto_rawDescGZIP(), []int{3}
+	return file_info_proto_rawDescGZIP(), []int{4}
 }
 
 func (x *StatPresetsReply) GetPeriods() []*StatPeriodPreset {
@@ -259,7 +304,7 @@ type ErrorLevels struct {
 
 func (x *ErrorLevels) Reset() {
 	*x = ErrorLevels{}
-	mi := &file_info_proto_msgTypes[4]
+	mi := &file_info_proto_msgTypes[5]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -271,7 +316,7 @@ func (x *ErrorLevels) String() string {
 func (*ErrorLevels) ProtoMessage() {}
 
 func (x *ErrorLevels) ProtoReflect() protoreflect.Message {
-	mi := &file_info_proto_msgTypes[4]
+	mi := &file_info_proto_msgTypes[5]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -284,7 +329,7 @@ func (x *ErrorLevels) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ErrorLevels.ProtoReflect.Descriptor instead.
 func (*ErrorLevels) Descriptor() ([]byte, []int) {
-	return file_info_proto_rawDescGZIP(), []int{4}
+	return file_info_proto_rawDescGZIP(), []int{5}
 }
 
 func (x *ErrorLevels) GetData() []string {
@@ -305,7 +350,7 @@ type ErrorSystems struct {
 
 func (x *ErrorSystems) Reset() {
 	*x = ErrorSystems{}
-	mi := &file_info_proto_msgTypes[5]
+	mi := &file_info_proto_msgTypes[6]
 	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 	ms.StoreMessageInfo(mi)
 }
@@ -317,7 +362,7 @@ func (x *ErrorSystems) String() string {
 func (*ErrorSystems) ProtoMessage() {}
 
 func (x *ErrorSystems) ProtoReflect() protoreflect.Message {
-	mi := &file_info_proto_msgTypes[5]
+	mi := &file_info_proto_msgTypes[6]
 	if x != nil {
 		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
 		if ms.LoadMessageInfo() == nil {
@@ -330,7 +375,7 @@ func (x *ErrorSystems) ProtoReflect() protoreflect.Message {
 
 // Deprecated: Use ErrorSystems.ProtoReflect.Descriptor instead.
 func (*ErrorSystems) Descriptor() ([]byte, []int) {
-	return file_info_proto_rawDescGZIP(), []int{5}
+	return file_info_proto_rawDescGZIP(), []int{6}
 }
 
 func (x *ErrorSystems) GetData() []string {
@@ -345,7 +390,9 @@ var File_info_proto protoreflect.FileDescriptor
 const file_info_proto_rawDesc = "" +
 	"\n" +
 	"\n" +
-	"info.proto\x12\tcybertele\x1a\vcyber.proto\"0\n" +
+	"info.proto\x12\tcybertele\x1a\vcyber.proto\"1\n" +
+	"\x1fTelemetryParamsByMachineRequest\x12\x0e\n" +
+	"\x02sn\x18\x01 \x01(\tR\x02sn\"0\n" +
 	"\x12StatPresetsRequest\x12\x1a\n" +
 	"\btimezone\x18\x01 \x01(\x05R\btimezone\"`\n" +
 	"\x10StatPeriodPreset\x12\x12\n" +
@@ -363,7 +410,7 @@ const file_info_proto_rawDesc = "" +
 	"\vErrorLevels\x12\x12\n" +
 	"\x04data\x18\x01 \x03(\tR\x04data\"\"\n" +
 	"\fErrorSystems\x12\x12\n" +
-	"\x04data\x18\x01 \x03(\tR\x04data2\xe9\"\n" +
+	"\x04data\x18\x01 \x03(\tR\x04data2\xd7#\n" +
 	"\x04Info\x124\n" +
 	"\x06Health\x12\x10.cybertele.Empty\x1a\x16.cybertele.HealthReply\"\x00\x126\n" +
 	"\vGetMachines\x12\x10.cybertele.Empty\x1a\x13.cybertele.Machines\"\x00\x12:\n" +
@@ -397,7 +444,8 @@ const file_info_proto_rawDesc = "" +
 	"\x1dUpdateTelemetryParamsSetValue\x12\".cybertele.TelemetryParamsSetValue\x1a\x16.cybertele.StatusReply\"\x00\x12]\n" +
 	"\x1dDeleteTelemetryParamsSetValue\x12\".cybertele.TelemetryParamsSetValue\x1a\x16.cybertele.StatusReply\"\x00\x12\\\n" +
 	"\x1eGetTelemetryParamsSetMatchings\x12\x10.cybertele.Empty\x1a&.cybertele.TelemetryParamsSetMatchings\"\x00\x12`\n" +
-	"\x1dSetTelemetryParamsSetMatching\x12%.cybertele.TelemetryParamsSetMatching\x1a\x16.cybertele.StatusReply\"\x00\x12B\n" +
+	"\x1dSetTelemetryParamsSetMatching\x12%.cybertele.TelemetryParamsSetMatching\x1a\x16.cybertele.StatusReply\"\x00\x12l\n" +
+	"\x19GetMachineTelemetryParams\x12*.cybertele.TelemetryParamsByMachineRequest\x1a!.cybertele.MachineTelemetryParams\"\x00\x12B\n" +
 	"\x11GetAnalysisEvents\x12\x10.cybertele.Empty\x1a\x19.cybertele.AnalysisEvents\"\x00\x12H\n" +
 	"\x10SetAnalysisEvent\x12\x18.cybertele.AnalysisEvent\x1a\x18.cybertele.AnalysisEvent\"\x00\x12I\n" +
 	"\x13UpdateAnalysisEvent\x12\x18.cybertele.AnalysisEvent\x1a\x16.cybertele.StatusReply\"\x00\x12I\n" +
@@ -431,160 +479,164 @@ func file_info_proto_rawDescGZIP() []byte {
 	return file_info_proto_rawDescData
 }
 
-var file_info_proto_msgTypes = make([]protoimpl.MessageInfo, 6)
+var file_info_proto_msgTypes = make([]protoimpl.MessageInfo, 7)
 var file_info_proto_goTypes = []any{
-	(*StatPresetsRequest)(nil),              // 0: cybertele.StatPresetsRequest
-	(*StatPeriodPreset)(nil),                // 1: cybertele.StatPeriodPreset
-	(*StatStepPreset)(nil),                  // 2: cybertele.StatStepPreset
-	(*StatPresetsReply)(nil),                // 3: cybertele.StatPresetsReply
-	(*ErrorLevels)(nil),                     // 4: cybertele.ErrorLevels
-	(*ErrorSystems)(nil),                    // 5: cybertele.ErrorSystems
-	(*Empty)(nil),                           // 6: cybertele.Empty
-	(*MongoRequest)(nil),                    // 7: cybertele.MongoRequest
-	(*FuelCalibration)(nil),                 // 8: cybertele.FuelCalibration
-	(*FuelCalibrationType)(nil),             // 9: cybertele.FuelCalibrationType
-	(*TelemetryParamsSet)(nil),              // 10: cybertele.TelemetryParamsSet
-	(*TelemetryParamsSetValueType)(nil),     // 11: cybertele.TelemetryParamsSetValueType
-	(*TelemetryParamsSetValuesRequest)(nil), // 12: cybertele.TelemetryParamsSetValuesRequest
-	(*TelemetryParamsSetValue)(nil),         // 13: cybertele.TelemetryParamsSetValue
-	(*TelemetryParamsSetMatching)(nil),      // 14: cybertele.TelemetryParamsSetMatching
-	(*AnalysisEvent)(nil),                   // 15: cybertele.AnalysisEvent
-	(*AnalysisEventImportanceLevel)(nil),    // 16: cybertele.AnalysisEventImportanceLevel
-	(*AnalysisCriticalityLevel)(nil),        // 17: cybertele.AnalysisCriticalityLevel
-	(*AnalysisConstant)(nil),                // 18: cybertele.AnalysisConstant
-	(*HealthReply)(nil),                     // 19: cybertele.HealthReply
-	(*Machines)(nil),                        // 20: cybertele.Machines
-	(*TelemertyParams)(nil),                 // 21: cybertele.TelemertyParams
-	(*MongoMachineTypes)(nil),               // 22: cybertele.MongoMachineTypes
-	(*MongoMachines)(nil),                   // 23: cybertele.MongoMachines
-	(*MongoErrors)(nil),                     // 24: cybertele.MongoErrors
-	(*MongoDataTypes)(nil),                  // 25: cybertele.MongoDataTypes
-	(*FuelCalibrations)(nil),                // 26: cybertele.FuelCalibrations
-	(*StatusReply)(nil),                     // 27: cybertele.StatusReply
-	(*FuelCalibrationTypes)(nil),            // 28: cybertele.FuelCalibrationTypes
-	(*FuelCalibrationMatchings)(nil),        // 29: cybertele.FuelCalibrationMatchings
-	(*DigitalParams)(nil),                   // 30: cybertele.DigitalParams
-	(*TelemetryParamsSets)(nil),             // 31: cybertele.TelemetryParamsSets
-	(*TelemetryParamsSetValueTypes)(nil),    // 32: cybertele.TelemetryParamsSetValueTypes
-	(*TelemetryParamsSetValues)(nil),        // 33: cybertele.TelemetryParamsSetValues
-	(*TelemetryParamsSetMatchings)(nil),     // 34: cybertele.TelemetryParamsSetMatchings
-	(*AnalysisEvents)(nil),                  // 35: cybertele.AnalysisEvents
-	(*AnalysisEventImportanceLevels)(nil),   // 36: cybertele.AnalysisEventImportanceLevels
-	(*AnalysisCriticalityLevels)(nil),       // 37: cybertele.AnalysisCriticalityLevels
-	(*AnalysisConstants)(nil),               // 38: cybertele.AnalysisConstants
-	(*AnalysisEventRules)(nil),              // 39: cybertele.AnalysisEventRules
+	(*TelemetryParamsByMachineRequest)(nil), // 0: cybertele.TelemetryParamsByMachineRequest
+	(*StatPresetsRequest)(nil),              // 1: cybertele.StatPresetsRequest
+	(*StatPeriodPreset)(nil),                // 2: cybertele.StatPeriodPreset
+	(*StatStepPreset)(nil),                  // 3: cybertele.StatStepPreset
+	(*StatPresetsReply)(nil),                // 4: cybertele.StatPresetsReply
+	(*ErrorLevels)(nil),                     // 5: cybertele.ErrorLevels
+	(*ErrorSystems)(nil),                    // 6: cybertele.ErrorSystems
+	(*Empty)(nil),                           // 7: cybertele.Empty
+	(*MongoRequest)(nil),                    // 8: cybertele.MongoRequest
+	(*FuelCalibration)(nil),                 // 9: cybertele.FuelCalibration
+	(*FuelCalibrationType)(nil),             // 10: cybertele.FuelCalibrationType
+	(*TelemetryParamsSet)(nil),              // 11: cybertele.TelemetryParamsSet
+	(*TelemetryParamsSetValueType)(nil),     // 12: cybertele.TelemetryParamsSetValueType
+	(*TelemetryParamsSetValuesRequest)(nil), // 13: cybertele.TelemetryParamsSetValuesRequest
+	(*TelemetryParamsSetValue)(nil),         // 14: cybertele.TelemetryParamsSetValue
+	(*TelemetryParamsSetMatching)(nil),      // 15: cybertele.TelemetryParamsSetMatching
+	(*AnalysisEvent)(nil),                   // 16: cybertele.AnalysisEvent
+	(*AnalysisEventImportanceLevel)(nil),    // 17: cybertele.AnalysisEventImportanceLevel
+	(*AnalysisCriticalityLevel)(nil),        // 18: cybertele.AnalysisCriticalityLevel
+	(*AnalysisConstant)(nil),                // 19: cybertele.AnalysisConstant
+	(*HealthReply)(nil),                     // 20: cybertele.HealthReply
+	(*Machines)(nil),                        // 21: cybertele.Machines
+	(*TelemertyParams)(nil),                 // 22: cybertele.TelemertyParams
+	(*MongoMachineTypes)(nil),               // 23: cybertele.MongoMachineTypes
+	(*MongoMachines)(nil),                   // 24: cybertele.MongoMachines
+	(*MongoErrors)(nil),                     // 25: cybertele.MongoErrors
+	(*MongoDataTypes)(nil),                  // 26: cybertele.MongoDataTypes
+	(*FuelCalibrations)(nil),                // 27: cybertele.FuelCalibrations
+	(*StatusReply)(nil),                     // 28: cybertele.StatusReply
+	(*FuelCalibrationTypes)(nil),            // 29: cybertele.FuelCalibrationTypes
+	(*FuelCalibrationMatchings)(nil),        // 30: cybertele.FuelCalibrationMatchings
+	(*DigitalParams)(nil),                   // 31: cybertele.DigitalParams
+	(*TelemetryParamsSets)(nil),             // 32: cybertele.TelemetryParamsSets
+	(*TelemetryParamsSetValueTypes)(nil),    // 33: cybertele.TelemetryParamsSetValueTypes
+	(*TelemetryParamsSetValues)(nil),        // 34: cybertele.TelemetryParamsSetValues
+	(*TelemetryParamsSetMatchings)(nil),     // 35: cybertele.TelemetryParamsSetMatchings
+	(*MachineTelemetryParams)(nil),          // 36: cybertele.MachineTelemetryParams
+	(*AnalysisEvents)(nil),                  // 37: cybertele.AnalysisEvents
+	(*AnalysisEventImportanceLevels)(nil),   // 38: cybertele.AnalysisEventImportanceLevels
+	(*AnalysisCriticalityLevels)(nil),       // 39: cybertele.AnalysisCriticalityLevels
+	(*AnalysisConstants)(nil),               // 40: cybertele.AnalysisConstants
+	(*AnalysisEventRules)(nil),              // 41: cybertele.AnalysisEventRules
 }
 var file_info_proto_depIdxs = []int32{
-	1,  // 0: cybertele.StatPresetsReply.periods:type_name -> cybertele.StatPeriodPreset
-	2,  // 1: cybertele.StatPresetsReply.steps:type_name -> cybertele.StatStepPreset
-	6,  // 2: cybertele.Info.Health:input_type -> cybertele.Empty
-	6,  // 3: cybertele.Info.GetMachines:input_type -> cybertele.Empty
-	6,  // 4: cybertele.Info.GetMachinesFull:input_type -> cybertele.Empty
-	6,  // 5: cybertele.Info.GetTelemetryParams:input_type -> cybertele.Empty
-	6,  // 6: cybertele.Info.GetMongoMachineTypes:input_type -> cybertele.Empty
-	7,  // 7: cybertele.Info.GetMongoMachines:input_type -> cybertele.MongoRequest
-	7,  // 8: cybertele.Info.GetMongoErrors:input_type -> cybertele.MongoRequest
-	6,  // 9: cybertele.Info.GetMongoDataTypes:input_type -> cybertele.Empty
-	7,  // 10: cybertele.Info.GetMongoAllErrors:input_type -> cybertele.MongoRequest
-	6,  // 11: cybertele.Info.GetFuelCalibrations:input_type -> cybertele.Empty
-	8,  // 12: cybertele.Info.SetFuelCalibration:input_type -> cybertele.FuelCalibration
-	8,  // 13: cybertele.Info.UpdateFuelCalibration:input_type -> cybertele.FuelCalibration
-	8,  // 14: cybertele.Info.DeleteFuelCalibration:input_type -> cybertele.FuelCalibration
-	6,  // 15: cybertele.Info.GetFuelCalibrationTypes:input_type -> cybertele.Empty
-	9,  // 16: cybertele.Info.SetFuelCalibrationType:input_type -> cybertele.FuelCalibrationType
-	9,  // 17: cybertele.Info.UpdateFuelCalibrationType:input_type -> cybertele.FuelCalibrationType
-	9,  // 18: cybertele.Info.DeleteFuelCalibrationType:input_type -> cybertele.FuelCalibrationType
-	6,  // 19: cybertele.Info.GetFuelCalibrationMatchings:input_type -> cybertele.Empty
-	6,  // 20: cybertele.Info.GetDigitalParam:input_type -> cybertele.Empty
-	6,  // 21: cybertele.Info.GetTelemetryParamsSets:input_type -> cybertele.Empty
-	10, // 22: cybertele.Info.SetTelemetryParamsSet:input_type -> cybertele.TelemetryParamsSet
-	10, // 23: cybertele.Info.UpdateTelemetryParamsSet:input_type -> cybertele.TelemetryParamsSet
-	10, // 24: cybertele.Info.DeleteTelemetryParamsSet:input_type -> cybertele.TelemetryParamsSet
-	6,  // 25: cybertele.Info.GetTelemetryParamsSetValueTypes:input_type -> cybertele.Empty
-	11, // 26: cybertele.Info.SetTelemetryParamsSetValueType:input_type -> cybertele.TelemetryParamsSetValueType
-	11, // 27: cybertele.Info.UpdateTelemetryParamsSetValueType:input_type -> cybertele.TelemetryParamsSetValueType
-	11, // 28: cybertele.Info.DeleteTelemetryParamsSetValueType:input_type -> cybertele.TelemetryParamsSetValueType
-	12, // 29: cybertele.Info.GetTelemetryParamsSetValues:input_type -> cybertele.TelemetryParamsSetValuesRequest
-	13, // 30: cybertele.Info.SetTelemetryParamsSetValue:input_type -> cybertele.TelemetryParamsSetValue
-	13, // 31: cybertele.Info.UpdateTelemetryParamsSetValue:input_type -> cybertele.TelemetryParamsSetValue
-	13, // 32: cybertele.Info.DeleteTelemetryParamsSetValue:input_type -> cybertele.TelemetryParamsSetValue
-	6,  // 33: cybertele.Info.GetTelemetryParamsSetMatchings:input_type -> cybertele.Empty
-	14, // 34: cybertele.Info.SetTelemetryParamsSetMatching:input_type -> cybertele.TelemetryParamsSetMatching
-	6,  // 35: cybertele.Info.GetAnalysisEvents:input_type -> cybertele.Empty
-	15, // 36: cybertele.Info.SetAnalysisEvent:input_type -> cybertele.AnalysisEvent
-	15, // 37: cybertele.Info.UpdateAnalysisEvent:input_type -> cybertele.AnalysisEvent
-	15, // 38: cybertele.Info.DeleteAnalysisEvent:input_type -> cybertele.AnalysisEvent
-	6,  // 39: cybertele.Info.GetAnalysisEventImportanceLevels:input_type -> cybertele.Empty
-	16, // 40: cybertele.Info.SetAnalysisEventImportanceLevel:input_type -> cybertele.AnalysisEventImportanceLevel
-	16, // 41: cybertele.Info.UpdateAnalysisEventImportanceLevel:input_type -> cybertele.AnalysisEventImportanceLevel
-	16, // 42: cybertele.Info.DeleteAnalysisEventImportanceLevel:input_type -> cybertele.AnalysisEventImportanceLevel
-	6,  // 43: cybertele.Info.GetAnalysisCriticalityLevels:input_type -> cybertele.Empty
-	17, // 44: cybertele.Info.SetAnalysisCriticalityLevel:input_type -> cybertele.AnalysisCriticalityLevel
-	17, // 45: cybertele.Info.UpdateAnalysisCriticalityLevel:input_type -> cybertele.AnalysisCriticalityLevel
-	17, // 46: cybertele.Info.DeleteAnalysisCriticalityLevel:input_type -> cybertele.AnalysisCriticalityLevel
-	6,  // 47: cybertele.Info.GetAnalysisConstants:input_type -> cybertele.Empty
-	18, // 48: cybertele.Info.SetAnalysisConstant:input_type -> cybertele.AnalysisConstant
-	18, // 49: cybertele.Info.UpdateAnalysisConstant:input_type -> cybertele.AnalysisConstant
-	18, // 50: cybertele.Info.DeleteAnalysisConstant:input_type -> cybertele.AnalysisConstant
-	6,  // 51: cybertele.Info.GetEventRules:input_type -> cybertele.Empty
-	0,  // 52: cybertele.Info.GetStatPresets:input_type -> cybertele.StatPresetsRequest
-	6,  // 53: cybertele.Info.GetErrorLevels:input_type -> cybertele.Empty
-	6,  // 54: cybertele.Info.GetErrorSystems:input_type -> cybertele.Empty
-	19, // 55: cybertele.Info.Health:output_type -> cybertele.HealthReply
-	20, // 56: cybertele.Info.GetMachines:output_type -> cybertele.Machines
-	20, // 57: cybertele.Info.GetMachinesFull:output_type -> cybertele.Machines
-	21, // 58: cybertele.Info.GetTelemetryParams:output_type -> cybertele.TelemertyParams
-	22, // 59: cybertele.Info.GetMongoMachineTypes:output_type -> cybertele.MongoMachineTypes
-	23, // 60: cybertele.Info.GetMongoMachines:output_type -> cybertele.MongoMachines
-	24, // 61: cybertele.Info.GetMongoErrors:output_type -> cybertele.MongoErrors
-	25, // 62: cybertele.Info.GetMongoDataTypes:output_type -> cybertele.MongoDataTypes
-	24, // 63: cybertele.Info.GetMongoAllErrors:output_type -> cybertele.MongoErrors
-	26, // 64: cybertele.Info.GetFuelCalibrations:output_type -> cybertele.FuelCalibrations
-	27, // 65: cybertele.Info.SetFuelCalibration:output_type -> cybertele.StatusReply
-	27, // 66: cybertele.Info.UpdateFuelCalibration:output_type -> cybertele.StatusReply
-	27, // 67: cybertele.Info.DeleteFuelCalibration:output_type -> cybertele.StatusReply
-	28, // 68: cybertele.Info.GetFuelCalibrationTypes:output_type -> cybertele.FuelCalibrationTypes
-	27, // 69: cybertele.Info.SetFuelCalibrationType:output_type -> cybertele.StatusReply
-	27, // 70: cybertele.Info.UpdateFuelCalibrationType:output_type -> cybertele.StatusReply
-	27, // 71: cybertele.Info.DeleteFuelCalibrationType:output_type -> cybertele.StatusReply
-	29, // 72: cybertele.Info.GetFuelCalibrationMatchings:output_type -> cybertele.FuelCalibrationMatchings
-	30, // 73: cybertele.Info.GetDigitalParam:output_type -> cybertele.DigitalParams
-	31, // 74: cybertele.Info.GetTelemetryParamsSets:output_type -> cybertele.TelemetryParamsSets
-	10, // 75: cybertele.Info.SetTelemetryParamsSet:output_type -> cybertele.TelemetryParamsSet
-	27, // 76: cybertele.Info.UpdateTelemetryParamsSet:output_type -> cybertele.StatusReply
-	27, // 77: cybertele.Info.DeleteTelemetryParamsSet:output_type -> cybertele.StatusReply
-	32, // 78: cybertele.Info.GetTelemetryParamsSetValueTypes:output_type -> cybertele.TelemetryParamsSetValueTypes
-	11, // 79: cybertele.Info.SetTelemetryParamsSetValueType:output_type -> cybertele.TelemetryParamsSetValueType
-	27, // 80: cybertele.Info.UpdateTelemetryParamsSetValueType:output_type -> cybertele.StatusReply
-	27, // 81: cybertele.Info.DeleteTelemetryParamsSetValueType:output_type -> cybertele.StatusReply
-	33, // 82: cybertele.Info.GetTelemetryParamsSetValues:output_type -> cybertele.TelemetryParamsSetValues
-	13, // 83: cybertele.Info.SetTelemetryParamsSetValue:output_type -> cybertele.TelemetryParamsSetValue
-	27, // 84: cybertele.Info.UpdateTelemetryParamsSetValue:output_type -> cybertele.StatusReply
-	27, // 85: cybertele.Info.DeleteTelemetryParamsSetValue:output_type -> cybertele.StatusReply
-	34, // 86: cybertele.Info.GetTelemetryParamsSetMatchings:output_type -> cybertele.TelemetryParamsSetMatchings
-	27, // 87: cybertele.Info.SetTelemetryParamsSetMatching:output_type -> cybertele.StatusReply
-	35, // 88: cybertele.Info.GetAnalysisEvents:output_type -> cybertele.AnalysisEvents
-	15, // 89: cybertele.Info.SetAnalysisEvent:output_type -> cybertele.AnalysisEvent
-	27, // 90: cybertele.Info.UpdateAnalysisEvent:output_type -> cybertele.StatusReply
-	27, // 91: cybertele.Info.DeleteAnalysisEvent:output_type -> cybertele.StatusReply
-	36, // 92: cybertele.Info.GetAnalysisEventImportanceLevels:output_type -> cybertele.AnalysisEventImportanceLevels
-	16, // 93: cybertele.Info.SetAnalysisEventImportanceLevel:output_type -> cybertele.AnalysisEventImportanceLevel
-	27, // 94: cybertele.Info.UpdateAnalysisEventImportanceLevel:output_type -> cybertele.StatusReply
-	27, // 95: cybertele.Info.DeleteAnalysisEventImportanceLevel:output_type -> cybertele.StatusReply
-	37, // 96: cybertele.Info.GetAnalysisCriticalityLevels:output_type -> cybertele.AnalysisCriticalityLevels
-	17, // 97: cybertele.Info.SetAnalysisCriticalityLevel:output_type -> cybertele.AnalysisCriticalityLevel
-	27, // 98: cybertele.Info.UpdateAnalysisCriticalityLevel:output_type -> cybertele.StatusReply
-	27, // 99: cybertele.Info.DeleteAnalysisCriticalityLevel:output_type -> cybertele.StatusReply
-	38, // 100: cybertele.Info.GetAnalysisConstants:output_type -> cybertele.AnalysisConstants
-	18, // 101: cybertele.Info.SetAnalysisConstant:output_type -> cybertele.AnalysisConstant
-	27, // 102: cybertele.Info.UpdateAnalysisConstant:output_type -> cybertele.StatusReply
-	27, // 103: cybertele.Info.DeleteAnalysisConstant:output_type -> cybertele.StatusReply
-	39, // 104: cybertele.Info.GetEventRules:output_type -> cybertele.AnalysisEventRules
-	3,  // 105: cybertele.Info.GetStatPresets:output_type -> cybertele.StatPresetsReply
-	4,  // 106: cybertele.Info.GetErrorLevels:output_type -> cybertele.ErrorLevels
-	5,  // 107: cybertele.Info.GetErrorSystems:output_type -> cybertele.ErrorSystems
-	55, // [55:108] is the sub-list for method output_type
-	2,  // [2:55] is the sub-list for method input_type
+	2,  // 0: cybertele.StatPresetsReply.periods:type_name -> cybertele.StatPeriodPreset
+	3,  // 1: cybertele.StatPresetsReply.steps:type_name -> cybertele.StatStepPreset
+	7,  // 2: cybertele.Info.Health:input_type -> cybertele.Empty
+	7,  // 3: cybertele.Info.GetMachines:input_type -> cybertele.Empty
+	7,  // 4: cybertele.Info.GetMachinesFull:input_type -> cybertele.Empty
+	7,  // 5: cybertele.Info.GetTelemetryParams:input_type -> cybertele.Empty
+	7,  // 6: cybertele.Info.GetMongoMachineTypes:input_type -> cybertele.Empty
+	8,  // 7: cybertele.Info.GetMongoMachines:input_type -> cybertele.MongoRequest
+	8,  // 8: cybertele.Info.GetMongoErrors:input_type -> cybertele.MongoRequest
+	7,  // 9: cybertele.Info.GetMongoDataTypes:input_type -> cybertele.Empty
+	8,  // 10: cybertele.Info.GetMongoAllErrors:input_type -> cybertele.MongoRequest
+	7,  // 11: cybertele.Info.GetFuelCalibrations:input_type -> cybertele.Empty
+	9,  // 12: cybertele.Info.SetFuelCalibration:input_type -> cybertele.FuelCalibration
+	9,  // 13: cybertele.Info.UpdateFuelCalibration:input_type -> cybertele.FuelCalibration
+	9,  // 14: cybertele.Info.DeleteFuelCalibration:input_type -> cybertele.FuelCalibration
+	7,  // 15: cybertele.Info.GetFuelCalibrationTypes:input_type -> cybertele.Empty
+	10, // 16: cybertele.Info.SetFuelCalibrationType:input_type -> cybertele.FuelCalibrationType
+	10, // 17: cybertele.Info.UpdateFuelCalibrationType:input_type -> cybertele.FuelCalibrationType
+	10, // 18: cybertele.Info.DeleteFuelCalibrationType:input_type -> cybertele.FuelCalibrationType
+	7,  // 19: cybertele.Info.GetFuelCalibrationMatchings:input_type -> cybertele.Empty
+	7,  // 20: cybertele.Info.GetDigitalParam:input_type -> cybertele.Empty
+	7,  // 21: cybertele.Info.GetTelemetryParamsSets:input_type -> cybertele.Empty
+	11, // 22: cybertele.Info.SetTelemetryParamsSet:input_type -> cybertele.TelemetryParamsSet
+	11, // 23: cybertele.Info.UpdateTelemetryParamsSet:input_type -> cybertele.TelemetryParamsSet
+	11, // 24: cybertele.Info.DeleteTelemetryParamsSet:input_type -> cybertele.TelemetryParamsSet
+	7,  // 25: cybertele.Info.GetTelemetryParamsSetValueTypes:input_type -> cybertele.Empty
+	12, // 26: cybertele.Info.SetTelemetryParamsSetValueType:input_type -> cybertele.TelemetryParamsSetValueType
+	12, // 27: cybertele.Info.UpdateTelemetryParamsSetValueType:input_type -> cybertele.TelemetryParamsSetValueType
+	12, // 28: cybertele.Info.DeleteTelemetryParamsSetValueType:input_type -> cybertele.TelemetryParamsSetValueType
+	13, // 29: cybertele.Info.GetTelemetryParamsSetValues:input_type -> cybertele.TelemetryParamsSetValuesRequest
+	14, // 30: cybertele.Info.SetTelemetryParamsSetValue:input_type -> cybertele.TelemetryParamsSetValue
+	14, // 31: cybertele.Info.UpdateTelemetryParamsSetValue:input_type -> cybertele.TelemetryParamsSetValue
+	14, // 32: cybertele.Info.DeleteTelemetryParamsSetValue:input_type -> cybertele.TelemetryParamsSetValue
+	7,  // 33: cybertele.Info.GetTelemetryParamsSetMatchings:input_type -> cybertele.Empty
+	15, // 34: cybertele.Info.SetTelemetryParamsSetMatching:input_type -> cybertele.TelemetryParamsSetMatching
+	0,  // 35: cybertele.Info.GetMachineTelemetryParams:input_type -> cybertele.TelemetryParamsByMachineRequest
+	7,  // 36: cybertele.Info.GetAnalysisEvents:input_type -> cybertele.Empty
+	16, // 37: cybertele.Info.SetAnalysisEvent:input_type -> cybertele.AnalysisEvent
+	16, // 38: cybertele.Info.UpdateAnalysisEvent:input_type -> cybertele.AnalysisEvent
+	16, // 39: cybertele.Info.DeleteAnalysisEvent:input_type -> cybertele.AnalysisEvent
+	7,  // 40: cybertele.Info.GetAnalysisEventImportanceLevels:input_type -> cybertele.Empty
+	17, // 41: cybertele.Info.SetAnalysisEventImportanceLevel:input_type -> cybertele.AnalysisEventImportanceLevel
+	17, // 42: cybertele.Info.UpdateAnalysisEventImportanceLevel:input_type -> cybertele.AnalysisEventImportanceLevel
+	17, // 43: cybertele.Info.DeleteAnalysisEventImportanceLevel:input_type -> cybertele.AnalysisEventImportanceLevel
+	7,  // 44: cybertele.Info.GetAnalysisCriticalityLevels:input_type -> cybertele.Empty
+	18, // 45: cybertele.Info.SetAnalysisCriticalityLevel:input_type -> cybertele.AnalysisCriticalityLevel
+	18, // 46: cybertele.Info.UpdateAnalysisCriticalityLevel:input_type -> cybertele.AnalysisCriticalityLevel
+	18, // 47: cybertele.Info.DeleteAnalysisCriticalityLevel:input_type -> cybertele.AnalysisCriticalityLevel
+	7,  // 48: cybertele.Info.GetAnalysisConstants:input_type -> cybertele.Empty
+	19, // 49: cybertele.Info.SetAnalysisConstant:input_type -> cybertele.AnalysisConstant
+	19, // 50: cybertele.Info.UpdateAnalysisConstant:input_type -> cybertele.AnalysisConstant
+	19, // 51: cybertele.Info.DeleteAnalysisConstant:input_type -> cybertele.AnalysisConstant
+	7,  // 52: cybertele.Info.GetEventRules:input_type -> cybertele.Empty
+	1,  // 53: cybertele.Info.GetStatPresets:input_type -> cybertele.StatPresetsRequest
+	7,  // 54: cybertele.Info.GetErrorLevels:input_type -> cybertele.Empty
+	7,  // 55: cybertele.Info.GetErrorSystems:input_type -> cybertele.Empty
+	20, // 56: cybertele.Info.Health:output_type -> cybertele.HealthReply
+	21, // 57: cybertele.Info.GetMachines:output_type -> cybertele.Machines
+	21, // 58: cybertele.Info.GetMachinesFull:output_type -> cybertele.Machines
+	22, // 59: cybertele.Info.GetTelemetryParams:output_type -> cybertele.TelemertyParams
+	23, // 60: cybertele.Info.GetMongoMachineTypes:output_type -> cybertele.MongoMachineTypes
+	24, // 61: cybertele.Info.GetMongoMachines:output_type -> cybertele.MongoMachines
+	25, // 62: cybertele.Info.GetMongoErrors:output_type -> cybertele.MongoErrors
+	26, // 63: cybertele.Info.GetMongoDataTypes:output_type -> cybertele.MongoDataTypes
+	25, // 64: cybertele.Info.GetMongoAllErrors:output_type -> cybertele.MongoErrors
+	27, // 65: cybertele.Info.GetFuelCalibrations:output_type -> cybertele.FuelCalibrations
+	28, // 66: cybertele.Info.SetFuelCalibration:output_type -> cybertele.StatusReply
+	28, // 67: cybertele.Info.UpdateFuelCalibration:output_type -> cybertele.StatusReply
+	28, // 68: cybertele.Info.DeleteFuelCalibration:output_type -> cybertele.StatusReply
+	29, // 69: cybertele.Info.GetFuelCalibrationTypes:output_type -> cybertele.FuelCalibrationTypes
+	28, // 70: cybertele.Info.SetFuelCalibrationType:output_type -> cybertele.StatusReply
+	28, // 71: cybertele.Info.UpdateFuelCalibrationType:output_type -> cybertele.StatusReply
+	28, // 72: cybertele.Info.DeleteFuelCalibrationType:output_type -> cybertele.StatusReply
+	30, // 73: cybertele.Info.GetFuelCalibrationMatchings:output_type -> cybertele.FuelCalibrationMatchings
+	31, // 74: cybertele.Info.GetDigitalParam:output_type -> cybertele.DigitalParams
+	32, // 75: cybertele.Info.GetTelemetryParamsSets:output_type -> cybertele.TelemetryParamsSets
+	11, // 76: cybertele.Info.SetTelemetryParamsSet:output_type -> cybertele.TelemetryParamsSet
+	28, // 77: cybertele.Info.UpdateTelemetryParamsSet:output_type -> cybertele.StatusReply
+	28, // 78: cybertele.Info.DeleteTelemetryParamsSet:output_type -> cybertele.StatusReply
+	33, // 79: cybertele.Info.GetTelemetryParamsSetValueTypes:output_type -> cybertele.TelemetryParamsSetValueTypes
+	12, // 80: cybertele.Info.SetTelemetryParamsSetValueType:output_type -> cybertele.TelemetryParamsSetValueType
+	28, // 81: cybertele.Info.UpdateTelemetryParamsSetValueType:output_type -> cybertele.StatusReply
+	28, // 82: cybertele.Info.DeleteTelemetryParamsSetValueType:output_type -> cybertele.StatusReply
+	34, // 83: cybertele.Info.GetTelemetryParamsSetValues:output_type -> cybertele.TelemetryParamsSetValues
+	14, // 84: cybertele.Info.SetTelemetryParamsSetValue:output_type -> cybertele.TelemetryParamsSetValue
+	28, // 85: cybertele.Info.UpdateTelemetryParamsSetValue:output_type -> cybertele.StatusReply
+	28, // 86: cybertele.Info.DeleteTelemetryParamsSetValue:output_type -> cybertele.StatusReply
+	35, // 87: cybertele.Info.GetTelemetryParamsSetMatchings:output_type -> cybertele.TelemetryParamsSetMatchings
+	28, // 88: cybertele.Info.SetTelemetryParamsSetMatching:output_type -> cybertele.StatusReply
+	36, // 89: cybertele.Info.GetMachineTelemetryParams:output_type -> cybertele.MachineTelemetryParams
+	37, // 90: cybertele.Info.GetAnalysisEvents:output_type -> cybertele.AnalysisEvents
+	16, // 91: cybertele.Info.SetAnalysisEvent:output_type -> cybertele.AnalysisEvent
+	28, // 92: cybertele.Info.UpdateAnalysisEvent:output_type -> cybertele.StatusReply
+	28, // 93: cybertele.Info.DeleteAnalysisEvent:output_type -> cybertele.StatusReply
+	38, // 94: cybertele.Info.GetAnalysisEventImportanceLevels:output_type -> cybertele.AnalysisEventImportanceLevels
+	17, // 95: cybertele.Info.SetAnalysisEventImportanceLevel:output_type -> cybertele.AnalysisEventImportanceLevel
+	28, // 96: cybertele.Info.UpdateAnalysisEventImportanceLevel:output_type -> cybertele.StatusReply
+	28, // 97: cybertele.Info.DeleteAnalysisEventImportanceLevel:output_type -> cybertele.StatusReply
+	39, // 98: cybertele.Info.GetAnalysisCriticalityLevels:output_type -> cybertele.AnalysisCriticalityLevels
+	18, // 99: cybertele.Info.SetAnalysisCriticalityLevel:output_type -> cybertele.AnalysisCriticalityLevel
+	28, // 100: cybertele.Info.UpdateAnalysisCriticalityLevel:output_type -> cybertele.StatusReply
+	28, // 101: cybertele.Info.DeleteAnalysisCriticalityLevel:output_type -> cybertele.StatusReply
+	40, // 102: cybertele.Info.GetAnalysisConstants:output_type -> cybertele.AnalysisConstants
+	19, // 103: cybertele.Info.SetAnalysisConstant:output_type -> cybertele.AnalysisConstant
+	28, // 104: cybertele.Info.UpdateAnalysisConstant:output_type -> cybertele.StatusReply
+	28, // 105: cybertele.Info.DeleteAnalysisConstant:output_type -> cybertele.StatusReply
+	41, // 106: cybertele.Info.GetEventRules:output_type -> cybertele.AnalysisEventRules
+	4,  // 107: cybertele.Info.GetStatPresets:output_type -> cybertele.StatPresetsReply
+	5,  // 108: cybertele.Info.GetErrorLevels:output_type -> cybertele.ErrorLevels
+	6,  // 109: cybertele.Info.GetErrorSystems:output_type -> cybertele.ErrorSystems
+	56, // [56:110] is the sub-list for method output_type
+	2,  // [2:56] is the sub-list for method input_type
 	2,  // [2:2] is the sub-list for extension type_name
 	2,  // [2:2] is the sub-list for extension extendee
 	0,  // [0:2] is the sub-list for field type_name
@@ -602,7 +654,7 @@ func file_info_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_info_proto_rawDesc), len(file_info_proto_rawDesc)),
 			NumEnums:      0,
-			NumMessages:   6,
+			NumMessages:   7,
 			NumExtensions: 0,
 			NumServices:   1,
 		},

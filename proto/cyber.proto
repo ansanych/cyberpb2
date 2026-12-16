@@ -369,6 +369,27 @@ message TelemetryParamsSetMatchings {
     repeated TelemetryParamsSetMatching data = 1;
 }
 
+// TelemetryParamValue — одно значение порога параметра набора.
+message TelemetryParamValue {
+    string valueTypeCode = 1;
+    double value = 2;
+}
+
+// TelemetryParamValues — параметр набора со всеми своими значениями порогов.
+message TelemetryParamValues {
+    string code = 1;
+    bool required = 2;
+    repeated TelemetryParamValue values = 3;
+}
+
+// MachineTelemetryParams — параметры набора, сопоставленного машине
+// (по связке template/class/generation). Если соответствий нет — set = nil.
+message MachineTelemetryParams {
+    string sn = 1;
+    TelemetryParamsSet set = 2;
+    repeated TelemetryParamValues params = 3;
+}
+
 // analysis event rules
 
 message AnalysisConstant {
