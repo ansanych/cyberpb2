@@ -73,6 +73,14 @@ const (
 	Info_GetStatPresets_FullMethodName                     = "/cybertele.Info/GetStatPresets"
 	Info_GetErrorLevels_FullMethodName                     = "/cybertele.Info/GetErrorLevels"
 	Info_GetErrorSystems_FullMethodName                    = "/cybertele.Info/GetErrorSystems"
+	Info_GetNotifications_FullMethodName                   = "/cybertele.Info/GetNotifications"
+	Info_SetNotification_FullMethodName                    = "/cybertele.Info/SetNotification"
+	Info_UpdateNotification_FullMethodName                 = "/cybertele.Info/UpdateNotification"
+	Info_DeleteNotification_FullMethodName                 = "/cybertele.Info/DeleteNotification"
+	Info_GetNotificationMatchings_FullMethodName           = "/cybertele.Info/GetNotificationMatchings"
+	Info_SetNotificationMatching_FullMethodName            = "/cybertele.Info/SetNotificationMatching"
+	Info_DeleteNotificationMatching_FullMethodName         = "/cybertele.Info/DeleteNotificationMatching"
+	Info_GetMachineWebModels_FullMethodName                = "/cybertele.Info/GetMachineWebModels"
 )
 
 // InfoClient is the client API for Info service.
@@ -133,6 +141,14 @@ type InfoClient interface {
 	GetStatPresets(ctx context.Context, in *StatPresetsRequest, opts ...grpc.CallOption) (*StatPresetsReply, error)
 	GetErrorLevels(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*ErrorLevels, error)
 	GetErrorSystems(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*ErrorSystems, error)
+	GetNotifications(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*Notifications, error)
+	SetNotification(ctx context.Context, in *Notification, opts ...grpc.CallOption) (*Notification, error)
+	UpdateNotification(ctx context.Context, in *Notification, opts ...grpc.CallOption) (*StatusReply, error)
+	DeleteNotification(ctx context.Context, in *Notification, opts ...grpc.CallOption) (*StatusReply, error)
+	GetNotificationMatchings(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*NotificationMatchings, error)
+	SetNotificationMatching(ctx context.Context, in *NotificationMatching, opts ...grpc.CallOption) (*StatusReply, error)
+	DeleteNotificationMatching(ctx context.Context, in *NotificationMatching, opts ...grpc.CallOption) (*StatusReply, error)
+	GetMachineWebModels(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*MachineWebModels, error)
 }
 
 type infoClient struct {
@@ -683,6 +699,86 @@ func (c *infoClient) GetErrorSystems(ctx context.Context, in *Empty, opts ...grp
 	return out, nil
 }
 
+func (c *infoClient) GetNotifications(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*Notifications, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Notifications)
+	err := c.cc.Invoke(ctx, Info_GetNotifications_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *infoClient) SetNotification(ctx context.Context, in *Notification, opts ...grpc.CallOption) (*Notification, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(Notification)
+	err := c.cc.Invoke(ctx, Info_SetNotification_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *infoClient) UpdateNotification(ctx context.Context, in *Notification, opts ...grpc.CallOption) (*StatusReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StatusReply)
+	err := c.cc.Invoke(ctx, Info_UpdateNotification_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *infoClient) DeleteNotification(ctx context.Context, in *Notification, opts ...grpc.CallOption) (*StatusReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StatusReply)
+	err := c.cc.Invoke(ctx, Info_DeleteNotification_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *infoClient) GetNotificationMatchings(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*NotificationMatchings, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(NotificationMatchings)
+	err := c.cc.Invoke(ctx, Info_GetNotificationMatchings_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *infoClient) SetNotificationMatching(ctx context.Context, in *NotificationMatching, opts ...grpc.CallOption) (*StatusReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StatusReply)
+	err := c.cc.Invoke(ctx, Info_SetNotificationMatching_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *infoClient) DeleteNotificationMatching(ctx context.Context, in *NotificationMatching, opts ...grpc.CallOption) (*StatusReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StatusReply)
+	err := c.cc.Invoke(ctx, Info_DeleteNotificationMatching_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *infoClient) GetMachineWebModels(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*MachineWebModels, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(MachineWebModels)
+	err := c.cc.Invoke(ctx, Info_GetMachineWebModels_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // InfoServer is the server API for Info service.
 // All implementations must embed UnimplementedInfoServer
 // for forward compatibility.
@@ -741,6 +837,14 @@ type InfoServer interface {
 	GetStatPresets(context.Context, *StatPresetsRequest) (*StatPresetsReply, error)
 	GetErrorLevels(context.Context, *Empty) (*ErrorLevels, error)
 	GetErrorSystems(context.Context, *Empty) (*ErrorSystems, error)
+	GetNotifications(context.Context, *Empty) (*Notifications, error)
+	SetNotification(context.Context, *Notification) (*Notification, error)
+	UpdateNotification(context.Context, *Notification) (*StatusReply, error)
+	DeleteNotification(context.Context, *Notification) (*StatusReply, error)
+	GetNotificationMatchings(context.Context, *Empty) (*NotificationMatchings, error)
+	SetNotificationMatching(context.Context, *NotificationMatching) (*StatusReply, error)
+	DeleteNotificationMatching(context.Context, *NotificationMatching) (*StatusReply, error)
+	GetMachineWebModels(context.Context, *Empty) (*MachineWebModels, error)
 	mustEmbedUnimplementedInfoServer()
 }
 
@@ -912,6 +1016,30 @@ func (UnimplementedInfoServer) GetErrorLevels(context.Context, *Empty) (*ErrorLe
 }
 func (UnimplementedInfoServer) GetErrorSystems(context.Context, *Empty) (*ErrorSystems, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetErrorSystems not implemented")
+}
+func (UnimplementedInfoServer) GetNotifications(context.Context, *Empty) (*Notifications, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetNotifications not implemented")
+}
+func (UnimplementedInfoServer) SetNotification(context.Context, *Notification) (*Notification, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetNotification not implemented")
+}
+func (UnimplementedInfoServer) UpdateNotification(context.Context, *Notification) (*StatusReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method UpdateNotification not implemented")
+}
+func (UnimplementedInfoServer) DeleteNotification(context.Context, *Notification) (*StatusReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteNotification not implemented")
+}
+func (UnimplementedInfoServer) GetNotificationMatchings(context.Context, *Empty) (*NotificationMatchings, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetNotificationMatchings not implemented")
+}
+func (UnimplementedInfoServer) SetNotificationMatching(context.Context, *NotificationMatching) (*StatusReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetNotificationMatching not implemented")
+}
+func (UnimplementedInfoServer) DeleteNotificationMatching(context.Context, *NotificationMatching) (*StatusReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method DeleteNotificationMatching not implemented")
+}
+func (UnimplementedInfoServer) GetMachineWebModels(context.Context, *Empty) (*MachineWebModels, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetMachineWebModels not implemented")
 }
 func (UnimplementedInfoServer) mustEmbedUnimplementedInfoServer() {}
 func (UnimplementedInfoServer) testEmbeddedByValue()              {}
@@ -1906,6 +2034,150 @@ func _Info_GetErrorSystems_Handler(srv interface{}, ctx context.Context, dec fun
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Info_GetNotifications_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(InfoServer).GetNotifications(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Info_GetNotifications_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(InfoServer).GetNotifications(ctx, req.(*Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Info_SetNotification_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(Notification)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(InfoServer).SetNotification(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Info_SetNotification_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(InfoServer).SetNotification(ctx, req.(*Notification))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Info_UpdateNotification_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(Notification)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(InfoServer).UpdateNotification(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Info_UpdateNotification_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(InfoServer).UpdateNotification(ctx, req.(*Notification))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Info_DeleteNotification_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(Notification)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(InfoServer).DeleteNotification(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Info_DeleteNotification_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(InfoServer).DeleteNotification(ctx, req.(*Notification))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Info_GetNotificationMatchings_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(InfoServer).GetNotificationMatchings(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Info_GetNotificationMatchings_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(InfoServer).GetNotificationMatchings(ctx, req.(*Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Info_SetNotificationMatching_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(NotificationMatching)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(InfoServer).SetNotificationMatching(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Info_SetNotificationMatching_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(InfoServer).SetNotificationMatching(ctx, req.(*NotificationMatching))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Info_DeleteNotificationMatching_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(NotificationMatching)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(InfoServer).DeleteNotificationMatching(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Info_DeleteNotificationMatching_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(InfoServer).DeleteNotificationMatching(ctx, req.(*NotificationMatching))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Info_GetMachineWebModels_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(Empty)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(InfoServer).GetMachineWebModels(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Info_GetMachineWebModels_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(InfoServer).GetMachineWebModels(ctx, req.(*Empty))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Info_ServiceDesc is the grpc.ServiceDesc for Info service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -2128,6 +2400,38 @@ var Info_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetErrorSystems",
 			Handler:    _Info_GetErrorSystems_Handler,
+		},
+		{
+			MethodName: "GetNotifications",
+			Handler:    _Info_GetNotifications_Handler,
+		},
+		{
+			MethodName: "SetNotification",
+			Handler:    _Info_SetNotification_Handler,
+		},
+		{
+			MethodName: "UpdateNotification",
+			Handler:    _Info_UpdateNotification_Handler,
+		},
+		{
+			MethodName: "DeleteNotification",
+			Handler:    _Info_DeleteNotification_Handler,
+		},
+		{
+			MethodName: "GetNotificationMatchings",
+			Handler:    _Info_GetNotificationMatchings_Handler,
+		},
+		{
+			MethodName: "SetNotificationMatching",
+			Handler:    _Info_SetNotificationMatching_Handler,
+		},
+		{
+			MethodName: "DeleteNotificationMatching",
+			Handler:    _Info_DeleteNotificationMatching_Handler,
+		},
+		{
+			MethodName: "GetMachineWebModels",
+			Handler:    _Info_GetMachineWebModels_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

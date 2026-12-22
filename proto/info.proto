@@ -71,6 +71,17 @@ service Info {
 
     rpc GetErrorLevels(Empty) returns(ErrorLevels) {}
     rpc GetErrorSystems(Empty) returns(ErrorSystems) {}
+
+    rpc GetNotifications(Empty) returns(Notifications) {}
+    rpc SetNotification(Notification) returns(Notification) {}
+    rpc UpdateNotification(Notification) returns(StatusReply) {}
+    rpc DeleteNotification(Notification) returns(StatusReply) {}
+
+    rpc GetNotificationMatchings(Empty) returns(NotificationMatchings) {}
+    rpc SetNotificationMatching(NotificationMatching) returns(StatusReply) {}
+    rpc DeleteNotificationMatching(NotificationMatching) returns(StatusReply) {}
+
+    rpc GetMachineWebModels(Empty) returns(MachineWebModels) {}
 }
 
 // TelemetryParamsByMachineRequest — запрос параметров набора по номеру машины.

@@ -504,3 +504,42 @@ message EventBlock {
     float value = 3;
     int64 id = 4;
 }
+
+// Notification — оповещение (справочник настроек ct-info).
+message Notification {
+    int32 ID = 1;
+    string code = 2;
+    string name = 3;
+    string messageText = 4;
+    bool enabled = 5;
+    int32 sortOrder = 6;
+    string updatedAt = 7;
+}
+
+message Notifications {
+    repeated Notification data = 1;
+}
+
+// NotificationMatching — привязка оповещения к web_model машины.
+message NotificationMatching {
+    int32 ID = 1;
+    int32 notificationID = 2;
+    int32 webModelID = 3;
+    string webModelName = 4;
+    string updatedAt = 5;
+}
+
+message NotificationMatchings {
+    repeated NotificationMatching data = 1;
+}
+
+// MachineWebModel — web_model машин для выбора при привязке оповещений.
+message MachineWebModel {
+    int32 webModelID = 1;
+    string webModelName = 2;
+    int64 machinesCount = 3;
+}
+
+message MachineWebModels {
+    repeated MachineWebModel data = 1;
+}

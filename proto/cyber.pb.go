@@ -4713,6 +4713,369 @@ func (x *EventBlock) GetId() int64 {
 	return 0
 }
 
+// Notification — оповещение (справочник настроек ct-info).
+type Notification struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	ID            int32                  `protobuf:"varint,1,opt,name=ID,proto3" json:"ID,omitempty"`
+	Code          string                 `protobuf:"bytes,2,opt,name=code,proto3" json:"code,omitempty"`
+	Name          string                 `protobuf:"bytes,3,opt,name=name,proto3" json:"name,omitempty"`
+	MessageText   string                 `protobuf:"bytes,4,opt,name=messageText,proto3" json:"messageText,omitempty"`
+	Enabled       bool                   `protobuf:"varint,5,opt,name=enabled,proto3" json:"enabled,omitempty"`
+	SortOrder     int32                  `protobuf:"varint,6,opt,name=sortOrder,proto3" json:"sortOrder,omitempty"`
+	UpdatedAt     string                 `protobuf:"bytes,7,opt,name=updatedAt,proto3" json:"updatedAt,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Notification) Reset() {
+	*x = Notification{}
+	mi := &file_cyber_proto_msgTypes[71]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Notification) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Notification) ProtoMessage() {}
+
+func (x *Notification) ProtoReflect() protoreflect.Message {
+	mi := &file_cyber_proto_msgTypes[71]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Notification.ProtoReflect.Descriptor instead.
+func (*Notification) Descriptor() ([]byte, []int) {
+	return file_cyber_proto_rawDescGZIP(), []int{71}
+}
+
+func (x *Notification) GetID() int32 {
+	if x != nil {
+		return x.ID
+	}
+	return 0
+}
+
+func (x *Notification) GetCode() string {
+	if x != nil {
+		return x.Code
+	}
+	return ""
+}
+
+func (x *Notification) GetName() string {
+	if x != nil {
+		return x.Name
+	}
+	return ""
+}
+
+func (x *Notification) GetMessageText() string {
+	if x != nil {
+		return x.MessageText
+	}
+	return ""
+}
+
+func (x *Notification) GetEnabled() bool {
+	if x != nil {
+		return x.Enabled
+	}
+	return false
+}
+
+func (x *Notification) GetSortOrder() int32 {
+	if x != nil {
+		return x.SortOrder
+	}
+	return 0
+}
+
+func (x *Notification) GetUpdatedAt() string {
+	if x != nil {
+		return x.UpdatedAt
+	}
+	return ""
+}
+
+type Notifications struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*Notification        `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *Notifications) Reset() {
+	*x = Notifications{}
+	mi := &file_cyber_proto_msgTypes[72]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *Notifications) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*Notifications) ProtoMessage() {}
+
+func (x *Notifications) ProtoReflect() protoreflect.Message {
+	mi := &file_cyber_proto_msgTypes[72]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use Notifications.ProtoReflect.Descriptor instead.
+func (*Notifications) Descriptor() ([]byte, []int) {
+	return file_cyber_proto_rawDescGZIP(), []int{72}
+}
+
+func (x *Notifications) GetData() []*Notification {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+// NotificationMatching — привязка оповещения к web_model машины.
+type NotificationMatching struct {
+	state          protoimpl.MessageState `protogen:"open.v1"`
+	ID             int32                  `protobuf:"varint,1,opt,name=ID,proto3" json:"ID,omitempty"`
+	NotificationID int32                  `protobuf:"varint,2,opt,name=notificationID,proto3" json:"notificationID,omitempty"`
+	WebModelID     int32                  `protobuf:"varint,3,opt,name=webModelID,proto3" json:"webModelID,omitempty"`
+	WebModelName   string                 `protobuf:"bytes,4,opt,name=webModelName,proto3" json:"webModelName,omitempty"`
+	UpdatedAt      string                 `protobuf:"bytes,5,opt,name=updatedAt,proto3" json:"updatedAt,omitempty"`
+	unknownFields  protoimpl.UnknownFields
+	sizeCache      protoimpl.SizeCache
+}
+
+func (x *NotificationMatching) Reset() {
+	*x = NotificationMatching{}
+	mi := &file_cyber_proto_msgTypes[73]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NotificationMatching) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NotificationMatching) ProtoMessage() {}
+
+func (x *NotificationMatching) ProtoReflect() protoreflect.Message {
+	mi := &file_cyber_proto_msgTypes[73]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NotificationMatching.ProtoReflect.Descriptor instead.
+func (*NotificationMatching) Descriptor() ([]byte, []int) {
+	return file_cyber_proto_rawDescGZIP(), []int{73}
+}
+
+func (x *NotificationMatching) GetID() int32 {
+	if x != nil {
+		return x.ID
+	}
+	return 0
+}
+
+func (x *NotificationMatching) GetNotificationID() int32 {
+	if x != nil {
+		return x.NotificationID
+	}
+	return 0
+}
+
+func (x *NotificationMatching) GetWebModelID() int32 {
+	if x != nil {
+		return x.WebModelID
+	}
+	return 0
+}
+
+func (x *NotificationMatching) GetWebModelName() string {
+	if x != nil {
+		return x.WebModelName
+	}
+	return ""
+}
+
+func (x *NotificationMatching) GetUpdatedAt() string {
+	if x != nil {
+		return x.UpdatedAt
+	}
+	return ""
+}
+
+type NotificationMatchings struct {
+	state         protoimpl.MessageState  `protogen:"open.v1"`
+	Data          []*NotificationMatching `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *NotificationMatchings) Reset() {
+	*x = NotificationMatchings{}
+	mi := &file_cyber_proto_msgTypes[74]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *NotificationMatchings) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*NotificationMatchings) ProtoMessage() {}
+
+func (x *NotificationMatchings) ProtoReflect() protoreflect.Message {
+	mi := &file_cyber_proto_msgTypes[74]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use NotificationMatchings.ProtoReflect.Descriptor instead.
+func (*NotificationMatchings) Descriptor() ([]byte, []int) {
+	return file_cyber_proto_rawDescGZIP(), []int{74}
+}
+
+func (x *NotificationMatchings) GetData() []*NotificationMatching {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
+// MachineWebModel — web_model машин для выбора при привязке оповещений.
+type MachineWebModel struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	WebModelID    int32                  `protobuf:"varint,1,opt,name=webModelID,proto3" json:"webModelID,omitempty"`
+	WebModelName  string                 `protobuf:"bytes,2,opt,name=webModelName,proto3" json:"webModelName,omitempty"`
+	MachinesCount int64                  `protobuf:"varint,3,opt,name=machinesCount,proto3" json:"machinesCount,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MachineWebModel) Reset() {
+	*x = MachineWebModel{}
+	mi := &file_cyber_proto_msgTypes[75]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MachineWebModel) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MachineWebModel) ProtoMessage() {}
+
+func (x *MachineWebModel) ProtoReflect() protoreflect.Message {
+	mi := &file_cyber_proto_msgTypes[75]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MachineWebModel.ProtoReflect.Descriptor instead.
+func (*MachineWebModel) Descriptor() ([]byte, []int) {
+	return file_cyber_proto_rawDescGZIP(), []int{75}
+}
+
+func (x *MachineWebModel) GetWebModelID() int32 {
+	if x != nil {
+		return x.WebModelID
+	}
+	return 0
+}
+
+func (x *MachineWebModel) GetWebModelName() string {
+	if x != nil {
+		return x.WebModelName
+	}
+	return ""
+}
+
+func (x *MachineWebModel) GetMachinesCount() int64 {
+	if x != nil {
+		return x.MachinesCount
+	}
+	return 0
+}
+
+type MachineWebModels struct {
+	state         protoimpl.MessageState `protogen:"open.v1"`
+	Data          []*MachineWebModel     `protobuf:"bytes,1,rep,name=data,proto3" json:"data,omitempty"`
+	unknownFields protoimpl.UnknownFields
+	sizeCache     protoimpl.SizeCache
+}
+
+func (x *MachineWebModels) Reset() {
+	*x = MachineWebModels{}
+	mi := &file_cyber_proto_msgTypes[76]
+	ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+	ms.StoreMessageInfo(mi)
+}
+
+func (x *MachineWebModels) String() string {
+	return protoimpl.X.MessageStringOf(x)
+}
+
+func (*MachineWebModels) ProtoMessage() {}
+
+func (x *MachineWebModels) ProtoReflect() protoreflect.Message {
+	mi := &file_cyber_proto_msgTypes[76]
+	if x != nil {
+		ms := protoimpl.X.MessageStateOf(protoimpl.Pointer(x))
+		if ms.LoadMessageInfo() == nil {
+			ms.StoreMessageInfo(mi)
+		}
+		return ms
+	}
+	return mi.MessageOf(x)
+}
+
+// Deprecated: Use MachineWebModels.ProtoReflect.Descriptor instead.
+func (*MachineWebModels) Descriptor() ([]byte, []int) {
+	return file_cyber_proto_rawDescGZIP(), []int{76}
+}
+
+func (x *MachineWebModels) GetData() []*MachineWebModel {
+	if x != nil {
+		return x.Data
+	}
+	return nil
+}
+
 var File_cyber_proto protoreflect.FileDescriptor
 
 const file_cyber_proto_rawDesc = "" +
@@ -5075,7 +5438,35 @@ const file_cyber_proto_rawDesc = "" +
 	"\x05start\x18\x01 \x01(\x03R\x05start\x12\x10\n" +
 	"\x03end\x18\x02 \x01(\x03R\x03end\x12\x14\n" +
 	"\x05value\x18\x03 \x01(\x02R\x05value\x12\x0e\n" +
-	"\x02id\x18\x04 \x01(\x03R\x02id*O\n" +
+	"\x02id\x18\x04 \x01(\x03R\x02id\"\xbe\x01\n" +
+	"\fNotification\x12\x0e\n" +
+	"\x02ID\x18\x01 \x01(\x05R\x02ID\x12\x12\n" +
+	"\x04code\x18\x02 \x01(\tR\x04code\x12\x12\n" +
+	"\x04name\x18\x03 \x01(\tR\x04name\x12 \n" +
+	"\vmessageText\x18\x04 \x01(\tR\vmessageText\x12\x18\n" +
+	"\aenabled\x18\x05 \x01(\bR\aenabled\x12\x1c\n" +
+	"\tsortOrder\x18\x06 \x01(\x05R\tsortOrder\x12\x1c\n" +
+	"\tupdatedAt\x18\a \x01(\tR\tupdatedAt\"<\n" +
+	"\rNotifications\x12+\n" +
+	"\x04data\x18\x01 \x03(\v2\x17.cybertele.NotificationR\x04data\"\xb0\x01\n" +
+	"\x14NotificationMatching\x12\x0e\n" +
+	"\x02ID\x18\x01 \x01(\x05R\x02ID\x12&\n" +
+	"\x0enotificationID\x18\x02 \x01(\x05R\x0enotificationID\x12\x1e\n" +
+	"\n" +
+	"webModelID\x18\x03 \x01(\x05R\n" +
+	"webModelID\x12\"\n" +
+	"\fwebModelName\x18\x04 \x01(\tR\fwebModelName\x12\x1c\n" +
+	"\tupdatedAt\x18\x05 \x01(\tR\tupdatedAt\"L\n" +
+	"\x15NotificationMatchings\x123\n" +
+	"\x04data\x18\x01 \x03(\v2\x1f.cybertele.NotificationMatchingR\x04data\"{\n" +
+	"\x0fMachineWebModel\x12\x1e\n" +
+	"\n" +
+	"webModelID\x18\x01 \x01(\x05R\n" +
+	"webModelID\x12\"\n" +
+	"\fwebModelName\x18\x02 \x01(\tR\fwebModelName\x12$\n" +
+	"\rmachinesCount\x18\x03 \x01(\x03R\rmachinesCount\"B\n" +
+	"\x10MachineWebModels\x12.\n" +
+	"\x04data\x18\x01 \x03(\v2\x1a.cybertele.MachineWebModelR\x04data*O\n" +
 	"\x06Status\x12\v\n" +
 	"\aUNKNOWN\x10\x00\x12\n" +
 	"\n" +
@@ -5098,7 +5489,7 @@ func file_cyber_proto_rawDescGZIP() []byte {
 }
 
 var file_cyber_proto_enumTypes = make([]protoimpl.EnumInfo, 1)
-var file_cyber_proto_msgTypes = make([]protoimpl.MessageInfo, 71)
+var file_cyber_proto_msgTypes = make([]protoimpl.MessageInfo, 77)
 var file_cyber_proto_goTypes = []any{
 	(Status)(0),                             // 0: cybertele.Status
 	(*StatusReply)(nil),                     // 1: cybertele.StatusReply
@@ -5172,6 +5563,12 @@ var file_cyber_proto_goTypes = []any{
 	(*DigitalParam)(nil),                    // 69: cybertele.DigitalParam
 	(*DigitalParams)(nil),                   // 70: cybertele.DigitalParams
 	(*EventBlock)(nil),                      // 71: cybertele.EventBlock
+	(*Notification)(nil),                    // 72: cybertele.Notification
+	(*Notifications)(nil),                   // 73: cybertele.Notifications
+	(*NotificationMatching)(nil),            // 74: cybertele.NotificationMatching
+	(*NotificationMatchings)(nil),           // 75: cybertele.NotificationMatchings
+	(*MachineWebModel)(nil),                 // 76: cybertele.MachineWebModel
+	(*MachineWebModels)(nil),                // 77: cybertele.MachineWebModels
 }
 var file_cyber_proto_depIdxs = []int32{
 	0,  // 0: cybertele.StatusReply.status:type_name -> cybertele.Status
@@ -5219,11 +5616,14 @@ var file_cyber_proto_depIdxs = []int32{
 	66, // 42: cybertele.AnalysisEventRules.events:type_name -> cybertele.AnalysisEvent
 	57, // 43: cybertele.AnalysisEventRules.constants:type_name -> cybertele.AnalysisConstant
 	69, // 44: cybertele.DigitalParams.params:type_name -> cybertele.DigitalParam
-	45, // [45:45] is the sub-list for method output_type
-	45, // [45:45] is the sub-list for method input_type
-	45, // [45:45] is the sub-list for extension type_name
-	45, // [45:45] is the sub-list for extension extendee
-	0,  // [0:45] is the sub-list for field type_name
+	72, // 45: cybertele.Notifications.data:type_name -> cybertele.Notification
+	74, // 46: cybertele.NotificationMatchings.data:type_name -> cybertele.NotificationMatching
+	76, // 47: cybertele.MachineWebModels.data:type_name -> cybertele.MachineWebModel
+	48, // [48:48] is the sub-list for method output_type
+	48, // [48:48] is the sub-list for method input_type
+	48, // [48:48] is the sub-list for extension type_name
+	48, // [48:48] is the sub-list for extension extendee
+	0,  // [0:48] is the sub-list for field type_name
 }
 
 func init() { file_cyber_proto_init() }
@@ -5237,7 +5637,7 @@ func file_cyber_proto_init() {
 			GoPackagePath: reflect.TypeOf(x{}).PkgPath(),
 			RawDescriptor: unsafe.Slice(unsafe.StringData(file_cyber_proto_rawDesc), len(file_cyber_proto_rawDesc)),
 			NumEnums:      1,
-			NumMessages:   71,
+			NumMessages:   77,
 			NumExtensions: 0,
 			NumServices:   0,
 		},
