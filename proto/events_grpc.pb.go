@@ -28,6 +28,8 @@ const (
 	Cyberevents_GetMachineErrorsPeriodList_FullMethodName = "/cybertele.Cyberevents/GetMachineErrorsPeriodList"
 	Cyberevents_GetMachineErrorsTop_FullMethodName        = "/cybertele.Cyberevents/GetMachineErrorsTop"
 	Cyberevents_GetEventTypes_FullMethodName              = "/cybertele.Cyberevents/GetEventTypes"
+	Cyberevents_SetNotifications_FullMethodName           = "/cybertele.Cyberevents/SetNotifications"
+	Cyberevents_GetNotifications_FullMethodName           = "/cybertele.Cyberevents/GetNotifications"
 )
 
 // CybereventsClient is the client API for Cyberevents service.
@@ -43,6 +45,8 @@ type CybereventsClient interface {
 	GetMachineErrorsPeriodList(ctx context.Context, in *GetMachineErrorsPeriodListRequest, opts ...grpc.CallOption) (*MachineErrorsPage, error)
 	GetMachineErrorsTop(ctx context.Context, in *GetMachineErrorsTopRequest, opts ...grpc.CallOption) (*MachineErrorsTopReply, error)
 	GetEventTypes(ctx context.Context, in *Empty, opts ...grpc.CallOption) (*EventTypes, error)
+	SetNotifications(ctx context.Context, in *SetNotificationsRequest, opts ...grpc.CallOption) (*StatusReply, error)
+	GetNotifications(ctx context.Context, in *GetNotificationsRequest, opts ...grpc.CallOption) (*NotificationsReply, error)
 }
 
 type cybereventsClient struct {
@@ -143,6 +147,26 @@ func (c *cybereventsClient) GetEventTypes(ctx context.Context, in *Empty, opts .
 	return out, nil
 }
 
+func (c *cybereventsClient) SetNotifications(ctx context.Context, in *SetNotificationsRequest, opts ...grpc.CallOption) (*StatusReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(StatusReply)
+	err := c.cc.Invoke(ctx, Cyberevents_SetNotifications_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
+func (c *cybereventsClient) GetNotifications(ctx context.Context, in *GetNotificationsRequest, opts ...grpc.CallOption) (*NotificationsReply, error) {
+	cOpts := append([]grpc.CallOption{grpc.StaticMethod()}, opts...)
+	out := new(NotificationsReply)
+	err := c.cc.Invoke(ctx, Cyberevents_GetNotifications_FullMethodName, in, out, cOpts...)
+	if err != nil {
+		return nil, err
+	}
+	return out, nil
+}
+
 // CybereventsServer is the server API for Cyberevents service.
 // All implementations must embed UnimplementedCybereventsServer
 // for forward compatibility.
@@ -156,6 +180,8 @@ type CybereventsServer interface {
 	GetMachineErrorsPeriodList(context.Context, *GetMachineErrorsPeriodListRequest) (*MachineErrorsPage, error)
 	GetMachineErrorsTop(context.Context, *GetMachineErrorsTopRequest) (*MachineErrorsTopReply, error)
 	GetEventTypes(context.Context, *Empty) (*EventTypes, error)
+	SetNotifications(context.Context, *SetNotificationsRequest) (*StatusReply, error)
+	GetNotifications(context.Context, *GetNotificationsRequest) (*NotificationsReply, error)
 	mustEmbedUnimplementedCybereventsServer()
 }
 
@@ -192,6 +218,12 @@ func (UnimplementedCybereventsServer) GetMachineErrorsTop(context.Context, *GetM
 }
 func (UnimplementedCybereventsServer) GetEventTypes(context.Context, *Empty) (*EventTypes, error) {
 	return nil, status.Error(codes.Unimplemented, "method GetEventTypes not implemented")
+}
+func (UnimplementedCybereventsServer) SetNotifications(context.Context, *SetNotificationsRequest) (*StatusReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method SetNotifications not implemented")
+}
+func (UnimplementedCybereventsServer) GetNotifications(context.Context, *GetNotificationsRequest) (*NotificationsReply, error) {
+	return nil, status.Error(codes.Unimplemented, "method GetNotifications not implemented")
 }
 func (UnimplementedCybereventsServer) mustEmbedUnimplementedCybereventsServer() {}
 func (UnimplementedCybereventsServer) testEmbeddedByValue()                     {}
@@ -376,6 +408,42 @@ func _Cyberevents_GetEventTypes_Handler(srv interface{}, ctx context.Context, de
 	return interceptor(ctx, in, info, handler)
 }
 
+func _Cyberevents_SetNotifications_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(SetNotificationsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CybereventsServer).SetNotifications(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Cyberevents_SetNotifications_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CybereventsServer).SetNotifications(ctx, req.(*SetNotificationsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
+func _Cyberevents_GetNotifications_Handler(srv interface{}, ctx context.Context, dec func(interface{}) error, interceptor grpc.UnaryServerInterceptor) (interface{}, error) {
+	in := new(GetNotificationsRequest)
+	if err := dec(in); err != nil {
+		return nil, err
+	}
+	if interceptor == nil {
+		return srv.(CybereventsServer).GetNotifications(ctx, in)
+	}
+	info := &grpc.UnaryServerInfo{
+		Server:     srv,
+		FullMethod: Cyberevents_GetNotifications_FullMethodName,
+	}
+	handler := func(ctx context.Context, req interface{}) (interface{}, error) {
+		return srv.(CybereventsServer).GetNotifications(ctx, req.(*GetNotificationsRequest))
+	}
+	return interceptor(ctx, in, info, handler)
+}
+
 // Cyberevents_ServiceDesc is the grpc.ServiceDesc for Cyberevents service.
 // It's only intended for direct use with grpc.RegisterService,
 // and not to be introspected or modified (even as a copy)
@@ -418,6 +486,14 @@ var Cyberevents_ServiceDesc = grpc.ServiceDesc{
 		{
 			MethodName: "GetEventTypes",
 			Handler:    _Cyberevents_GetEventTypes_Handler,
+		},
+		{
+			MethodName: "SetNotifications",
+			Handler:    _Cyberevents_SetNotifications_Handler,
+		},
+		{
+			MethodName: "GetNotifications",
+			Handler:    _Cyberevents_GetNotifications_Handler,
 		},
 	},
 	Streams:  []grpc.StreamDesc{},

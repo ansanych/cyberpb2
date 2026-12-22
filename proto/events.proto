@@ -15,6 +15,8 @@ service Cyberevents {
     rpc GetMachineErrorsPeriodList (GetMachineErrorsPeriodListRequest) returns (MachineErrorsPage) {}
     rpc GetMachineErrorsTop (GetMachineErrorsTopRequest) returns (MachineErrorsTopReply) {}
     rpc GetEventTypes (Empty) returns (EventTypes) {}
+    rpc SetNotifications (SetNotificationsRequest) returns (StatusReply) {}
+    rpc GetNotifications (GetNotificationsRequest) returns (NotificationsReply) {}
 }
 
 message EventType {
@@ -132,4 +134,40 @@ message MachineErrorsTopReply {
     string to = 3;
     int32 tz = 4;
     repeated ErrorTopItem items = 5;
+}
+
+// NotificationRecord — денормализованное оповещение машины (ct-events).
+// При приёме (SetNotifications) достаточно sn, code, name, messageText,
+// notificationID, webModelID и eventTime. При чтении (GetNotifications)
+// дополнительно заполняются id и createdAtUnix.
+message NotificationRecord {
+    string sn = 1;
+    int32 notificationID = 2;
+    string code = 3;
+    string name = 4;
+    string messageText = 5;
+    int32 webModelID = 6;
+    int64 eventTimeUnix = 7;
+    string eventTime = 8;
+    int64 id = 9;
+    int64 createdAtUnix = 10;
+}
+
+// SetNotificationsRequest — приём пачки оповещений. sn задаёт машину
+// по умолчанию для записей без собственного sn.
+message SetNotificationsRequest {
+    string sn = 1;
+    repeated NotificationRecord notifications = 2;
+}
+
+// GetNotificationsRequest — запрос последних оповещений машины.
+// limit — максимум записей (по умолчанию и максимум — 30).
+message GetNotificationsRequest {
+    string sn = 1;
+    int32 limit = 2;
+}
+
+// NotificationsReply — последние оповещения машины.
+message NotificationsReply {
+    repeated NotificationRecord notifications = 1;
 }

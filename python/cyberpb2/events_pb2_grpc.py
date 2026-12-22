@@ -80,6 +80,16 @@ class CybereventsStub:
                 request_serializer=cyber__pb2.Empty.SerializeToString,
                 response_deserializer=events__pb2.EventTypes.FromString,
                 _registered_method=True)
+        self.SetNotifications = channel.unary_unary(
+                '/cybertele.Cyberevents/SetNotifications',
+                request_serializer=events__pb2.SetNotificationsRequest.SerializeToString,
+                response_deserializer=cyber__pb2.StatusReply.FromString,
+                _registered_method=True)
+        self.GetNotifications = channel.unary_unary(
+                '/cybertele.Cyberevents/GetNotifications',
+                request_serializer=events__pb2.GetNotificationsRequest.SerializeToString,
+                response_deserializer=events__pb2.NotificationsReply.FromString,
+                _registered_method=True)
 
 
 class CybereventsServicer:
@@ -139,6 +149,18 @@ class CybereventsServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def SetNotifications(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetNotifications(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
 
 def add_CybereventsServicer_to_server(servicer, server):
     rpc_method_handlers = {
@@ -186,6 +208,16 @@ def add_CybereventsServicer_to_server(servicer, server):
                     servicer.GetEventTypes,
                     request_deserializer=cyber__pb2.Empty.FromString,
                     response_serializer=events__pb2.EventTypes.SerializeToString,
+            ),
+            'SetNotifications': grpc.unary_unary_rpc_method_handler(
+                    servicer.SetNotifications,
+                    request_deserializer=events__pb2.SetNotificationsRequest.FromString,
+                    response_serializer=cyber__pb2.StatusReply.SerializeToString,
+            ),
+            'GetNotifications': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetNotifications,
+                    request_deserializer=events__pb2.GetNotificationsRequest.FromString,
+                    response_serializer=events__pb2.NotificationsReply.SerializeToString,
             ),
     }
     generic_handler = grpc.method_handlers_generic_handler(
@@ -431,6 +463,60 @@ class Cyberevents:
             '/cybertele.Cyberevents/GetEventTypes',
             cyber__pb2.Empty.SerializeToString,
             events__pb2.EventTypes.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def SetNotifications(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cybertele.Cyberevents/SetNotifications',
+            events__pb2.SetNotificationsRequest.SerializeToString,
+            cyber__pb2.StatusReply.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetNotifications(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/cybertele.Cyberevents/GetNotifications',
+            events__pb2.GetNotificationsRequest.SerializeToString,
+            events__pb2.NotificationsReply.FromString,
             options,
             channel_credentials,
             insecure,
